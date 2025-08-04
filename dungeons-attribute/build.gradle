@@ -1,0 +1,6 @@
+dependencies {
+    compileOnly project(':dungeons-translator')
+    compileOnly project(':dungeons-commons')
+    compileOnly project(':dungeons-api')
+}
+

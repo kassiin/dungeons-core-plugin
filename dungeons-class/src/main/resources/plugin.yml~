@@ -1,0 +1,9 @@
+name: dungeons-class
+version: '1.0-SNAPSHOT'
+main: br
+api-version: '1.21'
+depend: [PlaceholderAPI]
+load-before: [MythicHUD, ItemsAdder]
+commands:
+  d-classe:
+

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$" />
+            <option value="$PROJECT_DIR$/dungeons-api" />
+            <option value="$PROJECT_DIR$/dungeons-attribute" />
+            <option value="$PROJECT_DIR$/dungeons-class" />
+            <option value="$PROJECT_DIR$/dungeons-commons" />
+            <option value="$PROJECT_DIR$/dungeons-core" />
+            <option value="$PROJECT_DIR$/dungeons-translator" />
+            <option value="$PROJECT_DIR$/dungeons-visual-effect-lib" />
+            <option value="$PROJECT_DIR$/dungeons-weapons" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>

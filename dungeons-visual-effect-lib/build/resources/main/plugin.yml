@@ -1,0 +1,4 @@
+name: dungeons-visual-effects-lib
+version: '1.0-SNAPSHOT'
+main: brcomkassin.dungeonsVisualEffectsLib.DungeonsVisualEffectsPlugin
+api-version: '1.21'

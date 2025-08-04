@@ -1,0 +1,10 @@
+name: dungeons-core
+version: '1.0-SNAPSHOT'
+main: brcomkassin.dungeonsCore.DungeonsCorePlugin
+api-version: '1.21'
+commands:
+  d-weapon:
+  d-classe:
+  d-attribute:
+  d-lang:
+

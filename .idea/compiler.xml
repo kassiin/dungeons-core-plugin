@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Gradle Imported" enabled="true">
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.38/57f8f5e02e92a30fd21b80cbd426a4172b5f8e29/lombok-1.18.38.jar" />
+        </processorPath>
+        <module name="dungeons-core-plugin.dungeons-api.main" />
+        <module name="dungeons-core-plugin.dungeons-weapons.main" />
+        <module name="dungeons-core-plugin.dungeons-class.main" />
+        <module name="dungeons-core-plugin.dungeons-translator.main" />
+        <module name="dungeons-core-plugin.dungeons-core.main" />
+        <module name="dungeons-core-plugin.dungeons-visual-effect-lib.main" />
+        <module name="dungeons-core-plugin.dungeons-commons.main" />
+        <module name="dungeons-core-plugin.dungeons-attribute.main" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel target="17">
+      <module name="dungeons-core.dungeons-translator" target="21" />
+      <module name="dungeons-core.dungeons-translator.main" target="21" />
+      <module name="dungeons-core.dungeons-translator.test" target="21" />
+      <module name="dungeons-core.dungeons-weapons" target="21" />
+      <module name="dungeons-core.dungeons-weapons.main" target="21" />
+      <module name="dungeons-core.dungeons-weapons.test" target="21" />
+      <module name="dungeons-plugins.dungeons-attribute" target="21" />
+      <module name="dungeons-plugins.dungeons-attribute.main" target="21" />
+      <module name="dungeons-plugins.dungeons-attribute.test" target="21" />
+      <module name="dungeons-plugins.dungeons-core" target="21" />
+      <module name="dungeons-plugins.dungeons-core.main" target="21" />
+      <module name="dungeons-plugins.dungeons-core.test" target="21" />
+      <module name="dungeons-plugins.dungeons-translator" target="21" />
+      <module name="dungeons-plugins.dungeons-translator.main" target="21" />
+      <module name="dungeons-plugins.dungeons-translator.test" target="21" />
+      <module name="dungeons-plugins.dungeons-weapons" target="21" />
+      <module name="dungeons-plugins.dungeons-weapons.main" target="21" />
+      <module name="dungeons-plugins.dungeons-weapons.test" target="21" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

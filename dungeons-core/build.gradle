@@ -1,0 +1,13 @@
+dependencies {
+    implementation project(':dungeons-translator')
+    implementation project(':dungeons-weapons')
+    implementation project(':dungeons-attribute')
+    implementation project(':dungeons-commons')
+    implementation project(':dungeons-visual-effect-lib')
+    implementation project(':dungeons-class')
+    implementation project(':dungeons-api')
+}
+
+tasks.shadowJar {
+    destinationDirectory.set(file("K:/Area De Trabalho/RPGServer/plugins"))
+}
