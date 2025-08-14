@@ -45,10 +45,12 @@ public class AttributeCommand implements TabExecutor {
         }
 
         Player target = executor;
-        boolean hasTarget = args.length == 4 || (args.length == 3 && !action.equals("base"));
+
+        boolean isBase = action.equals("base");
+        boolean hasTarget = (!isBase && args.length >= 4) || (isBase && args.length >= 3);
 
         if (hasTarget) {
-            String targetName = args.length == 4 ? args[3] : args[2];
+            String targetName = isBase ? args[2] : args[3];
             Player found = executor.getServer().getPlayerExact(targetName);
 
             if (found == null) {
@@ -164,7 +166,7 @@ public class AttributeCommand implements TabExecutor {
                     .toList();
         }
 
-        if (args.length == 4 || (args.length == 3 && !args[0].equalsIgnoreCase("base"))) {
+        if (args.length == 4 || (args.length == 3 && args[0].equalsIgnoreCase("base"))) {
             return sender.getServer().getOnlinePlayers().stream()
                     .map(Player::getName)
                     .filter(name -> name.toLowerCase().startsWith(args[args.length - 1].toLowerCase()))
@@ -174,5 +176,3 @@ public class AttributeCommand implements TabExecutor {
         return Collections.emptyList();
     }
 }
-
-

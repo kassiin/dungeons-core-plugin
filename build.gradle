@@ -27,5 +27,7 @@ subprojects {
         annotationProcessor "org.projectlombok:lombok:1.18.38"
         compileOnly 'com.ticxo.modelengine:ModelEngine:R4.0.4'
         implementation 'com.zaxxer:HikariCP:5.1.0'
+        implementation 'com.github.ben-manes.caffeine:caffeine:3.2.2'
+        compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
     }
 }

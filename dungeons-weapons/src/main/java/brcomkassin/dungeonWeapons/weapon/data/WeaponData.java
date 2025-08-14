@@ -2,11 +2,11 @@ package brcomkassin.dungeonWeapons.weapon.data;
 
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
+import brcomkassin.dungeonWeapons.weapon.WeaponRarity;
 import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.List;
 import java.util.UUID;
@@ -22,7 +22,11 @@ public class WeaponData {
     private List<String> availableAbilities;
     private WeaponParticleMetadata particleMetadata;
     private Material material;
-    private boolean isCustomModelItem;
+    //private boolean isCustomModelItem;
+    private int customModelData;
+    private WeaponRarity rarity;
+    private double damage;
+    private int level;
 
     public WeaponData(Weapon weapon) {
         this.id = weapon.getId();
@@ -34,18 +38,26 @@ public class WeaponData {
         this.currentAbility = weapon.getCurrentAbility() != null ? weapon.getCurrentAbility().getDisplayName() : null;
         this.availableAbilities = weapon.getAvailableAbilities().getAbilities().stream().map(WeaponAbility::getDisplayName).toList();
         this.particleMetadata = weapon.getParticleMetadata();
-        this.isCustomModelItem = weapon.isCustomModelItem();
+        this.customModelData = weapon.getCustomModelData();
+        this.rarity = weapon.getRarity();
+        this.damage = weapon.getDamageWithMultiplier();
+        this.level = weapon.getLevel();
     }
 
     @Override
     public String toString() {
         return "WeaponData{" +
-                "id='" + id + '\'' +
-                ", displayName='" + displayName + '\'' +
-                ", genericType='" + genericType + '\'' +
-                ", abilities=" + abilities +
-                ", currentAbility='" + currentAbility + '\'' +
+                "id=" + id +
+                ", displayName=" + displayName +
+                ", material=" + material +
+                ", particleMetadata=" + particleMetadata +
                 ", availableAbilities=" + availableAbilities +
+                ", customModelData=" + customModelData +
+                ", abilities=" + abilities +
+                ", currentAbility=" + currentAbility +
+                ", rarity=" + rarity +
+                ", damage=" + damage +
+                ", level=" + level +
                 '}';
     }
 

@@ -8,44 +8,88 @@ import java.util.stream.Collectors;
 
 public class DungeonClassInMemory {
 
-    private final Map<UUID, MemberClass> userClassMap = new HashMap<>();
-    private final Set<DungeonClass> classMap = new HashSet<>();
+    private final Map<UUID, MemberClass> memberClassById = new HashMap<>();
+    private final Set<DungeonClass> registeredClasses = new HashSet<>();
+    private final Map<String, List<MemberClass>> membersByClassName = new HashMap<>();
 
     public void saveClass(DungeonClass dungeonClass) {
-        classMap.add(dungeonClass);
+        registeredClasses.add(dungeonClass);
     }
 
     public DungeonClass getClass(String name) {
-        return classMap.stream().filter(dungeonClass -> dungeonClass.getName().equalsIgnoreCase(name)).findFirst().orElse(null);
+        return registeredClasses.stream()
+                .filter(dungeonClass -> dungeonClass.getName().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
     }
 
     public boolean containsClass(String name) {
-        return classMap.stream().anyMatch(dungeonClass -> dungeonClass.getName().equalsIgnoreCase(name));
+        return registeredClasses.stream()
+                .anyMatch(dungeonClass -> dungeonClass.getName().equalsIgnoreCase(name));
     }
 
     public Set<DungeonClass> getAllClasses() {
-        return classMap;
+        return registeredClasses;
     }
 
-    public Set<String> getAllClassesName() {
-        return classMap.stream().map(DungeonClass::getName).collect(Collectors.toSet());
+    public Set<String> getAllClassNames() {
+        return registeredClasses.stream()
+                .map(DungeonClass::getName)
+                .collect(Collectors.toSet());
     }
 
-    public void registerMemberClass(DungeonClass dungeonClass, MemberClass userClass) {
-        userClassMap.put(userClass.getId(), userClass);
-        dungeonClass.addMember(userClass.getId());
+    public void cacheAndRegisterMember(DungeonClass dungeonClass, MemberClass memberClass) {
+        memberClassById.put(memberClass.getId(), memberClass);
+        dungeonClass.addMember(memberClass.getId());
     }
 
     public MemberClass getMemberClass(UUID uuid) {
-        return userClassMap.get(uuid);
+        return memberClassById.get(uuid);
     }
 
     public boolean hasMemberClass(UUID uuid) {
-        return userClassMap.containsKey(uuid);
+        return memberClassById.containsKey(uuid);
+    }
+
+    public void cacheMemberClass(MemberClass memberClass) {
+        memberClassById.put(memberClass.getId(), memberClass);
+
+        membersByClassName.computeIfAbsent(memberClass.getClasse(), k -> new ArrayList<>());
+        List<MemberClass> list = membersByClassName.get(memberClass.getClasse());
+
+        if (list.stream().noneMatch(m -> m.getId().equals(memberClass.getId()))) {
+            list.add(memberClass);
+        }
+    }
+
+    public List<MemberClass> getMembers(String className) {
+        return membersByClassName.getOrDefault(className, new ArrayList<>());
+    }
+
+    public void cacheMembersForClass(String className, List<MemberClass> members) {
+        membersByClassName.put(className, new ArrayList<>(members));
+        for (MemberClass member : members) {
+            memberClassById.put(member.getId(), member);
+        }
     }
 
     public void unregisterMemberClass(UUID uuid) {
-        userClassMap.remove(uuid);
+        MemberClass removed = memberClassById.remove(uuid);
+        if (removed != null) {
+            List<MemberClass> list = membersByClassName.get(removed.getClasse());
+            if (list != null) {
+                list.removeIf(m -> m.getId().equals(uuid));
+            }
+        }
+    }
+
+    public void clearMembersCacheForClass(String className) {
+        List<MemberClass> removed = membersByClassName.remove(className);
+        if (removed != null) {
+            for (MemberClass member : removed) {
+                memberClassById.remove(member.getId());
+            }
+        }
     }
 
 }

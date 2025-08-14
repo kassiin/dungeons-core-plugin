@@ -1,12 +1,12 @@
 package brcomkassin.dungeonWeapons.ability;
 
-import brcomkassin.commons.utils.KCooldownManagerUtils;
 import brcomkassin.commons.utils.MeteorFall;
+import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
-public class MeteorFallAbility implements WeaponAbility {
+public class MeteorFallAbility extends WeaponAbility {
 
     @Override
     public void execute(AbilityContext context) {
@@ -16,11 +16,7 @@ public class MeteorFallAbility implements WeaponAbility {
         if (location == null) {
             location = context.target().getLocation();
         }
-
-        KCooldownManagerUtils.apply(player.getUniqueId(), KCooldownManagerUtils.CooldownType.ABILITY,
-                context.weapon().getCurrentAbility().getDisplayName(), 1000L * 5L);
-
-//        new MeteorFall(player.getWorld(), location, player).runTaskTimer(DungeonWeaponsPlugin.getInstance(), 0L, 1L);
+        new MeteorFall(player.getWorld(), location, player, context.damage()).runTaskTimer(DungeonWeaponsModule.getPlugin(), 0L, 1L);
     }
 
     @Override
@@ -33,10 +29,9 @@ public class MeteorFallAbility implements WeaponAbility {
         return "Meteor_Fall";
     }
 
-
     @Override
-    public boolean requiresRightClick() {
-        return true;
+    public double damage() {
+        return 30;
     }
 
 }

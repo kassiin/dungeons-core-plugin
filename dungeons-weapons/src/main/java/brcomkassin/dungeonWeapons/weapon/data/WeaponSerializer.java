@@ -19,8 +19,9 @@ public class WeaponSerializer {
             .create();
 
     public static String serialize(JavaPlugin plugin, Weapon weapon) {
-        KColoredLogger.info("plugin: " + plugin);
+        //   KColoredLogger.info("plugin: " + plugin);
         WeaponData data = new WeaponData(weapon);
+        //      KColoredLogger.info("data: " + data);
         return GSON.toJson(data);
     }
 
@@ -44,6 +45,7 @@ public class WeaponSerializer {
         String json = KPDCUtil.readPDC(item, DungeonWeaponsModule.getWEAPON_KEY());
         if (json == null) return null;
         WeaponData deserialize = deserialize(json);
+      //  KColoredLogger.info("deserialize: " + deserialize);
         return deserialize;
     }
 

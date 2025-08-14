@@ -12,6 +12,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.weather.WeatherChangeEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Transformation;
@@ -37,18 +38,18 @@ public class DungeonClassEvents implements Listener {
 
         Optional<MemberClass> optional = classService.createMemberClass(player.getUniqueId());
         optional.ifPresent(member -> {
-            player.sendMessage("Sua classe atual: " + member.getDungeonClass().getName());
+            player.sendMessage("§eSua classe atual: §f" + member.getDungeonClass().getName());
 
-            for (UUID uuid : member.getDungeonClass().getMembers()) {
-                Player p = Bukkit.getPlayer(uuid);
-                if (p != null) {
-                    player.sendMessage("Membro da sua classe: " + p.getName());
+            List<MemberClass> members = classService.getMembers(member.getDungeonClass());
+            player.sendMessage("§eMembros da sua classe: ");
+            for (MemberClass memberClass : members) {
+                OfflinePlayer p = Bukkit.getOfflinePlayer(memberClass.getId());
+                if (p.getName() != null) {
+                    player.sendMessage(" §7- " + p.getName());
                 }
             }
-
-            player.sendMessage("Quantidade de pontos de atributo: " + member.getAttributePoints());
+            player.sendMessage("§eQuantidade de membros: §f" + members.size());
         });
-
     }
 
     @EventHandler

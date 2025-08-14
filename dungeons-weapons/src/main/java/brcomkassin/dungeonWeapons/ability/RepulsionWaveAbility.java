@@ -1,7 +1,7 @@
 package brcomkassin.dungeonWeapons.ability;
 
-import brcomkassin.commons.utils.KCooldownManagerUtils;
 import brcomkassin.commons.utils.KTrigUtils;
+import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
 import brcomkassin.dungeonWeapons.weapon.data.WeaponParticleMetadata;
 import org.bukkit.Particle;
@@ -14,7 +14,7 @@ import org.bukkit.util.Vector;
 
 import java.util.List;
 
-public class RepulsionWaveAbility implements WeaponAbility {
+public class RepulsionWaveAbility extends WeaponAbility {
 
     @Override
     public void execute(AbilityContext context) {
@@ -23,43 +23,41 @@ public class RepulsionWaveAbility implements WeaponAbility {
         Particle.DustOptions dustOptions = new Particle.DustOptions(particleMetadata.getColor(), particleMetadata.getSize());
         KTrigUtils.spawnCircleParticles(player.getLocation().add(0, 0.4, 0), 3, 50, dustOptions);
 
-        List<Entity> nearbyEntities = player.getNearbyEntities(4, 3, 4).stream()
+        List<LivingEntity> nearbyEntities = player.getNearbyEntities(4, 3, 4).stream()
                 .filter(e -> e instanceof LivingEntity)
-                .filter(entity -> entity.getType() != EntityType.PLAYER)
+                .map(e -> (LivingEntity) e)
+                .filter(entity -> !entity.equals(player))
                 .filter(entity -> entity.getType() != EntityType.TEXT_DISPLAY)
                 .filter(entity -> entity.getType() != EntityType.BLOCK_DISPLAY)
                 .filter(entity -> entity.getType() != EntityType.ITEM_DISPLAY)
                 .toList();
 
-        KCooldownManagerUtils.apply(player.getUniqueId(), KCooldownManagerUtils.CooldownType.ABILITY,
-                context.weapon().getCurrentAbility().getDisplayName(), 1000L * 5L);
-
         if (nearbyEntities.isEmpty()) return;
 
-        impulse(player, nearbyEntities);
+        impulse(player, nearbyEntities, context.damage());
 
-//        new BukkitRunnable() {
-//            int ticks = 0;
-//
-//            @Override
-//            public void run() {
-//                if (ticks++ >= 25 || nearbyEntities.stream().allMatch(Entity::isDead)) {
-//                    cancel();
-//                    return;
-//                }
-//
-//                nearbyEntities.forEach(entity -> {
-//                    if (entity.isValid() && !entity.isDead()) {
-//                        entity.getWorld().spawnParticle(
-//                                Particle.DUST,
-//                                entity.getLocation().add(0, 1, 0),
-//                                5,
-//                                dustOptions
-//                        );
-//                    }
-//                });
-//            }
-//        }.runTaskTimer(DungeonWeaponsPlugin.getInstance(), 1L, 3L);
+        new BukkitRunnable() {
+            int ticks = 0;
+
+            @Override
+            public void run() {
+                if (ticks++ >= 25 || nearbyEntities.stream().allMatch(Entity::isDead)) {
+                    cancel();
+                    return;
+                }
+
+                nearbyEntities.forEach(entity -> {
+                    if (entity.isValid() && !entity.isDead()) {
+                        entity.getWorld().spawnParticle(
+                                Particle.DUST,
+                                entity.getLocation().add(0, 1, 0),
+                                5,
+                                dustOptions
+                        );
+                    }
+                });
+            }
+        }.runTaskTimer(DungeonWeaponsModule.getPlugin(), 1L, 3L);
     }
 
     @Override
@@ -72,22 +70,23 @@ public class RepulsionWaveAbility implements WeaponAbility {
         return "Repulsion_Wave";
     }
 
-    private void impulse(Player player, List<Entity> entities) {
-        for (Entity entity : entities) {
+    private void impulse(Player player, List<LivingEntity> entities, double damage) {
+        for (LivingEntity entity : entities) {
             Vector playerToEntity = entity.getLocation().toVector().subtract(player.getLocation().toVector()).normalize();
-            playerToEntity.setY(0.5);
+            playerToEntity.setY(0.7);
             Vector impulseDirection = playerToEntity.multiply(2);
             entity.setVelocity(impulseDirection);
+            entity.damage(damage, player);
         }
-    }
-
-    @Override
-    public boolean requiresRightClick() {
-        return true;
     }
 
     @Override
     public boolean requiresTarget() {
         return true;
+    }
+
+    @Override
+    public double damage() {
+        return 8;
     }
 }

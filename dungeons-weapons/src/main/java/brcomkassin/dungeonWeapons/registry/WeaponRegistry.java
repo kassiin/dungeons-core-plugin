@@ -1,15 +1,15 @@
 package brcomkassin.dungeonWeapons.registry;
 
+import brcomkassin.commons.utils.KColoredLogger;
+import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.ability.utils.AvailableAbilities;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonWeapons.weapon.WeaponInfo;
 import brcomkassin.dungeonWeapons.weapon.data.WeaponData;
 import brcomkassin.dungeonWeapons.weapon.item.factory.WeaponFactory;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public final class WeaponRegistry {
 
@@ -33,13 +33,37 @@ public final class WeaponRegistry {
     }
 
     public static Weapon create(String name, WeaponData data) {
+
+        List<WeaponAbility> availableAbilitiesList = data.getAvailableAbilities().stream()
+                .map(AbilityRegistry::getAbility)
+                .filter(Optional::isPresent)
+                .map(Optional::get)
+                .collect(Collectors.toList());
+
+        Set<WeaponAbility> unlockedAbilities = data.getAbilities().stream()
+                .map(AbilityRegistry::getAbility)
+                .filter(Optional::isPresent)
+                .map(Optional::get)
+                .collect(Collectors.toSet());
+
+        WeaponAbility currentAbility = null;
+        if (data.getCurrentAbility() != null) {
+            currentAbility = AbilityRegistry.getAbility(data.getCurrentAbility()).orElse(null);
+        }
+
         WeaponInfo build = WeaponInfo.builder()
                 .displayName(data.getDisplayName())
                 .material(data.getMaterial())
                 .generic(data.getGenericType())
-                .availableAbilities(AvailableAbilities.of(data.getAbilities().stream().map(AbilityRegistry::getAbility).toList()))
+                .availableAbilities(AvailableAbilities.of(availableAbilitiesList))
                 .particleMetadata(data.getParticleMetadata())
-                .isCustomModelItem(data.isCustomModelItem())
+                .abilities(unlockedAbilities)
+                .currentAbility(currentAbility)
+                .id(data.getId())
+                .customModelData(data.getCustomModelData())
+                .rarity(data.getRarity())
+                .damage(data.getDamage())
+                .level(data.getLevel())
                 .build();
 
         WeaponFactory factory = REGISTERED_WEAPONS.get(name.toLowerCase());

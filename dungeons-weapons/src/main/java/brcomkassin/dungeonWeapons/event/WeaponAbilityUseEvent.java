@@ -22,29 +22,33 @@ public class WeaponAbilityUseEvent extends Event implements Cancellable {
     private final Location location;
     private final WeaponAbility ability;
     private boolean cancelled;
+    private final double damage;
 
-    public WeaponAbilityUseEvent(Player player, Entity target, Weapon weapon, Location location, WeaponAbility ability) {
+    public WeaponAbilityUseEvent(Player player, Entity target, Weapon weapon, Location location, WeaponAbility ability, double damage) {
         this.player = player;
         this.target = target;
         this.weapon = weapon;
         this.location = location;
         this.ability = ability;
+        this.damage = damage;
     }
 
-    public WeaponAbilityUseEvent(Player player, Entity target, Weapon weapon, WeaponAbility ability) {
+    public WeaponAbilityUseEvent(Player player, Entity target, Weapon weapon, WeaponAbility ability, double damage) {
         this.player = player;
         this.target = target;
         this.weapon = weapon;
         this.location = null;
         this.ability = ability;
+        this.damage = damage;
     }
 
-    public WeaponAbilityUseEvent(Player player, Weapon weapon, Location location, WeaponAbility ability) {
+    public WeaponAbilityUseEvent(Player player, Weapon weapon, Location location, WeaponAbility ability, double damage) {
         this.player = player;
         this.target = null;
         this.weapon = weapon;
         this.location = location;
         this.ability = ability;
+        this.damage = damage;
     }
 
     @Override

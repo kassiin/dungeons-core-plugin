@@ -20,7 +20,7 @@ public class DungeonClassManager {
     }
 
     public void registerMemberInClass(DungeonClass dungeonClass, MemberClass userClass) {
-        memory.registerMemberClass(dungeonClass, userClass);
+        memory.cacheAndRegisterMember(dungeonClass, userClass);
     }
 
     public void unregisterMemberInClass(UUID uuid) {

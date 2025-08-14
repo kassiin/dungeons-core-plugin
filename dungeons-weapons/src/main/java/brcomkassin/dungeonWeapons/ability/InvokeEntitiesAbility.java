@@ -6,7 +6,7 @@ import org.bukkit.Particle;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
-public class InvokeEntitiesAbility implements WeaponAbility {
+public class InvokeEntitiesAbility extends WeaponAbility {
 
     @Override
     public void execute(AbilityContext context) {

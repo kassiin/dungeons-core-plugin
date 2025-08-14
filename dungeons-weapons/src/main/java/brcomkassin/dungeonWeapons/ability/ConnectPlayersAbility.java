@@ -1,39 +1,43 @@
 package brcomkassin.dungeonWeapons.ability;
 
-import brcomkassin.commons.utils.KCooldownManagerUtils;
+import brcomkassin.commons.utils.KTargetingUtils;
 import brcomkassin.commons.utils.KTrigUtils;
+import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
 import brcomkassin.dungeonWeapons.weapon.data.WeaponParticleMetadata;
 import org.bukkit.Particle;
-import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
-public class ConnectPlayersAbility implements WeaponAbility {
+import java.util.Optional;
+
+public class ConnectPlayersAbility extends WeaponAbility {
 
     @Override
     public void execute(AbilityContext context) {
         Player player = context.player();
-        Entity target = context.target();
         WeaponParticleMetadata particleMetadata = context.weapon().getParticleMetadata();
 
-        KCooldownManagerUtils.apply(player.getUniqueId(), KCooldownManagerUtils.CooldownType.ABILITY,
-                context.weapon().getCurrentAbility().getDisplayName(), 1000L * 5L);
+        Optional<LivingEntity> bestTargetInCone = KTargetingUtils.findBestTargetInCone(player, 25, 30.0);
 
-//        new BukkitRunnable() {
-//            int ticks = 0;
-//
-//            @Override
-//            public void run() {
-//                if (ticks++ >= 20 * 20 || player.isDead() || target.isDead()) {
-//                    cancel();
-//                    return;
-//                }
-//                KTrigUtils.drawParticleLine(player, target, new Particle.DustOptions(particleMetadata.getColor(),
-//                        particleMetadata.getSize()), 0.5);
-//                ticks++;
-//            }
-//        }.runTaskTimer(DungeonWeaponsPlugin.getInstance(), 0, 1);
+        if (bestTargetInCone.isEmpty()) return;
+
+        new BukkitRunnable() {
+            int ticks = 0;
+
+            @Override
+            public void run() {
+                LivingEntity target = bestTargetInCone.orElse(null);
+                if (ticks >= 20 * 25 || player.isDead() || target.isDead() || target == null) {
+                    cancel();
+                    return;
+                }
+                KTrigUtils.drawParticleLine(player, target, new Particle.DustOptions(particleMetadata.getColor(),
+                        particleMetadata.getSize()), 0.5);
+                ticks++;
+            }
+        }.runTaskTimer(DungeonWeaponsModule.getPlugin(), 0, 2);
     }
 
     @Override
@@ -48,11 +52,6 @@ public class ConnectPlayersAbility implements WeaponAbility {
 
     @Override
     public boolean requiresTarget() {
-        return true;
-    }
-
-    @Override
-    public boolean requiresRightClick() {
         return true;
     }
 

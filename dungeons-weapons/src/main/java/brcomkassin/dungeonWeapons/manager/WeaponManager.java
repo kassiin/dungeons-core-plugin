@@ -1,5 +1,6 @@
 package brcomkassin.dungeonWeapons.manager;
 
+import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.commons.utils.KPDCUtil;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.cache.WeaponCache;
@@ -31,6 +32,9 @@ public class WeaponManager {
         if (!isWeapon(itemStack)) return null;
 
         WeaponData weaponData = WeaponSerializer.readFromItem(plugin, itemStack);
+
+      //  KColoredLogger.info("WeaponData: " + weaponData);
+
         if (weaponData == null) return null;
 
         Weapon cached = WeaponCache.getWeaponFromCache(weaponData.getId());
@@ -39,8 +43,11 @@ public class WeaponManager {
         Weapon weapon = WeaponRegistry.create(weaponData.getGenericType(), weaponData);
 
         if (weapon == null) {
+            KColoredLogger.info("Weapon is null");
             weapon = new WeaponInstance(weaponData);
         }
+
+       // KColoredLogger.info("Weapon: " + weapon);
 
         WeaponCache.addWeaponToCache(weapon);
         return weapon;

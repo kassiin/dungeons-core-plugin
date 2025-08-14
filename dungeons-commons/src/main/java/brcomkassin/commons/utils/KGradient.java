@@ -3,6 +3,7 @@ package brcomkassin.commons.utils;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.TextColor;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.jetbrains.annotations.NotNull;
 
 public final class KGradient {
@@ -90,7 +91,8 @@ public final class KGradient {
     }
 
     public static final class Custom {
-        private Custom() {}
+        private Custom() {
+        }
 
         public static final Palette HYPER = new Palette(TextColor.color(0, 220, 255), TextColor.color(255, 80, 220));
         public static final Palette VOID_DARK = new Palette(TextColor.color(30, 0, 80), TextColor.color(100, 0, 160));
@@ -142,7 +144,7 @@ public final class KGradient {
             messageText.text(String.valueOf(text.charAt(i))).color(r, g, b);
             if (bold) messageText.bold();
         }
-        return messageText.build();
+        return messageText.build().decoration(TextDecoration.ITALIC, false);
     }
 
     private static String componentToPlainText(@NotNull Component component) {

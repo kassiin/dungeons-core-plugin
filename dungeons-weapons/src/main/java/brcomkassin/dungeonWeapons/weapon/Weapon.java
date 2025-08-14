@@ -1,6 +1,5 @@
 package brcomkassin.dungeonWeapons.weapon;
 
-import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.commons.utils.KItemBuilder;
 import brcomkassin.commons.utils.KPDCUtil;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
@@ -14,7 +13,6 @@ import lombok.Getter;
 import lombok.Setter;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -33,56 +31,96 @@ public abstract class Weapon implements WeaponEffectRenderer {
     protected WeaponParticleMetadata particleMetadata;
     protected WeaponAbility currentAbility;
     protected AvailableAbilities availableAbilities;
-    protected boolean isCustomModelItem = false;
     protected JavaPlugin plugin;
+    protected int customModelData;
+    protected WeaponRarity rarity;
+    protected double damage;
+    protected int level;
 
     public Weapon(WeaponInfo info) {
-        this(
-                info.getDisplayName(),
-                info.getGeneric(),
-                info.getMaterial(),
-                info.getParticleMetadata(),
-                info.getAvailableAbilities(),
-                info.isCustomModelItem()
-        );
+        this.plugin = DungeonWeaponsModule.getPlugin();
+        this.displayName = info.getDisplayName();
+        this.id = info.getId() != null ? info.getId() : UUID.randomUUID();
+        this.genericType = info.getGeneric();
+        this.particleMetadata = info.getParticleMetadata();
+
+        this.availableAbilities = info.getAvailableAbilities() != null
+                ? info.getAvailableAbilities()
+                : AvailableAbilities.empty();
+
+        this.customModelData = info.getCustomModelData();
+        this.level = info.getLevel();
+        this.damage = info.getDamage();
+        this.rarity = info.getRarity();
+        this.abilities = info.getAbilities() != null ? new LinkedHashSet<>(info.getAbilities()) : new LinkedHashSet<>();
+        this.currentAbility = info.getCurrentAbility();
+
+        this.weaponItem = KItemBuilder.of(plugin, info.getMaterial())
+                .setName(displayName)
+                .setCustomModelData(customModelData)
+                .build();
     }
 
     public Weapon(Component displayName, String genericType, Material material,
-                  WeaponParticleMetadata particleMetadata, AvailableAbilities availableAbilities, boolean isCustomModelItem) {
+                  WeaponParticleMetadata particleMetadata, AvailableAbilities availableAbilities,
+                  WeaponRarity rarity, double damage) {
+        this(WeaponInfo.builder()
+                .displayName(displayName)
+                .generic(genericType)
+                .material(material)
+                .particleMetadata(particleMetadata)
+                .availableAbilities(availableAbilities)
+                .abilities(availableAbilities.getAbilities())
+                .currentAbility(null)
+                .rarity(rarity)
+                .damage(damage)
+                .level(1)
+                .build());
+    }
 
-        this.plugin = DungeonWeaponsModule.getPlugin();
-        this.displayName = displayName;
-        this.id = UUID.randomUUID();
-        this.genericType = genericType;
-        this.abilities = new LinkedHashSet<>();
-        this.particleMetadata = particleMetadata;
-        this.availableAbilities = availableAbilities;
-        this.isCustomModelItem = isCustomModelItem;
+    public double getBaseDamage() {
+        return damage;
+    }
 
-        availableAbilities.getAbilities().forEach(ability -> KColoredLogger.info("ability: " + ability.getDisplayName()));
+    public double getDamageWithLevel() {
+        return damage + level;
+    }
 
-        if (isCustomModelItem) {
-            this.weaponItem = KItemBuilder.of(plugin, material)
-                    .setName(displayName)
-                    .setItemModel(new NamespacedKey("template", genericType))
-                    .build();
-        } else {
-            this.weaponItem = KItemBuilder.of(plugin, material)
-                    .setName(displayName)
-                    .build();
-        }
+    public double getDamageWithMultiplier() {
+        return getDamageWithLevel() * rarity.getMultiplier();
     }
 
     public void savePDC(Player player) {
         String serialize = WeaponSerializer.serialize(plugin, this);
+
+        // KColoredLogger.info("serialize: " + serialize);
+
         this.weaponItem = KPDCUtil.savePDC(weaponItem, DungeonWeaponsModule.getWEAPON_KEY(), serialize);
         assert weaponItem != null;
         this.weaponItem = KPDCUtil.savePDC(weaponItem, DungeonWeaponsModule.getWEAPON_ID_KEY(), id.toString());
+
         ItemStack build = KItemBuilder.of(plugin, this.weaponItem)
                 .setName(displayName)
+                .setCustomModelData(customModelData)
                 .build();
 
         player.getInventory().setItemInMainHand(build);
+    }
+
+    public void updateStats(Player player, double damage, int level, WeaponRarity rarity) {
+        if (damage < 0) return;
+        if (level < 1) level = 1;
+        if (rarity == null) rarity = WeaponRarity.COMMON;
+
+        this.damage = damage;
+        this.level = level;
+        this.rarity = rarity;
+        savePDC(player);
+    }
+
+    public void registerAbility(Player player, WeaponAbility ability) {
+        this.availableAbilities.addAbility(ability);
+        savePDC(player);
     }
 
     public void addAvailableAbility(WeaponAbility ability) {
@@ -110,7 +148,7 @@ public abstract class Weapon implements WeaponEffectRenderer {
         if (currentAbility != null && currentAbility.equals(ability)) {
             this.currentAbility = abilities.stream()
                     .findFirst()
-                    .get();
+                    .orElse(null);
         }
         savePDC(player);
         return true;
@@ -131,10 +169,13 @@ public abstract class Weapon implements WeaponEffectRenderer {
         weaponAbility.execute(context);
     }
 
-    public void cycleAbility() {
+    public void cycleAbility(Player player) {
         if (!hasAbility()) return;
 
         List<WeaponAbility> ordered = new ArrayList<>(abilities);
+
+        //   ordered.forEach(ability -> KColoredLogger.info("ability: " + ability.getDisplayName()));
+
         if (currentAbility == null || !abilities.contains(currentAbility)) {
             currentAbility = ordered.get(0);
         } else {
@@ -142,6 +183,8 @@ public abstract class Weapon implements WeaponEffectRenderer {
             int nextIndex = (index + 1) % ordered.size();
             currentAbility = ordered.get(nextIndex);
         }
+        savePDC(player);
+        //  KColoredLogger.info("currentAbility: " + currentAbility);
     }
 
     @Override
@@ -150,6 +193,11 @@ public abstract class Weapon implements WeaponEffectRenderer {
                 "id='" + id + '\'' +
                 ", genericType=" + genericType +
                 ", abilities=" + abilities +
+                ", currentAbility=" + currentAbility +
+                ", availableAbilities=" + availableAbilities +
+                ", rarity=" + rarity +
+                ", damage=" + damage +
+                ", level=" + level +
                 '}';
     }
 

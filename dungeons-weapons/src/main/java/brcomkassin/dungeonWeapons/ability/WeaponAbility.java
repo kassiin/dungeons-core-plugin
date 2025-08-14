@@ -2,20 +2,33 @@ package brcomkassin.dungeonWeapons.ability;
 
 import brcomkassin.dungeonWeapons.context.AbilityContext;
 
-public interface WeaponAbility {
-    void execute(AbilityContext abilityContext);
+public abstract class WeaponAbility {
 
-    String getId();
-    String getDisplayName();
+    public abstract void execute(AbilityContext abilityContext);
 
-   // AbilityRegistry getType();
+    public abstract String getId();
 
-    default boolean requiresRightClick() {
+    public abstract String getDisplayName();
+
+    public boolean requiresRightClick() {
+        return true;
+    }
+
+    public boolean requiresTarget() {
         return false;
     }
 
-    default boolean requiresTarget() {
-        return false;
+    @Override
+    public final String toString() {
+        return getDisplayName();
+    }
+
+    public long cooldown() {
+        return 3;
+    }
+
+    public double damage() {
+        return 5;
     }
 
 }

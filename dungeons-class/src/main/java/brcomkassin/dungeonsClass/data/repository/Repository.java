@@ -1,7 +1,9 @@
 package brcomkassin.dungeonsClass.data.repository;
 
+import brcomkassin.dungeonsClass.data.model.MemberClass;
 import com.zaxxer.hikari.HikariDataSource;
 
+import java.util.List;
 import java.util.Optional;
 
 public abstract class Repository<I, E> {
@@ -38,4 +40,6 @@ public abstract class Repository<I, E> {
      * @param member the member
      */
     public abstract void remove(final E member);
+
+    public abstract List<MemberClass> findByClasse(String classe);
 }

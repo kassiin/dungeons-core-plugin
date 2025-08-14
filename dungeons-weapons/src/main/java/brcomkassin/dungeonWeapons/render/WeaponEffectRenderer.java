@@ -11,6 +11,7 @@ public interface WeaponEffectRenderer {
     }
 
     default void onHit(Player player, LivingEntity target) {
+
     }
 
     default void onAbilityUsed(Player player, WeaponAbility ability) {

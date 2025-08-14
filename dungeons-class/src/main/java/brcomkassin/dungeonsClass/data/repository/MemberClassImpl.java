@@ -1,12 +1,18 @@
 package brcomkassin.dungeonsClass.data.repository;
 
 import brcomkassin.commons.utils.KColoredLogger;
+import brcomkassin.dungeonsClass.data.DatabaseSource;
 import brcomkassin.dungeonsClass.data.model.MemberClass;
 import com.google.gson.Gson;
 import com.zaxxer.hikari.HikariDataSource;
 
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public class MemberClassImpl extends MemberClassRepository {
 
@@ -23,6 +29,7 @@ public class MemberClassImpl extends MemberClassRepository {
              var statement = connection.prepareStatement(
                      "CREATE TABLE IF NOT EXISTS member_class (" +
                              "id VARCHAR(36) PRIMARY KEY," +
+                             "classe VARCHAR(64) NOT NULL," +
                              "data TEXT NOT NULL)"
              )) {
             statement.execute();
@@ -31,21 +38,49 @@ public class MemberClassImpl extends MemberClassRepository {
         }
     }
 
+
     @Override
     public void merge(MemberClass memberClass) {
         String json = gson.toJson(memberClass);
 
         try (var connection = source.getConnection();
              var statement = connection.prepareStatement(
-                     "INSERT INTO member_class (`id`, `data`) VALUES (?, ?) ON DUPLICATE KEY UPDATE `data` = VALUES(`data`);"
+                     "INSERT INTO member_class (`id`, `classe`, `data`) " +
+                             "VALUES (?, ?, ?) " +
+                             "ON DUPLICATE KEY UPDATE `classe` = VALUES(`classe`), `data` = VALUES(`data`);"
              )) {
             statement.setString(1, memberClass.getId().toString());
-            statement.setString(2, json);
+            statement.setString(2, memberClass.getClasse());
+            statement.setString(3, json);
             statement.executeUpdate();
         } catch (SQLException e) {
             KColoredLogger.error("Erro ao salvar membro na class: " + memberClass.getDungeonClass().getName());
         }
     }
+
+    @Override
+    public List<MemberClass> findByClasse(String classe) {
+        List<MemberClass> members = new ArrayList<>();
+        try (var connection = source.getConnection();
+             var statement = connection.prepareStatement(
+                     "SELECT data FROM member_class WHERE classe = ?"
+             )) {
+            statement.setString(1, classe);
+            try (var result = statement.executeQuery()) {
+                while (result.next()) {
+                    String json = result.getString("data");
+                    MemberClass member = gson.fromJson(json, MemberClass.class);
+                    if (member != null) {
+                        members.add(member);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            KColoredLogger.error("Erro ao buscar membros da classe: " + classe);
+        }
+        return members;
+    }
+
 
     @Override
     public Optional<MemberClass> find(String id) {

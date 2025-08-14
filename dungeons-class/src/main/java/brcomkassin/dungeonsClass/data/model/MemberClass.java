@@ -41,5 +41,12 @@ public class MemberClass extends Entity<UUID> {
         return gson.toJson(this);
     }
 
+    @Override
+    public String toString() {
+        return "MemberClass{" +
+                "classe='" + classe + '\'' +
+                ", attributePoints=" + attributePoints +
+                '}';
+    }
 }
 

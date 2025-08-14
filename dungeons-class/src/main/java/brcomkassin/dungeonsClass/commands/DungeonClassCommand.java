@@ -10,6 +10,7 @@ import brcomkassin.dungeonsClass.internal.DungeonClassProvider;
 import brcomkassin.dungeonstranslator.api.TranslatorAPI;
 import brcomkassin.dungeonstranslator.lang.Lang;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
@@ -19,6 +20,7 @@ import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
 import java.util.*;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -118,7 +120,7 @@ public class DungeonClassCommand implements CommandExecutor, TabExecutor {
                 return false;
             }
 
-            classService.save(new MemberClass(target.getUniqueId(), className));
+            classService.registerMemberInClass(new MemberClass(target.getUniqueId(), className));
             sendMessage(target, "join.notify-target", Map.of("%sender%", sender.getName(), "%class%", className));
             return true;
         }).orElse(false);

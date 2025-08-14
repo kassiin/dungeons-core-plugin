@@ -15,9 +15,9 @@ public class MeteorFall extends BukkitRunnable {
 
     public static final double FALL_START_HEIGHT = 85.0;
     public static final double HORIZONTAL_OFFSET = 50.0;
-    public static final double FALL_SPEED_PER_TICK = 1.5;
+    public static final double FALL_SPEED_PER_TICK = 2.5;
     public static final double IMPACT_RADIUS = 10.0;
-    public static final double DAMAGE_AMOUNT = 20.0;
+    public static double DAMAGE_AMOUNT;
     public static final float ROTATION_SPEED_DEGREES = 3.0f;
     public static final float METEOR_SCALE = 5.0f;
     private final World world;
@@ -30,7 +30,7 @@ public class MeteorFall extends BukkitRunnable {
     private final Quaternionf cumulativeSpin;
     private final Particle.DustOptions dustOptions;
 
-    public MeteorFall(World world, Location impactLocation, Player caster) {
+    public MeteorFall(World world, Location impactLocation, Player caster, double damage) {
         this.world = world;
         this.impactLocation = impactLocation.clone();
         this.caster = caster;
@@ -38,6 +38,7 @@ public class MeteorFall extends BukkitRunnable {
         double randomAngle = Math.random() * 2 * Math.PI;
         double offsetX = Math.cos(randomAngle) * HORIZONTAL_OFFSET;
         double offsetZ = Math.sin(randomAngle) * HORIZONTAL_OFFSET;
+        DAMAGE_AMOUNT = damage;
         Location startLocation = this.impactLocation.clone().add(offsetX, FALL_START_HEIGHT, offsetZ);
 
         this.fallVector = this.impactLocation.toVector()
@@ -113,7 +114,7 @@ public class MeteorFall extends BukkitRunnable {
                 .forEach(entity -> ((LivingEntity) entity).damage(DAMAGE_AMOUNT, caster));
 
         Particle.DustOptions options = new Particle.DustOptions(dustOptions.getColor(), 15);
-        KTrigUtils.spawnCircleParticles(impactLocation, 4, 50, options);
+        KTrigUtils.spawnCircleParticles(impactLocation, 5, 50, options);
     }
 
     private void cleanup() {

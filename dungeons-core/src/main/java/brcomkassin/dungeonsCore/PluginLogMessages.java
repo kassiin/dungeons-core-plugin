@@ -61,4 +61,5 @@ public final class PluginLogMessages {
                 .text("Traduções ativas.").color(TRANSLATOR_PALETTE.end())
                 .build();
     }
+
 }

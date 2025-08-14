@@ -6,10 +6,12 @@ import brcomkassin.dungeonWeapons.ability.utils.AbilitiesName;
 import brcomkassin.dungeonWeapons.ability.utils.AvailableAbilities;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonWeapons.weapon.WeaponInfo;
+import brcomkassin.dungeonWeapons.weapon.WeaponRarity;
 import brcomkassin.dungeonWeapons.weapon.data.WeaponParticleMetadata;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
 import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineHandler;
 import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
+import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
@@ -25,22 +27,19 @@ public class BetaWeapon extends Weapon {
     public BetaWeapon() {
         super(WeaponInfo.builder()
                 .displayName(
-                        KGradient.apply("Beta", KGradient.PurplesAndMagenta.ELDRITCH.start(), KGradient.BluesAndCyans.DEEP_SEA.end(), true))
-                .material(Material.NETHERITE_SWORD)
+                        KGradient.apply("Beta", KGradient.PurplesAndMagenta.ELDRITCH.start(),
+                                KGradient.BluesAndCyans.DEEP_SEA.end(), true))
+                .material(Material.STONE_SWORD)
                 .generic("beta")
-                .availableAbilities(
-                        AvailableAbilities.of(AbilitiesName.METEOR_FALL)
-                )
+                .customModelData(2086)
                 .particleMetadata(
                         WeaponParticleMetadata.Builder.of()
                                 .color(255, 122, 122)
                                 .size(4)
                                 .build())
-                .isCustomModelItem(true)
+                .damage(45)
+                .rarity(WeaponRarity.LEGENDARY)
                 .build()
-
-
-
         );
     }
 
@@ -61,7 +60,7 @@ public class BetaWeapon extends Weapon {
                                     .animationId("skill")
                                     .removeAfterTicks(10)
                                     .speed(1.2)
-                                    .scale(0.7)
+                                    .scale(0.5)
                                     .build());
                 })
                 .run();

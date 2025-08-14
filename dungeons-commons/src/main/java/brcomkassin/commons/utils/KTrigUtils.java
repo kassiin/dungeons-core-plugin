@@ -11,6 +11,7 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
 public final class KTrigUtils {
@@ -42,6 +43,62 @@ public final class KTrigUtils {
         return locations;
     }
 
+
+    public static boolean isInsideCylinder(Location center, Location target, double radius, double height) {
+        if (!center.getWorld().equals(target.getWorld())) return false;
+
+        double dx = center.getX() - target.getX();
+        double dz = center.getZ() - target.getZ();
+        double dy = Math.abs(center.getY() - target.getY());
+
+        double distanceSquared = dx * dx + dz * dz;
+
+        return distanceSquared <= radius * radius && dy <= (height / 2);
+    }
+
+    public static List<Entity> getEntitiesInCylinder(Player player, Location center, double radius, double height) {
+        double searchRadius = radius + 1;
+
+        Collection<Entity> nearby = center.getWorld().getNearbyEntities(center, searchRadius, height / 2, searchRadius);
+        return nearby.stream()
+                .filter(entity -> !entity.equals(player))
+                .filter(entity -> isInsideCylinder(center, entity.getLocation(), radius, height))
+                .toList();
+    }
+
+    public static boolean isInsideCircle(Location center, Location target, double radius) {
+        if (!center.getWorld().equals(target.getWorld())) return false;
+
+        double dx = center.getX() - target.getX();
+        double dz = center.getZ() - target.getZ();
+        double distanceSquared = dx * dx + dz * dz;
+
+        return distanceSquared <= radius * radius;
+    }
+
+    public static List<Entity> getEntitiesInCircle(Player player, Location center, double radius) {
+        double searchRadius = radius + 1;
+
+        Collection<Entity> nearby = center.getWorld().getNearbyEntities(center, searchRadius, searchRadius, searchRadius);
+        return nearby.stream()
+                .filter(entity -> !entity.equals(player))
+                .filter(entity -> isInsideCircle(center, entity.getLocation(), radius))
+                .toList();
+    }
+
+    public static void drawParticleCircle(Location center, double radius, int points, Particle particle) {
+        World world = center.getWorld();
+        double increment = (2 * Math.PI) / points;
+
+        for (int i = 0; i < points; i++) {
+            double angle = i * increment;
+            double x = center.getX() + (radius * Math.cos(angle));
+            double z = center.getZ() + (radius * Math.sin(angle));
+            Location point = new Location(world, x, center.getY(), z);
+            world.spawnParticle(particle, point, 0, 0, 0, 0, 0);
+        }
+    }
+
     public static void drawParticleLine(Entity entity, Entity target, Particle.DustOptions particle, double spacing) {
         Location startPoint = entity.getLocation().add(0, 1, 0);
         Location endPoint = target.getLocation().add(0, 1, 0);
@@ -71,7 +128,6 @@ public final class KTrigUtils {
             world.spawnParticle(Particle.DUST, particleLocation, 1, 0, 0, 0, 0, dustOptions);
         }
     }
-
 
     public static void spawnCircleParticles(Location center, double radius, int points, Particle particle) {
         double increment = 2 * Math.PI / points;

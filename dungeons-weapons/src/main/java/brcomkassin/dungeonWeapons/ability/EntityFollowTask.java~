@@ -1,0 +1,112 @@
+package brcomkassin.dungeonWeapons.ability;
+
+import com.comphenix.protocol.PacketType;
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
+import com.comphenix.protocol.events.PacketContainer;
+import org.bukkit.Location;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
+
+public class EntityFollowTask extends BukkitRunnable {
+    private final Player player;
+    private final Entity entity;
+    private final ProtocolManager protocolManager;
+    private final double followSpeed;
+
+    public EntityFollowTask(Player player, Entity entity, double speed) {
+        this.player = player;
+        this.entity = entity;
+        this.protocolManager = ProtocolLibrary.getProtocolManager();
+        this.followSpeed = Math.min(1.0, Math.max(0.05, speed)); // Limita entre 0.05 e 1.0
+    }
+
+    @Override
+    public void run() {
+        if (!player.isOnline() || entity.isDead()) {
+            this.cancel();
+            return;
+        }
+
+        Location target = player.getLocation().clone();
+        Location current = entity.getLocation();
+        double distance = current.distance(target);
+
+        // Se estiver muito longe, teleporta instantaneamente
+        if (distance > 10) {
+            entity.teleport(target);
+            sendFullUpdate(entity, target);
+            return;
+        }
+
+        // Movimento suave interpolado
+        Vector direction = target.toVector().subtract(current.toVector());
+        Location newLocation = current.clone();
+
+        // Interpolação linear com aceleração/deceleração
+        double factor = Math.min(1, followSpeed * (distance < 2 ? 0.5 : 1));
+        newLocation.add(direction.normalize().multiply(factor));
+
+        // Atualiza a posição
+        updateEntityPosition(entity, current, newLocation);
+    }
+
+    private void updateEntityPosition(Entity entity, Location from, Location to) {
+        // 1. Atualiza a posição real no servidor (importante!)
+        entity.teleport(to);
+
+        // 2. Envia pacotes de movimento suave
+        if (from.distanceSquared(to) > 0.04) { // Se moveu mais de 0.2 blocos
+            sendRelativeMovement(entity, from, to);
+        } else {
+            sendHeadRotation(entity, to.getYaw());
+        }
+    }
+
+    private void sendRelativeMovement(Entity entity, Location from, Location to) {
+        PacketContainer packet = protocolManager.createPacket(PacketType.Play.Server.REL_ENTITY_MOVE_LOOK);
+
+        int deltaX = (int) ((to.getX() - from.getX()) * 4096);
+        int deltaY = (int) ((to.getY() - from.getY()) * 4096);
+        int deltaZ = (int) ((to.getZ() - from.getZ()) * 4096);
+
+        packet.getIntegers().write(0, entity.getEntityId());
+        packet.getShorts()
+                .write(0, (short) deltaX)
+                .write(1, (short) deltaY)
+                .write(2, (short) deltaZ);
+        packet.getBytes()
+                .write(0, (byte) (to.getYaw() * 256.0F / 360.0F))
+                .write(1, (byte) (to.getPitch() * 256.0F / 360.0F));
+        packet.getBooleans().write(0, true);
+
+        protocolManager.broadcastServerPacket(packet);
+    }
+
+    private void sendHeadRotation(Entity entity, float yaw) {
+        PacketContainer packet = protocolManager.createPacket(PacketType.Play.Server.ENTITY_HEAD_ROTATION);
+        packet.getIntegers().write(0, entity.getEntityId());
+        packet.getBytes().write(0, (byte) (yaw * 256.0F / 360.0F));
+        protocolManager.broadcastServerPacket(packet);
+    }
+
+    private void sendFullUpdate(Entity entity, Location location) {
+        // Envia teleporte + atualização de metadata
+        PacketContainer teleport = protocolManager.createPacket(PacketType.Play.Server.ENTITY_TELEPORT);
+        teleport.getIntegers()
+                .write(0, entity.getEntityId());
+        teleport.getDoubles()
+                .write(0, location.getX())
+                .write(1, location.getY())
+                .write(2, location.getZ());
+        teleport.getBytes()
+                .write(0, (byte) (location.getYaw() * 256.0F / 360.0F))
+                .write(1, (byte) (location.getPitch() * 256.0F / 360.0F));
+        teleport.getBooleans()
+                .write(0, true);
+
+        protocolManager.broadcastServerPacket(teleport);
+    }
+}

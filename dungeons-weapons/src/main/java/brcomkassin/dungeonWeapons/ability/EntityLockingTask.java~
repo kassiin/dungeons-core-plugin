@@ -1,0 +1,284 @@
+package brcomkassin.dungeonWeapons.ability;
+
+import brcomkassin.commons.utils.KColoredLogger;
+import com.comphenix.protocol.PacketType;
+import com.comphenix.protocol.ProtocolLibrary;
+import com.comphenix.protocol.ProtocolManager;
+import com.comphenix.protocol.events.PacketAdapter;
+import com.comphenix.protocol.events.PacketContainer;
+import com.comphenix.protocol.events.PacketEvent;
+import com.comphenix.protocol.reflect.StructureModifier;
+import org.bukkit.Location;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.util.Vector;
+
+import java.lang.reflect.Constructor;
+import java.util.function.Consumer;
+
+/**
+ * Uma tarefa reutilizável que prende uma entidade a um jogador usando pacotes de teleporte
+ * para um movimento perfeitamente suave, visível ao próprio jogador e aos outros próximos.
+ */
+public class EntityLockingTask extends BukkitRunnable {
+
+    private final JavaPlugin plugin;
+    private final Player target;
+    private final Entity follower;
+    private final long durationTicks;
+    private final Consumer<EntityLockingTask> onTick;
+    private final Runnable onFinish;
+
+    private final ProtocolManager protocolManager;
+    private long tickCounter = 0;
+
+    public EntityLockingTask(JavaPlugin plugin, Player target, Entity follower, long durationTicks,
+                             Consumer<EntityLockingTask> onTick, Runnable onFinish) {
+        this.plugin = plugin;
+        this.target = target;
+        this.follower = follower;
+        this.durationTicks = durationTicks;
+        this.onTick = onTick;
+        this.onFinish = onFinish;
+        this.protocolManager = ProtocolLibrary.getProtocolManager();
+    }
+
+    @Override
+    public void run() {
+        if (!target.isOnline() || !follower.isValid() || tickCounter >= durationTicks) {
+            finish();
+            return;
+        }
+
+        Location targetLocation = target.getLocation();
+        Vector velocity = follower.getVelocity();
+
+        protocolManager.addPacketListener(new PacketAdapter(plugin, PacketType.Play.Server.ENTITY_POSITION_SYNC) {
+            @Override
+            public void onPacketReceiving(PacketEvent event) {
+                super.onPacketReceiving(event);
+            }
+        });
+
+        PacketContainer syncPacket = protocolManager.createPacket(PacketType.Play.Server.ENTITY_POSITION_SYNC);
+
+        try {
+            syncPacket.getIntegers().write(0, follower.getEntityId());
+            Object positionMoveRotation = createPositionMoveRotation(
+                    targetLocation.getX(),
+                    targetLocation.getY(),
+                    targetLocation.getZ(),
+                    velocity.getX(),
+                    velocity.getY(),
+                    velocity.getZ(),
+                    targetLocation.getYaw(),
+                    targetLocation.getPitch()
+            );
+
+            syncPacket.getModifier().write(1, positionMoveRotation);
+            syncPacket.getBooleans().write(0, follower.isOnGround());
+
+        } catch (Exception e) {
+            KColoredLogger.error("Erro ao configurar pacote ENTITY_POSITION_SYNC: " + e.getMessage());
+            finish();
+            return;
+        }
+
+        try {
+            protocolManager.sendServerPacket(target, syncPacket);
+            for (Entity nearby : target.getNearbyEntities(50, 50, 50)) {
+                if (nearby instanceof Player nearbyPlayer) {
+                    protocolManager.sendServerPacket(nearbyPlayer, syncPacket);
+                }
+            }
+        } catch (Exception e) {
+            KColoredLogger.error("Falha ao enviar pacote ENTITY_POSITION_SYNC: " + e.getMessage());
+            finish();
+            return;
+        }
+
+        if (onTick != null) {
+            onTick.accept(this);
+        }
+
+        tickCounter++;
+    }
+
+    private Object createPositionMoveRotation(double x, double y, double z,
+                                              double deltaX, double deltaY, double deltaZ,
+                                              float yRot, float xRot) {
+        try {
+            Class<?> positionMoveRotationClass = Class.forName("net.minecraft.world.entity.PositionMoveRotation");
+            Class<?> vec3Class = Class.forName("net.minecraft.world.phys.Vec3");
+
+            Constructor<?> vec3Constructor = vec3Class.getConstructor(double.class, double.class, double.class);
+            Object position = vec3Constructor.newInstance(x, y, z);
+            Object deltaMovement = vec3Constructor.newInstance(deltaX, deltaY, deltaZ);
+
+            try {
+                Constructor<?> constructor = positionMoveRotationClass.getConstructor(
+                        vec3Class, vec3Class, float.class, float.class
+                );
+                return constructor.newInstance(position, deltaMovement, yRot, xRot);
+            } catch (NoSuchMethodException e) {
+                Constructor<?> fallbackConstructor = positionMoveRotationClass.getConstructor(
+                        double.class, double.class, double.class,
+                        double.class, double.class, double.class,
+                        float.class, float.class
+                );
+                return fallbackConstructor.newInstance(x, y, z, deltaX, deltaY, deltaZ, yRot, xRot);
+            }
+
+        } catch (Exception e) {
+            KColoredLogger.error("Erro detalhado ao criar PositionMoveRotation:");
+            e.printStackTrace();
+            throw new RuntimeException("Failed to create PositionMoveRotation", e);
+        }
+    }
+
+    // Alternativa mais simples usando ProtocolLib Wrapper (se disponível)
+    private Object createPositionMoveRotationSimple(double x, double y, double z,
+                                                    double deltaX, double deltaY, double deltaZ,
+                                                    float yaw, float pitch) {
+        try {
+            // Se ProtocolLib tem wrapper para PositionMoveRotation
+            return ProtocolLibrary.getProtocolManager()
+                    .createPacket(PacketType.Play.Server.ENTITY_POSITION_SYNC)
+                    .getModifier()
+                    .read(1); // Pega o valor padrão e modifica
+        } catch (Exception e) {
+            return createPositionMoveRotation(x, y, z, deltaX, deltaY, deltaZ, yaw, pitch);
+        }
+    }
+
+    private void printPacketFields(Player player, PacketType packetType) {
+        try {
+            // Cabeçalho informativo
+            String header = "=== DEBUG DE PACOTE ===";
+            player.sendMessage("§6§l" + header);
+            KColoredLogger.info(header);
+
+            // Tipo do pacote
+            String typeInfo = "Tipo: " + packetType;
+            player.sendMessage("§e" + typeInfo);
+            KColoredLogger.info(typeInfo);
+
+            // Informações básicas do pacote
+            Class<?> packetClass = packetType.getPacketClass();
+            String nmsClassInfo = "Classe NMS: " + packetClass.getName();
+            player.sendMessage("§e" + nmsClassInfo);
+            KColoredLogger.info(nmsClassInfo);
+
+            String handlerInfo = "ProtocolLib Handler: " + packetType.getPacketClass().getSimpleName();
+            player.sendMessage("§e" + handlerInfo);
+            KColoredLogger.info(handlerInfo);
+
+            // Cria um pacote de exemplo
+            PacketContainer dummyPacket = protocolManager.createPacket(packetType);
+            String packetCreated = "Pacote criado com sucesso!";
+            player.sendMessage("§a" + packetCreated);
+            KColoredLogger.info(packetCreated);
+
+            // Mostra estrutura NMS (usando reflection)
+            String nmsHeader = "Campos NMS (via Reflection):";
+            player.sendMessage("§6§l" + nmsHeader);
+            KColoredLogger.info(nmsHeader);
+
+            for (java.lang.reflect.Field field : packetClass.getDeclaredFields()) {
+                field.setAccessible(true);
+                String fieldInfo = field.getName() + ": " + field.getType().getSimpleName();
+                player.sendMessage(" §7- §e" + fieldInfo);
+                KColoredLogger.info(" - " + fieldInfo);
+            }
+
+            // Mostra estrutura ProtocolLib
+            String protocolLibHeader = "Estrutura ProtocolLib:";
+            player.sendMessage("§6§l" + protocolLibHeader);
+            KColoredLogger.info(protocolLibHeader);
+
+            String modifiersInfo = "Modificadores: " + dummyPacket.getModifier().getFields() + " campos";
+            player.sendMessage(" §7- §e" + modifiersInfo);
+            KColoredLogger.info(" - " + modifiersInfo);
+
+            // Lista todos os modificadores com índices
+            for (int i = 0; i < dummyPacket.getModifier().getFields().size(); i++) {
+                try {
+                    Object value = dummyPacket.getModifier().read(i);
+                    String fieldValue = i + ": " +
+                            (value != null ? value.getClass().getSimpleName() : "null") +
+                            " = " + value;
+                    player.sendMessage("   §7" + fieldValue);
+                    KColoredLogger.info("   " + fieldValue);
+                } catch (Exception e) {
+                    String errorMsg = i + ": ERRO - " + e.getMessage();
+                    player.sendMessage("   §7" + errorMsg);
+                    KColoredLogger.error("   " + errorMsg);
+                }
+            }
+
+            // Mostra estruturas específicas por tipo
+            String specificHeader = "Estruturas Específicas:";
+            player.sendMessage("§6§l" + specificHeader);
+            KColoredLogger.info(specificHeader);
+
+            showStructure(player, "Integers", dummyPacket.getIntegers());
+            showStructure(player, "Doubles", dummyPacket.getDoubles());
+            showStructure(player, "Floats", dummyPacket.getFloat());
+            showStructure(player, "Shorts", dummyPacket.getShorts());
+            showStructure(player, "Bytes", dummyPacket.getBytes());
+            showStructure(player, "Booleans", dummyPacket.getBooleans());
+            showStructure(player, "Strings", dummyPacket.getStrings());
+
+        } catch (Exception e) {
+            String errorMsg = "Erro ao analisar pacote: " + e.getMessage();
+            player.sendMessage("§c" + errorMsg);
+            KColoredLogger.error(errorMsg);
+            e.printStackTrace();
+        }
+    }
+
+    private void showStructure(Player player, String name, StructureModifier<?> modifier) {
+        try {
+            String structureHeader = name + ": " + modifier.size() + " campos";
+            player.sendMessage(" §7- §e" + structureHeader);
+            KColoredLogger.info(" - " + structureHeader);
+
+            for (int i = 0; i < modifier.size(); i++) {
+                try {
+                    Object value = modifier.read(i);
+                    String fieldValue = i + ": " +
+                            (value != null ? value.getClass().getSimpleName() : "null") +
+                            " = " + value;
+                    player.sendMessage("   §7" + fieldValue);
+                    KColoredLogger.info("   " + fieldValue);
+                } catch (Exception e) {
+                    String errorMsg = i + ": ERRO - " + e.getMessage();
+                    player.sendMessage("   §7" + errorMsg);
+                    KColoredLogger.error("   " + errorMsg);
+                }
+            }
+        } catch (Exception e) {
+            String errorMsg = "Erro em " + name + ": " + e.getMessage();
+            player.sendMessage(" §c- " + errorMsg);
+            KColoredLogger.error(" - " + errorMsg);
+        }
+    }
+
+    public long getCurrentTick() {
+        return this.tickCounter;
+    }
+
+    private void finish() {
+        this.cancel();
+        if (onFinish != null) {
+            new BukkitRunnable() {
+                @Override
+                public void run() {
+                    onFinish.run();
+                }
+            }.runTask(plugin);
+        }
+    }
+}

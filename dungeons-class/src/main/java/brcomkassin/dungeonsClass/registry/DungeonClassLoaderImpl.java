@@ -34,7 +34,6 @@ public class DungeonClassLoaderImpl implements DungeonClassLoader {
                 return;
             }
 
-
             DungeonClass dungeonClass = new DungeonClass(className);
 
             for (String attributeKey : attributesSection.getKeys(false)) {

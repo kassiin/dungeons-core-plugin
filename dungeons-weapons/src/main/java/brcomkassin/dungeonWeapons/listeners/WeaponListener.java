@@ -1,9 +1,13 @@
 package brcomkassin.dungeonWeapons.listeners;
 
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
+import brcomkassin.dungeonWeapons.ModelEngineAnimationCache;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.cache.PlayerAbilityInUseCache;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
+import brcomkassin.dungeonWeapons.cooldown.CaffeineCooldownService;
+import brcomkassin.dungeonWeapons.cooldown.CooldownKey;
+import brcomkassin.dungeonWeapons.cooldown.CooldownService;
 import brcomkassin.dungeonWeapons.event.WeaponAbilityUseEvent;
 import brcomkassin.dungeonWeapons.event.WeaponUseEvent;
 import brcomkassin.dungeonWeapons.manager.WeaponManager;
@@ -14,24 +18,29 @@ import brcomkassin.commons.utils.*;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.Tag;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
-import java.util.UUID;
+import java.time.Duration;
+import java.util.Optional;
 
 public class WeaponListener implements Listener {
 
     private final WeaponManager weaponManager;
+    private final CooldownService cooldownService = CaffeineCooldownService.getInstance();
     private final TranslatorPrefix prefix = DungeonWeaponsModule.getPrefix();
 
     public WeaponListener(WeaponManager weaponManager) {
@@ -44,6 +53,8 @@ public class WeaponListener implements Listener {
 
         if (!(damager instanceof Player player)) return;
 
+        if (event.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
+
         ItemStack item = player.getInventory().getItemInMainHand();
 
         if (item.isEmpty()) return;
@@ -54,7 +65,24 @@ public class WeaponListener implements Listener {
 
         if (weapon == null) return;
 
+        double damage = weapon.getDamageWithMultiplier();
+
         weapon.onHit(player, target);
+
+      //  if (ModelEngineAnimationCache.get(player.getUniqueId()) != null) return;
+        event.setDamage(damage);
+    }
+
+    @EventHandler
+    public void onItemDamage(PlayerItemDamageEvent event) {
+        ItemStack item = event.getItem();
+
+        if (!Tag.ITEMS_SWORDS.isTagged(item.getType())) return;
+
+        Weapon weapon = weaponManager.getWeapon(item);
+        if (weapon != null) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler
@@ -66,8 +94,21 @@ public class WeaponListener implements Listener {
         Location location = event.getLocation();
         WeaponAbility ability = weapon.getCurrentAbility();
 
-        WeaponAbilityUseEvent useEvent = new WeaponAbilityUseEvent(player, target, weapon, location, ability);
-        Bukkit.getPluginManager().callEvent(useEvent);
+        CooldownKey key = new CooldownKey(weapon.getId().toString(), ability.getDisplayName());
+        Optional<Duration> remainingCooldown = cooldownService.getRemainingCooldown(key);
+
+        double damage = weapon.getDamageWithMultiplier() + ability.damage();
+
+        remainingCooldown.ifPresentOrElse(duration -> {
+                    String rawCooldown = TranslatorAPI.of(prefix).getMessage(player, "weapon-command.cooldown-active");
+                    String formatted = rawCooldown.replace("%time%", KDecimalFormatUtil.format(duration.getSeconds()));
+                    KMessage.ActionBar.send(player, Component.text(formatted));
+                },
+                () -> {
+                    WeaponAbilityUseEvent useEvent = new WeaponAbilityUseEvent(player, target, weapon, location, ability, damage);
+                    Bukkit.getPluginManager().callEvent(useEvent);
+                    cooldownService.setCooldown(key, Duration.ofSeconds(ability.cooldown()));
+                });
     }
 
     @EventHandler
@@ -76,22 +117,14 @@ public class WeaponListener implements Listener {
         Entity target = event.getTarget();
         Weapon weapon = event.getWeapon();
         WeaponAbility ability = event.getAbility();
-        UUID uuid = player.getUniqueId();
 
-        boolean cooldown = KCooldownManagerUtils
-                .isOnCooldown(uuid, KCooldownManagerUtils.CooldownType.ABILITY, ability.getDisplayName());
+        double damage = weapon.getDamageWithMultiplier() + ability.damage();
 
-        if (cooldown) {
-            double remaining = KCooldownManagerUtils.getRemaining(uuid,
-                    KCooldownManagerUtils.CooldownType.ABILITY, ability.getDisplayName()) / 1000.0;
+        // player.sendMessage("damage ability weapon" + weapon.getDamageWithMultiplier());
+        // player.sendMessage("damage ability " + ability.damage());
+        // player.sendMessage("damage ability total " + damage);
 
-            String rawCooldown = TranslatorAPI.of(prefix).getMessage(player, "weapon-command.cooldown-active");
-            String formatted = rawCooldown.replace("%time%", KDecimalFormatUtil.format(remaining));
-
-            KMessage.ActionBar.send(player, Component.text(formatted));
-            return;
-        }
-        AbilityContext context = new AbilityContext(player, target, weapon, event.getLocation());
+        AbilityContext context = new AbilityContext(player, target, weapon, event.getLocation(), damage);
         weapon.performSkill(ability, context);
         PlayerAbilityInUseCache.add(ability.getDisplayName(), player.getName());
     }
@@ -173,9 +206,10 @@ public class WeaponListener implements Listener {
         Weapon weapon = weaponManager.getWeapon(item);
         if (weapon == null) return;
 
-        weapon.cycleAbility();
+        weapon.cycleAbility(player);
 
         WeaponAbility ability = weapon.getCurrentAbility();
+
         if (ability == null) {
 
             String heyMessage = TranslatorAPI.of(prefix).getMessage(player, "ability-system.hey");

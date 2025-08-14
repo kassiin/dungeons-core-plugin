@@ -2,31 +2,38 @@ package brcomkassin.dungeonWeapons.ability.utils;
 
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.Collectors;
+
 
 public class AvailableAbilities {
 
-    private List<WeaponAbility> abilities = new ArrayList<>();
+    private final Set<WeaponAbility> abilities = new HashSet<>();
 
-    public AvailableAbilities(WeaponAbility... weaponAbilities) {
-        abilities = List.of(weaponAbilities);
+    private AvailableAbilities(Collection<WeaponAbility> weaponAbilities) {
+        if (weaponAbilities != null) {
+            this.abilities.addAll(weaponAbilities);
+        }
     }
 
-    public static AvailableAbilities of(WeaponAbility... weaponAbilities) {
+    @SafeVarargs
+    public static AvailableAbilities of(Optional<WeaponAbility>... weaponAbilities) {
+        return new AvailableAbilities(Arrays.stream(weaponAbilities)
+                .filter(Optional::isPresent)
+                .map(Optional::get)
+                .collect(Collectors.toSet()));
+    }
+
+    public static AvailableAbilities empty() {
+        return new AvailableAbilities(Collections.emptySet());
+    }
+
+    public static AvailableAbilities of(Collection<WeaponAbility> weaponAbilities) {
         return new AvailableAbilities(weaponAbilities);
     }
 
-    public static AvailableAbilities of(List<WeaponAbility> weaponAbilities) {
-        return new AvailableAbilities(weaponAbilities);
-    }
-
-    public AvailableAbilities(List<WeaponAbility> weaponAbilities) {
-        abilities = weaponAbilities;
-    }
-
-    public List<WeaponAbility> getAbilities() {
-        return abilities;
+    public Set<WeaponAbility> getAbilities() {
+        return this.abilities;
     }
 
     public void addAbility(WeaponAbility ability) {
@@ -40,5 +47,4 @@ public class AvailableAbilities {
     public boolean containsAbility(WeaponAbility ability) {
         return abilities.contains(ability);
     }
-
 }

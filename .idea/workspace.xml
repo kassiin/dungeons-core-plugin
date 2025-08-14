@@ -64,12 +64,13 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Interface" />
+        <option value="Enum" />
         <option value="Class" />
       </list>
     </option>
   </component>
   <component name="HighlightingSettingsPerFile">
-    <setting file="jar://$PROJECT_DIR$/libs/dungeon-weapons-1.0-SNAPSHOT.jar!/brcomkassin/dungeonWeapons/api/WeaponAPI.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.dmulloy2/ProtocolLib/5.4.0/c179fdedd94524b53101792ee9b5033fec737c58/ProtocolLib-5.4.0.jar!/com/comphenix/protocol/PacketType.class" root0="SKIP_INSPECTION" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -90,6 +91,7 @@
     &quot;Gradle.dungeons-core:dungeons-core [shadowJar].executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;com.codeium.enabled&quot;: &quot;true&quot;,
+    &quot;ignore_missing_gitignore&quot;: &quot;true&quot;,
     &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
     &quot;jdk.selected.JDK&quot;: &quot;21&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
@@ -249,8 +251,8 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.dungeons-core:dungeons-core [shadowJar]" />
-        <item itemvalue="Gradle.dungeons-core:dungeons-core [jar]" />
         <item itemvalue="Gradle.dungeons-core:dungeons-core [knows]" />
+        <item itemvalue="Gradle.dungeons-core:dungeons-core [jar]" />
         <item itemvalue="Gradle.dungeons-core [clean]" />
         <item itemvalue="Gradle.dungeons-core [shadowJar]" />
       </list>
