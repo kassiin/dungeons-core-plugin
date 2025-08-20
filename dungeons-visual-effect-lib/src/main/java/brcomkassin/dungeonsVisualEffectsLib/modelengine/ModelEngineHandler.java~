@@ -4,24 +4,20 @@ import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
 import com.ticxo.modelengine.api.ModelEngineAPI;
 import com.ticxo.modelengine.api.animation.handler.AnimationHandler;
-import com.ticxo.modelengine.api.generator.parser.ModelParser;
 import com.ticxo.modelengine.api.model.ActiveModel;
 import com.ticxo.modelengine.api.model.ModeledEntity;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.Consumer;
-import java.util.function.Supplier;
 
 public final class ModelEngineHandler {
 
@@ -83,22 +79,17 @@ public final class ModelEngineHandler {
         );
 
         if (animationInfo.getRemoveAfterTicks() > 0) {
-            new BukkitRunnable() {
-                @Override
-                public void run() {
-                    try {
-                        if (!modeledEntity.isDestroyed()) {
-                            ModelEngineEntityCache.unregister(baseEntity.getUniqueId());
-                            modeledEntity.destroy();
-                            baseEntity.remove();
-                        }
-
-                    } catch (Exception ignore) {
+            Bukkit.getRegionScheduler().runDelayed(plugin,baseEntity.getLocation(), scheduledTask -> {
+                try {
+                    if (!modeledEntity.isDestroyed()) {
+                        ModelEngineEntityCache.unregister(baseEntity.getUniqueId());
+                        modeledEntity.destroy();
+                        baseEntity.remove();
                     }
+                } catch (Exception ignore) {
                 }
-            }.runTaskLater(plugin, animationInfo.getRemoveAfterTicks());
+            }, animationInfo.getRemoveAfterTicks());
         }
-
         return Optional.of(baseEntity);
     }
 
@@ -120,7 +111,6 @@ public final class ModelEngineHandler {
         }
 
         activeModel.setScale(scale);
-
         modeledEntity.addModel(activeModel, true);
         modeledEntity.setBaseEntityVisible(false);
 

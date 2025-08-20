@@ -1,12 +1,12 @@
 package brcomkassin.api;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class DungeonsModuleRegistry {
 
-    private static final List<DungeonsModule> MODULES = new ArrayList<>();
+    private static final List<DungeonsModule> MODULES = new CopyOnWriteArrayList<>();
 
     public static void register(DungeonsModule module) {
         MODULES.add(module);

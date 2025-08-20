@@ -1,0 +1,6 @@
+package brcomkassin.dungeonsVisualEffectsLib.api;
+
+public interface IAnimatedEntityBM {
+
+    void destroy();
+}

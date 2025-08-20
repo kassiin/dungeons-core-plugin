@@ -1,7 +1,8 @@
 package brcomkassin.dungeonsVisualEffectsLib.context.example;
 
+import brcomkassin.dungeonsVisualEffectsLib.api.IModelProvider;
+import brcomkassin.dungeonsVisualEffectsLib.api.ModelProvider;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
-import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineHandler;
 import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -12,6 +13,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class ContextExample implements Listener {
 
+        private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
+
     @EventHandler
     public void onPlayer(EntityDamageByEntityEvent event) {
         Entity damage = event.getDamager();
@@ -21,7 +24,7 @@ public class ContextExample implements Listener {
             Entity entity = event.getEntity();
 
             VisualEffectScheduler.schedule(0)
-                    .then(ctx -> ModelEngineHandler.playAnimation(JavaPlugin.getProvidingPlugin(null),
+                    .then(ctx -> modelProvider.playAnimation(JavaPlugin.getProvidingPlugin(null),
                             entity.getLocation().add(0, 1, 0),
                             AnimationInfo.builder()
                                     .modelId("thunder_slash_3")
@@ -31,7 +34,7 @@ public class ContextExample implements Listener {
                                     .scale(0.5)
                                     .build())
                     )
-                    .thenAfter(0, ctx -> ModelEngineHandler.playAnimation(JavaPlugin.getProvidingPlugin(null),
+                    .thenAfter(0, ctx -> modelProvider.playAnimation(JavaPlugin.getProvidingPlugin(null),
                             entity.getLocation().add(0, 1, 0),
                             AnimationInfo.builder()
                                     .modelId("thunder_slash_3")
@@ -41,7 +44,7 @@ public class ContextExample implements Listener {
                                     .scale(0.5)
                                     .build())
                     )
-                    .run();
+                    .run(entity.getLocation());
         }
     }
 

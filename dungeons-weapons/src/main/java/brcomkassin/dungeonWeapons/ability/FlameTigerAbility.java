@@ -2,8 +2,9 @@ package brcomkassin.dungeonWeapons.ability;
 
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
+import brcomkassin.dungeonsVisualEffectsLib.api.IModelProvider;
+import brcomkassin.dungeonsVisualEffectsLib.api.ModelProvider;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
-import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineHandler;
 import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
@@ -15,33 +16,34 @@ import java.util.Optional;
 public class FlameTigerAbility extends WeaponAbility {
 
     private static final String MODEL_ID = "flame_tiger_1";
+    private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
 
     @Override
     public void execute(AbilityContext abilityContext) {
         Player player = abilityContext.player();
 
-        VisualEffectScheduler.schedule(0)
+        VisualEffectScheduler.schedule(1)
                 .then(ctx -> {
-                    Optional<Entity> optionalEntity = ModelEngineHandler.playAnimation(DungeonWeaponsModule.getPlugin(),
+                    Optional<Entity> optionalEntity = modelProvider.playAnimation(DungeonWeaponsModule.getPlugin(),
                             player.getLocation(),
                             AnimationInfo.builder()
                                     .modelId(MODEL_ID)
                                     .animationId("animation")
-                                    .scale(1.7)
                                     .removeAfterTicks(40)
-                                    .build(),
-                            player.getWorld().spawnEntity(player.getLocation(), EntityType.PIG)
+                                    .build()
                     );
                     if (optionalEntity.isPresent()) {
                         Entity entity = optionalEntity.get();
+
                         Location origin = player.getLocation();
                         Vector direction = origin.getDirection().normalize();
                         double speed = 2.0;
                         entity.setVelocity(direction.multiply(speed));
 
-                        Bukkit.getScheduler().runTaskTimer(DungeonWeaponsModule.getPlugin(), task -> {
+                        Bukkit.getRegionScheduler().runAtFixedRate(DungeonWeaponsModule.getPlugin(), entity.getLocation(), (scheduledTask) -> {
+
                             if (entity.isDead()) {
-                                task.cancel();
+                                scheduledTask.cancel();
                                 return;
                             }
                             entity.getNearbyEntities(5, 4, 5).forEach(e -> {
@@ -52,10 +54,9 @@ public class FlameTigerAbility extends WeaponAbility {
                                     living.damage(abilityContext.damage(), player);
                                 }
                             });
-                        }, 0L, 2L);
+                        }, 1L, 2L);
                     }
-                })
-                .run();
+                }).run(player.getLocation());
     }
 
     @Override

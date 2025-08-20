@@ -2,8 +2,9 @@ package brcomkassin.dungeonWeapons.ability;
 
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
+import brcomkassin.dungeonsVisualEffectsLib.api.IModelProvider;
+import brcomkassin.dungeonsVisualEffectsLib.api.ModelProvider;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
-import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineHandler;
 import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
 import org.bukkit.Location;
 import org.bukkit.entity.*;
@@ -13,6 +14,8 @@ import org.bukkit.util.Vector;
 import java.util.Collection;
 
 public class MagicAbility extends WeaponAbility {
+
+    private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
 
     @Override
     public void execute(AbilityContext abilityContext) {
@@ -61,7 +64,7 @@ public class MagicAbility extends WeaponAbility {
 
         Vector velocity = direction.multiply(1.2);
 
-        ItemDisplay projectile = spawnProjectileEntity(spawnPoint, model);
+        Entity projectile = spawnProjectileEntity(spawnPoint, model);
 
         new BukkitRunnable() {
             int lifeTicks = 0;
@@ -106,7 +109,7 @@ public class MagicAbility extends WeaponAbility {
 
         VisualEffectScheduler.schedule(0)
                 .then(ctx -> {
-                    ModelEngineHandler.playAnimation(DungeonWeaponsModule.getPlugin(),
+                    modelProvider.playAnimation(DungeonWeaponsModule.getPlugin(),
                             orientedImpactLocation,
                             AnimationInfo.builder()
                                     .modelId("mf_class_witch_normalattack_end")
@@ -114,12 +117,12 @@ public class MagicAbility extends WeaponAbility {
                                     .scale(1.5)
                                     .build());
                 })
-                .run();
+                .run(impactLocation);
     }
 
     private ItemDisplay spawnProjectileEntity(Location loc, String model) {
-        ItemDisplay stand = ModelEngineHandler.defaultBaseEntity(loc);
-        ModelEngineHandler.loadModel(stand, model, 1.5);
+        ItemDisplay stand = (ItemDisplay) modelProvider.defaultBaseEntity(loc);
+        modelProvider.loadModel(stand, model, 1.5);
         return stand;
     }
 

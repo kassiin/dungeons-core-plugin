@@ -9,11 +9,12 @@ import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class LangFileGenerator {
 
     private final JavaPlugin plugin;
-    private final Map<String, FileConfiguration> configs = new HashMap<>();
+    private final Map<String, FileConfiguration> configs = new ConcurrentHashMap<>();
 
     public LangFileGenerator(JavaPlugin plugin, TranslatorPrefix translatorPrefix) {
         this.plugin = plugin;

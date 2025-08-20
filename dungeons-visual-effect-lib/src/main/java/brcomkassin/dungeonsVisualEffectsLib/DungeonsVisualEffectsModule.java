@@ -8,9 +8,9 @@ import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
 
+@Getter
 public class DungeonsVisualEffectsModule implements DungeonsModule {
-    @Getter
-    private JavaPlugin plugin;
+    private final JavaPlugin plugin;
 
     public DungeonsVisualEffectsModule(JavaPlugin plugin) {
         this.plugin = plugin;

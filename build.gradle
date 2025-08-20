@@ -29,5 +29,6 @@ subprojects {
         implementation 'com.zaxxer:HikariCP:5.1.0'
         implementation 'com.github.ben-manes.caffeine:caffeine:3.2.2'
         compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
+        compileOnly("io.github.toxicity188:bettermodel:1.11.2")
     }
 }

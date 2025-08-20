@@ -3,8 +3,9 @@ package brcomkassin.dungeonWeapons.ability;
 import brcomkassin.commons.utils.KTrigUtils;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
+import brcomkassin.dungeonsVisualEffectsLib.api.IModelProvider;
+import brcomkassin.dungeonsVisualEffectsLib.api.ModelProvider;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
-import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineHandler;
 import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -12,6 +13,8 @@ import org.bukkit.entity.*;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class DemonicCircle extends WeaponAbility {
+
+        private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
 
     @Override
     public void execute(AbilityContext abilityContext) {
@@ -23,7 +26,7 @@ public class DemonicCircle extends WeaponAbility {
 
         VisualEffectScheduler.schedule(0)
                 .then(ctx -> {
-                    ModelEngineHandler.playAnimation(DungeonWeaponsModule.getPlugin(),
+                    modelProvider.playAnimation(DungeonWeaponsModule.getPlugin(),
                             player.getLocation(),
                             AnimationInfo.builder()
                                     .modelId("mf_class_witch_sneak_rightclick_st_vfx_inncircle")
@@ -31,7 +34,7 @@ public class DemonicCircle extends WeaponAbility {
                                     .removeAfterTicks(20 * 12)
                                     .scale(0.8)
                                     .build());
-                    ModelEngineHandler.playAnimation(DungeonWeaponsModule.getPlugin(),
+                    modelProvider.playAnimation(DungeonWeaponsModule.getPlugin(),
                             player.getLocation(),
                             AnimationInfo.builder()
                                     .modelId("mf_class_witch_holdshift_vfx")
@@ -65,7 +68,7 @@ public class DemonicCircle extends WeaponAbility {
                             timer++;
                         }
                     }.runTaskTimer(DungeonWeaponsModule.getPlugin(), 0, 10);
-                }).run();
+                }).run(player.getLocation());
     }
 
     @Override

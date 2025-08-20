@@ -1,6 +1,6 @@
 package brcomkassin.dungeonsVisualEffectsLib.listeners;
 
-import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineEntityCache;
+import brcomkassin.dungeonsVisualEffectsLib.modelengine.cache.ModelEngineEntityCache;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;

@@ -1,19 +1,18 @@
 package brcomkassin.dungeonsClass.data.model;
 
-import brcomkassin.dungeonsClass.api.DungeonClassAPI;
+import brcomkassin.dungeonsClass.data.service.DungeonClassService;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 @Getter
 @AllArgsConstructor
 public class DungeonClass {
 
     private final String name;
-    private final List<UUID> members = new ArrayList<>();
+    private final List<UUID> members = new CopyOnWriteArrayList<>();
 
     public void addMember(UUID uuid) {
         members.add(uuid);
@@ -27,15 +26,9 @@ public class DungeonClass {
         return members.contains(uuid);
     }
 
-    public List<MemberClass> getMembers() {
-        List<MemberClass> memberClasses = new ArrayList<>();
-        DungeonClass classe = DungeonClassAPI.get().getMemberClassService().getClass(name);
-
-//        for (UUID uuid : members) {
-//            memberClasses.add(DungeonClassAPI.get().getMemberClassService().getMemberClass(uuid));
-//        }
-
-        return memberClasses;
+    public List<MemberClass> getMembers(DungeonClassService service) {
+        DungeonClass dungeonClass = service.getClass(name);
+        return service.getMembers(dungeonClass);
     }
 
 }

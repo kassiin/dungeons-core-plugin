@@ -2,14 +2,11 @@ package brcomkassin.dungeonWeapons.ability;
 
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
-import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineHandler;
-import com.ticxo.modelengine.api.animation.handler.AnimationHandler;
-import com.ticxo.modelengine.api.model.ActiveModel;
-import com.ticxo.modelengine.api.model.ModeledEntity;
-import org.bukkit.Bukkit;
+import brcomkassin.dungeonsVisualEffectsLib.api.IModelProvider;
+import brcomkassin.dungeonsVisualEffectsLib.api.ModelProvider;
+import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
@@ -18,30 +15,25 @@ import java.util.Collection;
 import java.util.Optional;
 
 public class RuptureAbility extends WeaponAbility {
+    private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
+
     @Override
     public void execute(AbilityContext abilityContext) {
         Player player = abilityContext.player();
-        ItemDisplay display = ModelEngineHandler.defaultBaseEntity(player.getLocation());
-        display.getLocation().setDirection(player.getLocation().getDirection());
-        ModeledEntity modeledEntity = ModelEngineHandler.loadModel(display, "vicious_strike_1", 1.5);
+        Location origin = player.getLocation().add(0, 1, 0);
 
-        if (modeledEntity == null) {
-            display.remove();
-            return;
-        }
-        Optional<ActiveModel> optionalActiveModel = ModelEngineHandler.activeModel(modeledEntity, "vicious_strike_1");
+        Optional<Entity> optionalEffectEntity = modelProvider.playAnimation(
+                DungeonWeaponsModule.getPlugin(),
+                origin,
+                AnimationInfo.builder()
+                        .modelId("vicious_strike_1")
+                        .animationId("animation")
+                        .looping(false)
+                        .removeAfterTicks(50L)
+                        .scale(1.5)
+                        .build()
+        );
 
-        if (optionalActiveModel.isEmpty()) {
-            modeledEntity.destroy();
-            display.remove();
-            return;
-        }
-
-        ActiveModel activeModel = optionalActiveModel.get();
-        AnimationHandler animationHandler = activeModel.getAnimationHandler();
-        animationHandler.playAnimation("animation", 0.3, 0.3, 0.3, false);
-
-        Location origin = display.getLocation();
         Vector direction = origin.getDirection().normalize();
 
         Vector right = direction.clone().crossProduct(new Vector(0, 1, 0)).normalize();
@@ -52,7 +44,7 @@ public class RuptureAbility extends WeaponAbility {
         double damageAmount = 6.0;
 
         for (Entity entity : nearbyEntities) {
-            if (entity.equals(player) || entity.equals(display) || !(entity instanceof LivingEntity livingEntity)) {
+            if (entity.equals(player) || optionalEffectEntity.isPresent() && entity.equals(optionalEffectEntity.get()) || !(entity instanceof LivingEntity livingEntity)) {
                 continue;
             }
 
@@ -83,12 +75,6 @@ public class RuptureAbility extends WeaponAbility {
             pushVector.setY(verticalPushStrength);
             livingEntity.setVelocity(livingEntity.getVelocity().add(pushVector));
         }
-
-        Bukkit.getScheduler().runTaskLater(DungeonWeaponsModule.getPlugin(), () -> {
-            if (display != null) {
-                display.remove();
-            }
-        }, 50L);
     }
 
     @Override

@@ -49,7 +49,6 @@ public final class DungeonWeaponsModule implements DungeonsModule {
         weaponInitializer.registryAbilities(MeteorFallAbility::new);
         weaponInitializer.registryAbilities(DemonicCircle::new);
         weaponInitializer.registryAbilities(MagicAbility::new);
-        weaponInitializer.registryAbilities(BloodBoundBarrierAbility::new);
         weaponInitializer.registryAbilities(RuptureAbility::new);
         weaponInitializer.registryAbilities(BlazingUniverseAbility::new);
         weaponInitializer.registryAbilities(FlameTigerAbility::new);

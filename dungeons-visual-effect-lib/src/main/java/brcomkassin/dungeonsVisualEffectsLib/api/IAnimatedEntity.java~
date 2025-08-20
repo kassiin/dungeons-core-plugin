@@ -1,0 +1,4 @@
+package brcomkassin.dungeonsVisualEffectsLib.api;
+
+public interface IAnimatedEntity {
+}

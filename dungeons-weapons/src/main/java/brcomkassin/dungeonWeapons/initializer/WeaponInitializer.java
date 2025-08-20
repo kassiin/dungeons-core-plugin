@@ -1,7 +1,6 @@
 package brcomkassin.dungeonWeapons.initializer;
 
 import brcomkassin.commons.utils.KColoredLogger;
-import brcomkassin.dungeonWeapons.ability.AbilityListener;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.command.WeaponCommand;
 import brcomkassin.dungeonWeapons.listeners.WeaponListener;
@@ -39,7 +38,6 @@ public class WeaponInitializer {
     private void enable() {
         KColoredLogger.info("&6[Dungeons-Weapons] Inicializado.");
         plugin.getServer().getPluginManager().registerEvents(new WeaponListener(weaponManager), plugin);
-        plugin.getServer().getPluginManager().registerEvents(new AbilityListener(), plugin);
         plugin.getCommand("d-weapon").setExecutor(new WeaponCommand(plugin));
     }
 

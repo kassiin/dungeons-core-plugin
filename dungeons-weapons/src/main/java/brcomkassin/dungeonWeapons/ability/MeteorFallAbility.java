@@ -16,7 +16,7 @@ public class MeteorFallAbility extends WeaponAbility {
         if (location == null) {
             location = context.target().getLocation();
         }
-        new MeteorFall(player.getWorld(), location, player, context.damage()).runTaskTimer(DungeonWeaponsModule.getPlugin(), 0L, 1L);
+        new MeteorFall(DungeonWeaponsModule.getPlugin(), player.getWorld(), location, player, 20.0);
     }
 
     @Override

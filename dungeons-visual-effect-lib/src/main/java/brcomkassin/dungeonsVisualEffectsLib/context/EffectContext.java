@@ -3,12 +3,12 @@ package brcomkassin.dungeonsVisualEffectsLib.context;
 
 import brcomkassin.commons.utils.KColoredLogger;
 import com.ticxo.modelengine.api.model.ModeledEntity;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class EffectContext {
-    private final Map<String, ModeledEntity> data = new HashMap<>();
+    private final Map<String, ModeledEntity> data = new ConcurrentHashMap<>();
 
     public <T> void set(String key, ModeledEntity value) {
         data.put(key, value);
@@ -24,7 +24,7 @@ public class EffectContext {
     }
 
     public void clear() {
-        var snapshot = new ArrayList<>(data.values());
+        var snapshot = new CopyOnWriteArrayList<>(data.values());
         data.clear();
         for (ModeledEntity entity : snapshot) {
             try {

@@ -2,15 +2,23 @@ package brcomkassin.dungeonsClass.data.cache;
 
 import brcomkassin.dungeonsClass.data.model.DungeonClass;
 import brcomkassin.dungeonsClass.data.model.MemberClass;
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CopyOnWriteArraySet;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class DungeonClassInMemory {
 
-    private final Map<UUID, MemberClass> memberClassById = new HashMap<>();
-    private final Set<DungeonClass> registeredClasses = new HashSet<>();
-    private final Map<String, List<MemberClass>> membersByClassName = new HashMap<>();
+    private final Map<UUID, MemberClass> memberClassById = new ConcurrentHashMap<>();
+    private final Set<DungeonClass> registeredClasses = ConcurrentHashMap.newKeySet();
+    private final Cache<String, List<MemberClass>> membersByClassName = Caffeine.newBuilder()
+            .expireAfterWrite(10, TimeUnit.MINUTES)
+            .build();
 
     public void saveClass(DungeonClass dungeonClass) {
         registeredClasses.add(dungeonClass);
@@ -54,29 +62,37 @@ public class DungeonClassInMemory {
     public void cacheMemberClass(MemberClass memberClass) {
         memberClassById.put(memberClass.getId(), memberClass);
 
-        membersByClassName.computeIfAbsent(memberClass.getClasse(), k -> new ArrayList<>());
-        List<MemberClass> list = membersByClassName.get(memberClass.getClasse());
-
-        if (list.stream().noneMatch(m -> m.getId().equals(memberClass.getId()))) {
-            list.add(memberClass);
-        }
+        membersByClassName.asMap().compute(memberClass.getClasse(), (key, list) -> {
+            if (list == null) list = Collections.synchronizedList(new ArrayList<>());
+            if (list.stream().noneMatch(m -> m.getId().equals(memberClass.getId()))) {
+                list.add(memberClass);
+            }
+            return list;
+        });
     }
 
     public List<MemberClass> getMembers(String className) {
-        return membersByClassName.getOrDefault(className, new ArrayList<>());
+        List<MemberClass> members = membersByClassName.getIfPresent(className);
+        return members != null ? members : Collections.emptyList();
     }
 
+
     public void cacheMembersForClass(String className, List<MemberClass> members) {
-        membersByClassName.put(className, new ArrayList<>(members));
-        for (MemberClass member : members) {
-            memberClassById.put(member.getId(), member);
-        }
+        membersByClassName.asMap().compute(className, (key, existing) -> {
+            if (existing == null) existing = Collections.synchronizedList(new ArrayList<>());
+            existing.clear();
+            existing.addAll(members);
+            for (MemberClass member : members) {
+                memberClassById.put(member.getId(), member);
+            }
+            return existing;
+        });
     }
 
     public void unregisterMemberClass(UUID uuid) {
         MemberClass removed = memberClassById.remove(uuid);
         if (removed != null) {
-            List<MemberClass> list = membersByClassName.get(removed.getClasse());
+            List<MemberClass> list = membersByClassName.getIfPresent(removed.getClasse());
             if (list != null) {
                 list.removeIf(m -> m.getId().equals(uuid));
             }
@@ -84,7 +100,7 @@ public class DungeonClassInMemory {
     }
 
     public void clearMembersCacheForClass(String className) {
-        List<MemberClass> removed = membersByClassName.remove(className);
+        List<MemberClass> removed = membersByClassName.asMap().remove(className);
         if (removed != null) {
             for (MemberClass member : removed) {
                 memberClassById.remove(member.getId());

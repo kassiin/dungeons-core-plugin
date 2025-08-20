@@ -1,6 +1,7 @@
 package brcomkassin.dungeonWeapons.command;
 
 import brcomkassin.commons.utils.KMessage;
+import brcomkassin.commons.utils.KTrigUtils;
 import brcomkassin.dungeonWeapons.DungeonMessages;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
@@ -11,11 +12,20 @@ import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonWeapons.weapon.WeaponRarity;
 import brcomkassin.dungeonstranslator.api.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
+import com.comphenix.protocol.wrappers.WrappedGameProfile;
+import kr.toxicity.model.api.BetterModel;
+import kr.toxicity.model.api.animation.AnimationIterator;
+import kr.toxicity.model.api.animation.AnimationModifier;
+import kr.toxicity.model.api.data.blueprint.BlueprintAnimation;
+import kr.toxicity.model.api.data.renderer.ModelRenderer;
+import kr.toxicity.model.api.data.renderer.RenderSource;
+import kr.toxicity.model.api.tracker.EntityTracker;
 import lombok.AllArgsConstructor;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabExecutor;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -44,6 +54,7 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
         if (args.length < 1) {
             player.sendMessage(DungeonMessages.error(TranslatorAPI.of(prefix)
                     .getMessage(player, "weapon-command.usage")));
+            player.sendMessage("a");
             return true;
         }
 
@@ -51,8 +62,31 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
             case "give" -> handleGive(player, args);
             case "ability" -> handleAbility(player, args);
             case "update" -> handleUpdate(player, args);
-            default -> player.sendMessage(DungeonMessages.error(TranslatorAPI.of(prefix).getMessage(
-                    player, "weapon-command.usage")));
+            case "test" -> {
+                EntityTracker tracker = BetterModel.limb("steve")
+                        .map(r -> r.getOrCreate(player,))
+                        .orElse(null);
+
+                AnimationModifier modifier = AnimationModifier.builder()
+                        .player(player)
+                        .type(AnimationIterator.Type.LOOP)
+                        .build();
+
+                tracker.animate("roll", modifier);
+            }
+            case "spawn" -> {
+                for (double a = 0; a < 360; a += 20) {
+                    double radians = Math.toRadians(a);
+                    double x = Math.cos(radians) * 3;
+                    double z = Math.sin(radians) * 3;
+                    player.getWorld().spawnEntity(player.getLocation().clone().add(x, 0.5, z), EntityType.IRON_GOLEM);
+                }
+            }
+            default -> {
+                player.sendMessage(DungeonMessages.error(TranslatorAPI.of(prefix).getMessage(
+                        player, "weapon-command.usage")));
+                player.sendMessage("b");
+            }
         }
         return true;
     }

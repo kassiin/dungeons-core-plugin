@@ -77,8 +77,6 @@ public class DungeonClassEvents implements Listener {
             textDisplay.setAlignment(TextDisplay.TextAlignment.CENTER);
             textDisplay.getPersistentDataContainer().set(new NamespacedKey(plugin, "text_display"), PersistentDataType.STRING, "blood_effect");
 
-            AtomicInteger ticks = new AtomicInteger();
-
             for (int i = 0; i < 2; i++) {
                 entity.getWorld().spawnParticle(Particle.BLOCK, entity.getLocation().add(0, 0.9, 0), 30,
                         0.3, 0.3, 0.3,
@@ -86,17 +84,20 @@ public class DungeonClassEvents implements Listener {
                         Material.REDSTONE_BLOCK.createBlockData());
             }
 
-            Bukkit.getScheduler().runTaskTimer(plugin, task -> {
-                if (ticks.get() >= 20) {
+            AtomicInteger ticks = new AtomicInteger();
+
+            Bukkit.getRegionScheduler().runAtFixedRate(plugin, textDisplay.getLocation(), task -> {
+                if (ticks.get() >= 20 || textDisplay.isDead() || !textDisplay.isValid()) {
                     textDisplay.remove();
                     task.cancel();
                     return;
                 }
+
                 Location currentLoc = textDisplay.getLocation();
                 currentLoc.add(0, 0.05, 0);
-                textDisplay.teleport(currentLoc);
-                ticks.getAndIncrement();
-            }, 0, 1);
+                textDisplay.teleportAsync(currentLoc);
+                ticks.incrementAndGet();
+            }, 1, 1);
         }
     }
 }

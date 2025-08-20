@@ -1,17 +1,14 @@
 package brcomkassin.dungeonWeapons.weapon.item;
 
 import brcomkassin.commons.utils.KGradient;
-import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
-import brcomkassin.dungeonWeapons.ability.utils.AbilitiesName;
-import brcomkassin.dungeonWeapons.ability.utils.AvailableAbilities;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonWeapons.weapon.WeaponInfo;
 import brcomkassin.dungeonWeapons.weapon.WeaponRarity;
 import brcomkassin.dungeonWeapons.weapon.data.WeaponParticleMetadata;
+import brcomkassin.dungeonsVisualEffectsLib.api.IModelProvider;
+import brcomkassin.dungeonsVisualEffectsLib.api.ModelProvider;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
-import brcomkassin.dungeonsVisualEffectsLib.modelengine.ModelEngineHandler;
 import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
-import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.LivingEntity;
@@ -19,6 +16,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.Vector;
 
 public class BetaWeapon extends Weapon {
+
+    private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
 
     public BetaWeapon(WeaponInfo weaponInfo) {
         super(weaponInfo);
@@ -54,7 +53,7 @@ public class BetaWeapon extends Weapon {
 
         VisualEffectScheduler.schedule(1)
                 .then(ctx -> {
-                    ModelEngineHandler.playAnimation(plugin, spawnLocation,
+                    modelProvider.playAnimation(plugin, spawnLocation,
                             AnimationInfo.builder()
                                     .modelId("thunder_slash_1")
                                     .animationId("skill")
@@ -63,7 +62,7 @@ public class BetaWeapon extends Weapon {
                                     .scale(0.5)
                                     .build());
                 })
-                .run();
+                .run(spawnLocation);
     }
 
 }

@@ -3,12 +3,14 @@ package brcomkassin.dungeonWeapons.ability.utils;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentSkipListSet;
+import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.stream.Collectors;
 
 
 public class AvailableAbilities {
 
-    private final Set<WeaponAbility> abilities = new HashSet<>();
+    private final Set<WeaponAbility> abilities = new CopyOnWriteArraySet<>();
 
     private AvailableAbilities(Collection<WeaponAbility> weaponAbilities) {
         if (weaponAbilities != null) {

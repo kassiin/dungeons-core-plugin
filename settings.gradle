@@ -19,6 +19,10 @@ dependencyResolutionManagement {
         maven {
             url = 'https://repo.extendedclip.com/releases/'
         }
+        maven {
+            url = "https://maven.pkg.github.com/toxicity188/BetterModel"
+        }
+
     }
 }
 

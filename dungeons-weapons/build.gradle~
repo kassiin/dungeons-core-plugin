@@ -1,7 +1,0 @@
-dependencies {
-    compileOnly project(':dungeons-commons')
-    compileOnly project(':dungeons-translator')
-    compileOnly project(':dungeons-visual-effect-lib')
-    compileOnly project(':dungeons-api')
-    compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
-}

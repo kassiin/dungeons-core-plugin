@@ -13,6 +13,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * API principal de tradução utilizada no plugin.
@@ -21,7 +22,7 @@ import java.util.Optional;
 @Getter
 public class TranslatorAPI {
 
-    private static final Map<String, TranslatorAPI> INSTANCES = new HashMap<>();
+    private static final Map<String, TranslatorAPI> INSTANCES = new ConcurrentHashMap<>();
 
     private final TranslatorPrefix prefix;
 

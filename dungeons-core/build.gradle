@@ -9,5 +9,5 @@ dependencies {
 }
 
 tasks.shadowJar {
-    destinationDirectory.set(file("K:/AreaDeTrabalho/RPGServer/plugins"))
+    destinationDirectory.set(file("K:/AreaDeTrabalho/Server 1.21.4 FOLIA/plugins"))
 }

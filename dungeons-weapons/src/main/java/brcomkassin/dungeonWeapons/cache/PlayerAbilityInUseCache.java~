@@ -1,0 +1,40 @@
+package brcomkassin.dungeonWeapons.cache;
+
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.TimeUnit;
+
+public class PlayerAbilityInUseCache {
+
+    private static final Cache<String, Set<String>> playerAbilityInUseCache = Caffeine.newBuilder()
+            .expireAfterWrite(Duration.ofMinutes(5))
+            .build();
+
+    public static void add(String abilityName, String name) {
+        playerAbilityInUseCache.computeIfAbsent(abilityName, k -> new CopyOnWriteArrayList<>()).add(name);
+    }
+
+    public static List<String> get(String abilityName) {
+        return playerAbilityInUseCache.getOrDefault(abilityName, List.of());
+    }
+
+    public static void remove(String abilityName, String name) {
+        List<String> list = playerAbilityInUseCache.get(abilityName);
+        if (list != null) {
+            list.remove(name);
+            if (list.isEmpty()) {
+                playerAbilityInUseCache.remove(abilityName);
+            }
+        }
+    }
+
+    public static boolean contains(String abilityName, String name) {
+        return playerAbilityInUseCache.containsKey(abilityName) && playerAbilityInUseCache.get(abilityName).contains(name);
+    }
+
+}

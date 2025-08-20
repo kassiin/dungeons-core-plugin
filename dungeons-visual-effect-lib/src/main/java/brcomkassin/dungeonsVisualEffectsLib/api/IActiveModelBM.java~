@@ -1,0 +1,5 @@
+package brcomkassin.dungeonsVisualEffectsLib.api;
+
+public interface IActiveModelBM {
+    
+}
