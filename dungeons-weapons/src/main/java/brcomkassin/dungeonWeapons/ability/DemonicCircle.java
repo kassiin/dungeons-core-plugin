@@ -14,7 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 
 public class DemonicCircle extends WeaponAbility {
 
-        private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
+    private final IModelProvider modelProvider = ModelProvider.BETTER_MODELS.getProvider();
 
     @Override
     public void execute(AbilityContext abilityContext) {
@@ -30,19 +30,17 @@ public class DemonicCircle extends WeaponAbility {
                             player.getLocation(),
                             AnimationInfo.builder()
                                     .modelId("mf_class_witch_sneak_rightclick_st_vfx_inncircle")
-                                    .looping(false)
-                                    .removeAfterTicks(20 * 12)
-                                    .scale(0.8)
+                                    .animationId("spawn")
+                                    .removeAfterTicks(156)
+                                    .scale(0.7)
                                     .build());
                     modelProvider.playAnimation(DungeonWeaponsModule.getPlugin(),
                             player.getLocation(),
                             AnimationInfo.builder()
                                     .modelId("mf_class_witch_holdshift_vfx")
-                                    .looping(false)
-                                    .removeAfterTicks(20 * 7)
+                                    .removeAfterTicks(156)
                                     .scale(1.2)
                                     .build());
-
                     new BukkitRunnable() {
 
                         int timer = 0;

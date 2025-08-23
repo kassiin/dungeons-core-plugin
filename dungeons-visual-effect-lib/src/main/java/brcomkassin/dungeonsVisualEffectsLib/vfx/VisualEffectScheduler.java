@@ -50,7 +50,7 @@ public class VisualEffectScheduler {
 
         if (plugin == null) throw new PluginNotInitializedException();
 
-        Bukkit.getRegionScheduler().runDelayed(plugin, anchor, scheduledTask -> {
+        Bukkit.getScheduler().runTaskLater(plugin, scheduledTask -> {
             task.task.accept(context);
             runNext(anchor);
         }, Math.max(1, task.delay));

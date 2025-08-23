@@ -2,14 +2,20 @@ package brcomkassin.dungeonsVisualEffectsLib.bettermodel;
 
 import brcomkassin.dungeonsVisualEffectsLib.api.*;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
+import com.google.gson.JsonElement;
 import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.data.renderer.ModelRenderer;
 import kr.toxicity.model.api.tracker.EntityTracker;
+import kr.toxicity.model.api.tracker.ModelScaler;
+import kr.toxicity.model.api.tracker.Tracker;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
-import org.bukkit.entity.Pig;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
 import java.util.Optional;
 
 public class BetterModelFacade implements IModelProvider {
@@ -43,7 +49,7 @@ public class BetterModelFacade implements IModelProvider {
         if (optionalActiveModel.isPresent()) {
             IActiveModel activeModel = optionalActiveModel.get();
             activeModel.playAnimation(
-                    animationInfo.getAnimationId(),
+                    animationInfo.getAnimationId() == null ? "idle" : animationInfo.getAnimationId(),
                     animationInfo.getSpeed(),
                     animationInfo.isLooping()
             );
@@ -51,7 +57,7 @@ public class BetterModelFacade implements IModelProvider {
             activeModel.setScale(animationInfo.getScale());
 
             if (animationInfo.getRemoveAfterTicks() > 0) {
-                plugin.getServer().getRegionScheduler().runDelayed(plugin, location, scheduledTask -> {
+                plugin.getServer().getScheduler().runTaskLater(plugin, task -> {
                     if (baseEntity.isValid()) {
                         animatedEntity.destroy();
                         baseEntity.remove();
@@ -63,11 +69,12 @@ public class BetterModelFacade implements IModelProvider {
     }
 
     @Override
-    public Pig defaultBaseEntity(Location location) {
-        Pig baseEntity = (Pig) location.getWorld().spawnEntity(location, EntityType.PIG);
+    public ItemDisplay defaultBaseEntity(Location location) {
+        ItemDisplay baseEntity = (ItemDisplay) location.getWorld().spawnEntity(location, EntityType.ITEM_DISPLAY);
         baseEntity.setInvulnerable(true);
         baseEntity.setGravity(false);
         baseEntity.setCustomNameVisible(false);
+        baseEntity.setInvisible(true);
         // baseEntity.setItemStack(new ItemStack(Material.AIR));
         baseEntity.setPersistent(true);
         baseEntity.setSilent(true);
@@ -113,6 +120,7 @@ public class BetterModelFacade implements IModelProvider {
 
         @Override
         public void setScale(double scale) {
+            tracker.scaler(tracker.scaler().multiply((float) scale));
         }
     }
 }

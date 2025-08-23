@@ -3,6 +3,8 @@ package brcomkassin.dungeonsClass.data.model;
 import brcomkassin.dungeonsClass.data.service.DungeonClassService;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -12,7 +14,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class DungeonClass {
 
     private final String name;
-    private final List<UUID> members = new CopyOnWriteArrayList<>();
+    private final List<UUID> members = new ArrayList<>();
 
     public void addMember(UUID uuid) {
         members.add(uuid);

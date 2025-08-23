@@ -3,7 +3,6 @@ version: '1.0-SNAPSHOT'
 main: brcomkassin.dungeonsCore.DungeonsCorePlugin
 api-version: '1.21'
 depend: [ ProtocolLib ]
-folia-supported: true
 commands:
   d-weapon:
   d-classe:

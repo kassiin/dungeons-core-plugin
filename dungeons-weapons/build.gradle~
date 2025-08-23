@@ -1,0 +1,12 @@
+repositories {
+    maven { url = "https://maven.elmakers.com/repository/" }
+}
+
+dependencies {
+    compileOnly project(':dungeons-commons')
+    compileOnly project(':dungeons-translator')
+    compileOnly project(':dungeons-visual-effect-lib')
+    compileOnly project(':dungeons-api')
+    compileOnly "org.spigotmc:spigot:1.21.4-R0.1-SNAPSHOT"
+
+}

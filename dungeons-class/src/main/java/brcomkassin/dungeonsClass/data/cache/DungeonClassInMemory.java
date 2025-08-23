@@ -14,8 +14,8 @@ import java.util.stream.Collectors;
 
 public class DungeonClassInMemory {
 
-    private final Map<UUID, MemberClass> memberClassById = new ConcurrentHashMap<>();
-    private final Set<DungeonClass> registeredClasses = ConcurrentHashMap.newKeySet();
+    private final Map<UUID, MemberClass> memberClassById = new HashMap<>();
+    private final Set<DungeonClass> registeredClasses = new HashSet<>();
     private final Cache<String, List<MemberClass>> membersByClassName = Caffeine.newBuilder()
             .expireAfterWrite(10, TimeUnit.MINUTES)
             .build();

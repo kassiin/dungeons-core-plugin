@@ -22,7 +22,7 @@ dependencyResolutionManagement {
         maven {
             url = "https://maven.pkg.github.com/toxicity188/BetterModel"
         }
-
+        flatDir(dirs: 'libs')
     }
 }
 

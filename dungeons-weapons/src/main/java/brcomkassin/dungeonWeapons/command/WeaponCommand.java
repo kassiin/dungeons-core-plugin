@@ -13,12 +13,10 @@ import brcomkassin.dungeonWeapons.weapon.WeaponRarity;
 import brcomkassin.dungeonstranslator.api.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import com.comphenix.protocol.wrappers.WrappedGameProfile;
+import com.mojang.authlib.GameProfile;
 import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.animation.AnimationIterator;
 import kr.toxicity.model.api.animation.AnimationModifier;
-import kr.toxicity.model.api.data.blueprint.BlueprintAnimation;
-import kr.toxicity.model.api.data.renderer.ModelRenderer;
-import kr.toxicity.model.api.data.renderer.RenderSource;
 import kr.toxicity.model.api.tracker.EntityTracker;
 import lombok.AllArgsConstructor;
 import org.bukkit.command.Command;
@@ -64,14 +62,15 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
             case "update" -> handleUpdate(player, args);
             case "test" -> {
                 EntityTracker tracker = BetterModel.limb("steve")
-                        .map(r -> r.getOrCreate(player,))
-                        .orElse(null);
+                        .map(r -> r.getOrCreate(player, new GameProfile(player.getUniqueId(), player.getName()), false))
+                        .get();
 
                 AnimationModifier modifier = AnimationModifier.builder()
                         .player(player)
                         .type(AnimationIterator.Type.LOOP)
                         .build();
 
+                if (tracker == null) return true;
                 tracker.animate("roll", modifier);
             }
             case "spawn" -> {
