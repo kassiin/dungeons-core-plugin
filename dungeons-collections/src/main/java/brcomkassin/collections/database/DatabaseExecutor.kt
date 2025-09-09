@@ -1,10 +1,10 @@
 package brcomkassin.collections.database
 
+import com.zaxxer.hikari.HikariDataSource
 import java.sql.PreparedStatement
 import java.sql.SQLException
-import javax.sql.DataSource
 
-class DatabaseExecutor(val source: DataSource) : IDatabaseExecutor {
+class DatabaseExecutor(val source: HikariDataSource) : IDatabaseExecutor {
 
     override fun executeWrite(sql: String, statement: ((PreparedStatement) -> Unit?)?) {
         try {
@@ -37,5 +37,9 @@ class DatabaseExecutor(val source: DataSource) : IDatabaseExecutor {
         } catch (exception: SQLException) {
             throw SQLException("Can't executeRead fun on DatabaseExecutor", exception)
         }
+    }
+
+    override fun shutdown() {
+        source.close()
     }
 }

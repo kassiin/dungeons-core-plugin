@@ -1,11 +1,12 @@
 package brcomkassin.collections.dao.model
 
-import brcomkassin.collections.dao.enums.CollectionType
+import brcomkassin.collections.common.CollectionType
 import java.util.UUID
 
 data class CollectionProgression(
     val id: String,
-    val type: CollectionType,
+    val collectionType: CollectionType,
+    val collectionKey: String,
     var experience: Double,
     val playerUuid: UUID
 )

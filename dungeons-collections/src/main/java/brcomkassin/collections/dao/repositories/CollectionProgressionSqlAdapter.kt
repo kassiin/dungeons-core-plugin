@@ -1,21 +1,24 @@
 package brcomkassin.collections.dao.repositories
 
-import brcomkassin.collections.dao.enums.CollectionType
+import brcomkassin.collections.common.CollectionType
 import brcomkassin.collections.dao.model.CollectionProgression
 import brcomkassin.collections.database.SqlAdapter
 import java.sql.ResultSet
 import java.util.UUID
 
-object CollectionProgressionAdapter : SqlAdapter<CollectionProgression> {
+object CollectionProgressionSqlAdapter : SqlAdapter<CollectionProgression> {
 
     override fun adapt(x: ResultSet): CollectionProgression {
        return CollectionProgression(
            x.getString("id"),
-           CollectionType.valueOf(
-               x.getString("type")),
+           CollectionType.of(
+               x.getString("collectionKey")
+           ),
+           x.getString("collectionKey"),
            x.getDouble("experience"),
            UUID.fromString(
-               x.getString("player_id"))
+               x.getString("player_id")
+           )
        )
     }
 }

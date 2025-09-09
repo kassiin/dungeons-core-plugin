@@ -5,12 +5,12 @@ import brcomkassin.collections.dao.model.CollectionProgressions
 import brcomkassin.collections.database.SqlAdapter
 import java.sql.ResultSet
 
-object CollectionProgressionsAdapter : SqlAdapter<CollectionProgressions> {
+object CollectionProgressionsSqlAdapter : SqlAdapter<CollectionProgressions> {
 
-    override fun adapt(result: ResultSet): CollectionProgressions {
+    override fun adapt(x: ResultSet): CollectionProgressions {
         val list = mutableListOf<CollectionProgression>()
-        while (result.next()) {
-            val collectionProgression = CollectionProgressionAdapter.adapt(result)
+        while (x.next()) {
+            val collectionProgression = CollectionProgressionSqlAdapter.adapt(x)
             list.add(collectionProgression)
         }
         return list

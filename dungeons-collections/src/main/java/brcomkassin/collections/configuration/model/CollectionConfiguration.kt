@@ -1,5 +1,10 @@
 package brcomkassin.collections.configuration.model
 
-import brcomkassin.collections.dao.enums.CollectionType
+import brcomkassin.collections.common.CollectionType
 
-data class CollectionConfiguration(val name: String, val iconModelId: Int, val stages: List<CollectionStageConfiguration>)
+data class CollectionConfiguration(
+    val id: String,
+    val type: CollectionType,
+    val settings: CollectionSettingsConfiguration,
+    val stages: List<CollectionStageConfiguration>
+)

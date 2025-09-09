@@ -35,4 +35,7 @@ interface IDatabaseExecutor {
         withContext(Dispatchers.IO) {
             executeRead(sql, adapter, statement)
         }
+
+    fun shutdown()
+
 }

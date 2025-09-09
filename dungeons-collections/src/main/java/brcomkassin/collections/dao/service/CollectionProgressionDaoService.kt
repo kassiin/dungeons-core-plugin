@@ -25,9 +25,11 @@ class CollectionProgressionDaoService(
     }
 
     suspend fun find(playerUuid: UUID): CollectionProgressions? {
-        return cache.find(playerUuid)
+        return cache.find(playerUuid) ?: repository.find(playerUuid)?.let { progressionsFromRepo ->
+            cache.putAll(progressionsFromRepo)
+            progressionsFromRepo
+        }
     }
-
     suspend fun invalidate(playerUuid: UUID) {
         cache.remove(playerUuid)
     }

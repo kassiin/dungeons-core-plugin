@@ -6,7 +6,7 @@ database:
 collections:
   mining:
     stone:
-      general:
+      settings:
         display-name: "&7Coleção de Pedra"
         icon-model-id: ''
       stages:
@@ -34,7 +34,7 @@ collections:
 
   combat:
     zombie:
-      general:
+      settings:
         display-name: "&7Coleção de Pedra"
         icon-model-id: ''
       stages:
@@ -51,7 +51,7 @@ collections:
 
   fishing:
     salmon:
-      general:
+      settings:
         display-name: "&7Coleção de Pedra"
         icon-model-id: ''
       stages:
@@ -73,7 +73,7 @@ collections:
 
   foraging:
     oak:
-      general:
+      settings:
         display-name: "&7Coleção de Pedra"
         icon-model-id: ''
       stages:
@@ -100,7 +100,7 @@ collections:
 
   farming:
     wheat:
-      general:
+      settings:
         display-name: "&eColeção de Trigo"
         icon-material: 'STONE'
       stages:
