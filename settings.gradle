@@ -1,3 +1,13 @@
+pluginManagement {
+    plugins {
+        id 'org.jetbrains.kotlin.jvm' version '2.2.0'
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '0.8.0'
+}
+
 import org.gradle.api.initialization.resolve.RepositoriesMode
 
 dependencyResolutionManagement {
@@ -36,4 +46,4 @@ include 'dungeons-visual-effect-lib'
 include 'dungeons-class'
 include 'dungeons-commons'
 include 'dungeons-api'
-
+include 'dungeons-collections'

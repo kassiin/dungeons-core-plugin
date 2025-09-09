@@ -1,0 +1,118 @@
+database:
+  jdbcUrl: "jdbc:mysql://localhost:3306/dungeons"
+  username: "root"
+  password: "password"
+
+collections:
+  mining:
+    stone:
+      general:
+        display-name: "&7Coleção de Pedra"
+        icon-model-id: ''
+      stages:
+        I:
+          experience-required: 100
+          rewards:
+            - name: "&a+100 de Money"
+              execute: "eco give %player% 100"
+            - name: "&e1x Diamante"
+              execute: "give %player% diamond 1"
+        II:
+          experience-required: 500
+          rewards:
+            - name: "&a+500 de Money"
+              execute: "eco give %player% 500"
+            - name: "&bPermissão para /fly na tua ilha"
+              execute: "lp user %player% permission set island.fly"
+        III:
+          experience-required: 2000
+          rewards:
+            - name: "&dDesbloqueio da receita de Pedra Polida"
+              execute: "recipe give %player% polished_stone"
+            - name: "&6Título: Pedreiro"
+              execute: "lp user %player% meta setprefix &8[Pedreiro]"
+
+  combat:
+    zombie:
+      general:
+        display-name: "&7Coleção de Pedra"
+        icon-model-id: ''
+      stages:
+        I:
+          experience-required: 50
+          rewards:
+            - name: "&c+5 de Força (passivo)"
+              execute: "dungeons attribute add %player% strength 5"
+        II:
+          experience-required: 250
+          rewards:
+            - name: "&eEspada de Ouro Afiada"
+              execute: "give %player% golden_sword{Enchantments:[{id:sharpness,lvl:2}]} 1"
+
+  fishing:
+    salmon:
+      general:
+        display-name: "&7Coleção de Pedra"
+        icon-model-id: ''
+      stages:
+        I:
+          experience-required: 25
+          rewards:
+            - name: "&a+150 de Money"
+              execute: "eco give %player% 150"
+        II:
+          experience-required: 100
+          rewards:
+            - name: "&bCana de Pesca Melhorada"
+              execute: "give %player% fishing_rod{Enchantments:[{id:lure,lvl:1},{id:luck_of_the_sea,lvl:1}]} 1"
+        III:
+          experience-required: 400
+          rewards:
+            - name: "&6Título: Pescador"
+              execute: "lp user %player% meta setprefix &b[Pescador]"
+
+  foraging:
+    oak:
+      general:
+        display-name: "&7Coleção de Pedra"
+        icon-model-id: ''
+      stages:
+        I:
+          experience-required: 64
+          rewards:
+            - name: "&eMachado de Ferro Eficiente"
+              execute: "give %player% iron_axe{Enchantments:[{id:efficiency,lvl:1}]} 1"
+        II:
+          experience-required: 256
+          rewards:
+            - name: "&aAcesso à /warp floresta"
+              execute: "lp user %player% permission set essentials.warps.floresta"
+        III:
+          experience-required: 1024
+          rewards:
+            - name: "&2Bónus de Venda de Madeira"
+              execute: "dungeons perk add %player% oak_sell_bonus 1.1"
+        IV:
+          experience-required: 4096
+          rewards:
+            - name: "&6Título: Lenhador"
+              execute: "lp user %player% meta setprefix &6[Lenhador]"
+
+  farming:
+    wheat:
+      general:
+        display-name: "&eColeção de Trigo"
+        icon-material: 'STONE'
+      stages:
+        I:
+          experience-required: 256
+          rewards:
+            - name: "&a+250 de Money"
+              execute: "eco give %player% 250"
+            - name: "&fReceita para Bloco de Feno"
+              execute: "recipe give %player% hay_block"
+        II:
+          experience-required: 1000
+          rewards:
+            - name: "&bEnxada de Diamante com Fortuna"
+              execute: "give %player% diamond_hoe{Enchantments:[{id:fortune,lvl:1}]} 1"

@@ -5,14 +5,13 @@
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="gradleHome" value="$PROJECT_DIR$/../../gradle/gradle-8.14" />
-        <option name="gradleJvm" value="zulu-17" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/dungeons-api" />
             <option value="$PROJECT_DIR$/dungeons-attribute" />
             <option value="$PROJECT_DIR$/dungeons-class" />
+            <option value="$PROJECT_DIR$/dungeons-collections" />
             <option value="$PROJECT_DIR$/dungeons-commons" />
             <option value="$PROJECT_DIR$/dungeons-core" />
             <option value="$PROJECT_DIR$/dungeons-translator" />

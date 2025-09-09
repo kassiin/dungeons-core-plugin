@@ -11,13 +11,14 @@
         <module name="dungeons-core-plugin.dungeons-weapons.main" />
         <module name="dungeons-core-plugin.dungeons-class.main" />
         <module name="dungeons-core-plugin.dungeons-translator.main" />
+        <module name="dungeons-core-plugin.dungeons-collections.main" />
         <module name="dungeons-core-plugin.dungeons-core.main" />
         <module name="dungeons-core-plugin.dungeons-visual-effect-lib.main" />
         <module name="dungeons-core-plugin.dungeons-commons.main" />
         <module name="dungeons-core-plugin.dungeons-attribute.main" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="17">
+    <bytecodeTargetLevel target="21">
       <module name="dungeons-core.dungeons-translator" target="21" />
       <module name="dungeons-core.dungeons-translator.main" target="21" />
       <module name="dungeons-core.dungeons-translator.test" target="21" />

@@ -1,0 +1,1 @@
+package brcomkassin.collections.configuration;
