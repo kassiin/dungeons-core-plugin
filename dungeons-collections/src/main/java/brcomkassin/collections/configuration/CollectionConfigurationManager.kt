@@ -6,22 +6,20 @@ import brcomkassin.collections.configuration.model.CollectionConfiguration
 import brcomkassin.collections.configuration.model.CollectionStageConfiguration
 import org.bukkit.plugin.Plugin
 
-class CollectionConfigurationManager(val plugin: Plugin) : ICollectionConfigurationManager {
+class CollectionConfigurationManager(private val plugin: Plugin) : ICollectionConfigurationManager {
 
-    val collections: Map<String, CollectionConfiguration> by lazy {
+    private val collections: Map<String, CollectionConfiguration> by lazy {
         val collectionsSection = plugin.config.getConfigurationSection("collections")
+            ?: return@lazy emptyMap<String, CollectionConfiguration>().also {
+                plugin.logger.warning("Configuration section 'collections' not found in config.yml")
+            }
 
-        if (collectionsSection == null) {
-            plugin.logger.warning("Configuration section 'collections' not found in config.yml")
-            return@lazy emptyMap()
-        }
-
-        val loadedCollections = mutableMapOf<String, CollectionConfiguration>()
+        val list = mutableMapOf<String, CollectionConfiguration>()
 
         for (categoryKey in collectionsSection.getKeys(false)) {
             val categoryType = try {
                 CollectionType.of(categoryKey)
-            } catch (e: IllegalArgumentException) {
+            } catch (_: IllegalArgumentException) {
                 plugin.logger.warning("Invalid category '$categoryKey' in config.yml. Skipping.")
                 continue
             }
@@ -29,28 +27,23 @@ class CollectionConfigurationManager(val plugin: Plugin) : ICollectionConfigurat
             val categorySection = collectionsSection.getConfigurationSection(categoryKey) ?: continue
             for (collectionId in categorySection.getKeys(false)) {
                 val specificCollectionSection = categorySection.getConfigurationSection(collectionId) ?: continue
-                val config = CollectionConfigurationSectionAdapter.adapt(collectionId, categoryType, specificCollectionSection)
-                loadedCollections[config.id] = config
+                try {
+                    val config = CollectionConfigurationSectionAdapter.adapt(collectionId, categoryType, specificCollectionSection)
+                    list[config.id.lowercase()] = config
+                } catch (e: Exception) {
+                    plugin.logger.severe("Failed to load collection '$collectionId' in category '$categoryKey': ${e.message}")
+                }
             }
         }
-
-        plugin.logger.info("Loaded ${loadedCollections.size} collections.")
-        loadedCollections
+        plugin.logger.info("Loaded ${list.size} collections.")
+        list
     }
 
-    override fun get(type: String): CollectionConfiguration? {
-        return collections[type]
-    }
+    override fun get(id: String): CollectionConfiguration? = collections[id.lowercase()]
 
-    override fun getAll(): List<CollectionConfiguration> {
-        return collections.values.toList()
-    }
+    override fun getAll(): Set<CollectionConfiguration> = collections.values.toSet()
 
-    override fun getStage(
-        type: String,
-        stage: Int
-    ): CollectionStageConfiguration? {
-        val collection = get(type)
-        return collection?.stages?.firstOrNull { it.stage == stage }
+    override fun getStage(id: String, stage: Int): CollectionStageConfiguration? {
+        return get(id)?.stages?.firstOrNull { it.stage == stage }
     }
 }

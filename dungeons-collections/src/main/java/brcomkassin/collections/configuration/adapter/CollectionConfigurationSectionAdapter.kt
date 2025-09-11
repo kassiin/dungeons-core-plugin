@@ -2,15 +2,20 @@ package brcomkassin.collections.configuration.adapter
 
 import brcomkassin.collections.common.CollectionType
 import brcomkassin.collections.configuration.model.*
+import dev.lone.itemsadder.api.CustomStack
+import org.bukkit.Material
 import org.bukkit.configuration.ConfigurationSection
+import org.bukkit.inventory.ItemStack
 
 object CollectionConfigurationSectionAdapter {
 
     fun adapt(id: String, type: CollectionType, section: ConfigurationSection): CollectionConfiguration {
-        val settings = parseSettings(section.getConfigurationSection("general")
-            ?: throw IllegalArgumentException("Section 'general' not found for collection '$id'"))
+        val settings = parseSettings(section.getConfigurationSection("settings")
+            ?: throw IllegalArgumentException("Section 'settings' not found for collection '$id'"))
 
-        val stages = section.getConfigurationSection("stages")?.let { parseStages(it) } ?: emptyList()
+        @Suppress("UNCHECKED_CAST")
+        val stagesList = section.getList("stages") as? List<Map<*, *>> ?: emptyList()
+        val stages = parseStages(stagesList)
 
         return CollectionConfiguration(
             id = id,
@@ -21,40 +26,50 @@ object CollectionConfigurationSectionAdapter {
     }
 
     private fun parseSettings(settingsSection: ConfigurationSection): CollectionSettingsConfiguration {
+        val displayName = settingsSection.getString("display-name", "Unnamed")!!
+        val iconText = settingsSection.getString("icon-material", "STONE")!!
+
+        val iconStack: ItemStack = run {
+            CustomStack.getInstance(iconText)?.itemStack?.let { return@run it }
+            Material.getMaterial(iconText.uppercase())?.let { return@run ItemStack(it) }
+            ItemStack(Material.STONE)
+        }
+
+        val blockType = settingsSection.getString("block-type")
+        val entityType = settingsSection.getString("entity-type")
+        val itemType = settingsSection.getString("item-type")
+
         return CollectionSettingsConfiguration(
-            displayName = settingsSection.getString("display-name", "Unnamed")!!,
-            iconModelId = settingsSection.getString("icon-model-id", "")!!,
-            iconMaterial = settingsSection.getString("icon-material", "STONE")!!
+            displayName = displayName,
+            icon = iconStack,
+            blockType = blockType,
+            entityType = entityType,
+            itemType = itemType
         )
     }
 
-    private fun parseStages(stagesSection: ConfigurationSection): List<CollectionStageConfiguration> {
-        return stagesSection.getKeys(false).mapNotNull { stageKey ->
-            val stageSection = stagesSection.getConfigurationSection(stageKey) ?: return@mapNotNull null
+    private fun parseStages(stagesList: List<Map<*, *>>): List<CollectionStageConfiguration> {
+        return stagesList.mapIndexedNotNull { index, stageMap ->
+            val stage = index + 1
+            val experienceRequired = (stageMap["experience-required"] as? Number)?.toDouble() ?: return@mapIndexedNotNull null
 
-            val level = romanToInt(stageKey)
-            if (level == 0) return@mapNotNull null
+            @Suppress("UNCHECKED_CAST")
+            val rewardsMap = stageMap["rewards"] as? List<Map<*, *>> ?: emptyList()
 
             CollectionStageConfiguration(
-                stage = level,
-                experienceRequired = stageSection.getDouble("experience-required"),
-                rewards = parseRewards(stageSection.getMapList("rewards"))
-            )
-        }.sortedBy { it.stage }
-    }
-
-    private fun parseRewards(rewardsList: List<Map<*, *>>): CollectionStageRecompensesConfiguration {
-        return rewardsList.map { rewardMap ->
-            CollectionStageRecompenseConfiguration(
-                name = rewardMap["name"] as? String ?: "",
-                execute = rewardMap["execute"] as? String ?: ""
+                stage = stage,
+                experienceRequired = experienceRequired,
+                rewards = parseRewards(rewardsMap)
             )
         }
     }
 
-    private fun romanToInt(roman: String): Int = when (roman.uppercase()) {
-        "I" -> 1; "II" -> 2; "III" -> 3; "IV" -> 4; "V" -> 5
-        "VI" -> 6; "VII" -> 7; "VIII" -> 8; "IX" -> 9; "X" -> 10
-        else -> roman.toIntOrNull() ?: 0
+    private fun parseRewards(rewardsList: List<Map<*, *>>): List<CollectionStageRecompenseConfiguration> {
+        return rewardsList.map { rewardMap ->
+            CollectionStageRecompenseConfiguration(
+                name = rewardMap["name"] as? String ?: "Unnamed Reward",
+                execute = rewardMap["execute"] as? String ?: ""
+            )
+        }
     }
 }

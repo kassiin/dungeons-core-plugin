@@ -1,16 +1,15 @@
 package brcomkassin.collections.dao.repositories
 
-import brcomkassin.collections.dao.model.CollectionProgression
-import brcomkassin.collections.dao.model.CollectionProgressions
+import brcomkassin.collections.dao.model.CollectionProgressionModel
 import brcomkassin.collections.database.SqlAdapter
 import java.sql.ResultSet
 
-object CollectionProgressionsSqlAdapter : SqlAdapter<CollectionProgressions> {
+object CollectionProgressionsSqlAdapter : SqlAdapter<List<CollectionProgressionModel>> {
 
-    override fun adapt(x: ResultSet): CollectionProgressions {
-        val list = mutableListOf<CollectionProgression>()
-        while (x.next()) {
-            val collectionProgression = CollectionProgressionSqlAdapter.adapt(x)
+    override fun adapt(result: ResultSet): List<CollectionProgressionModel> {
+        val list = mutableListOf<CollectionProgressionModel>()
+        while (result.next()) {
+            val collectionProgression = CollectionProgressionSqlAdapter.adapt(result)
             list.add(collectionProgression)
         }
         return list

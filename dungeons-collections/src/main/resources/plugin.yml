@@ -1,0 +1,10 @@
+name: dungeons-collections-plugin
+description: Plugin of collections
+author: s1maodyasz
+api-version: 1.21.4
+version: 1.0.0
+main: brcomkassin.collections.CollectionsPlugin
+commands:
+  collections:
+    aliases:
+      - collection

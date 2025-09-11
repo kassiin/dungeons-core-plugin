@@ -1,13 +1,12 @@
 package brcomkassin.collections.dao.service
 
-import brcomkassin.collections.dao.model.CollectionProgression
-import brcomkassin.collections.dao.model.CollectionProgressions
-import java.util.UUID
+import brcomkassin.collections.dao.model.CollectionProgressionModel
 
 interface ICollectionProgressionDaoService {
-    suspend fun merge(collectionProgression: CollectionProgression)
-    suspend fun mergeAll(collectionProgressions: CollectionProgressions)
-    suspend fun find(playerUuid: UUID): CollectionProgressions?
-    suspend fun invalidate(playerUuid: UUID)
-    suspend fun delete(playerUuid: UUID)
+    suspend fun merge(collectionProgressionModel: CollectionProgressionModel)
+    suspend fun mergeAll(collectionProgressionModels: List<CollectionProgressionModel>)
+    suspend fun find(playerId: String): List<CollectionProgressionModel>
+    suspend fun invalidate(playerId: String)
+    suspend fun deleteByPlayerId(playerId: String)
+    suspend fun deleteByCollectionReference(collectionReference: String)
 }

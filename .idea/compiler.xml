@@ -18,7 +18,7 @@
         <module name="dungeons-core-plugin.dungeons-attribute.main" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="21">
+    <bytecodeTargetLevel target="17">
       <module name="dungeons-core.dungeons-translator" target="21" />
       <module name="dungeons-core.dungeons-translator.main" target="21" />
       <module name="dungeons-core.dungeons-translator.test" target="21" />

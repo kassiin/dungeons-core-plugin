@@ -1,11 +1,9 @@
 package brcomkassin.collections.dao.cache
 
-import brcomkassin.collections.dao.model.CollectionProgression
-import brcomkassin.collections.dao.model.CollectionProgressions
+import brcomkassin.collections.dao.model.CollectionProgressionModel
 import com.github.benmanes.caffeine.cache.Cache
 import com.github.benmanes.caffeine.cache.Caffeine
 import java.time.Duration
-import java.util.UUID
 
 class CollectionProgressionCaffeineCache : ICollectionProgressionCache {
 
@@ -13,31 +11,34 @@ class CollectionProgressionCaffeineCache : ICollectionProgressionCache {
         val EXPIRATION_DURATION: Duration = Duration.ofMinutes(15)
     }
 
-    private val cache: Cache<UUID, CollectionProgressions> = Caffeine.newBuilder()
+    private val cache: Cache<String, MutableList<CollectionProgressionModel>> = Caffeine.newBuilder()
         .expireAfterAccess(EXPIRATION_DURATION)
         .maximumSize(1000)
         .build()
 
-    override suspend fun put(collectionProgression: CollectionProgression?) {
-        if (collectionProgression == null) return
+    override fun put(collectionProgressionModel: CollectionProgressionModel?) {
+        if (collectionProgressionModel == null) return
 
-        val progressionsForPlayer = cache.get(collectionProgression.playerUuid) {
+        val progressionsForPlayer = cache.get(collectionProgressionModel.playerId) {
             mutableListOf()
         }
 
         val updatedProgressions = progressionsForPlayer.toMutableList().apply {
-            removeIf { it.id == collectionProgression.id }
-            add(collectionProgression)
+            removeIf {
+                it.playerId == collectionProgressionModel.playerId &&
+                        it.collectionReference == collectionProgressionModel.collectionReference
+            }
+            add(collectionProgressionModel)
         }
 
-        cache.put(collectionProgression.playerUuid, updatedProgressions)
+        cache.put(collectionProgressionModel.playerId, updatedProgressions)
     }
 
-    override suspend fun find(playerUuid: UUID): CollectionProgressions? {
-        return cache.getIfPresent(playerUuid)
+    override fun find(playerId: String): List<CollectionProgressionModel>? {
+        return cache.getIfPresent(playerId)
     }
 
-    override suspend fun remove(playerUuid: UUID) {
-        cache.invalidate(playerUuid)
+    override fun remove(playerId: String) {
+        cache.invalidate(playerId)
     }
 }

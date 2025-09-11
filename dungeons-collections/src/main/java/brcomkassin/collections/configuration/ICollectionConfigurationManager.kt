@@ -5,10 +5,10 @@ import brcomkassin.collections.configuration.model.CollectionStageConfiguration
 
 interface ICollectionConfigurationManager {
 
-    fun get(type: String): CollectionConfiguration?
+    fun get(id: String): CollectionConfiguration?
 
-    fun getAll(): List<CollectionConfiguration>
+    fun getAll(): Set<CollectionConfiguration>
 
-    fun getStage(type: String, stage: Int): CollectionStageConfiguration?
+    fun getStage(id: String, stage: Int): CollectionStageConfiguration?
 
 }

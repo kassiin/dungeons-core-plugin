@@ -1,0 +1,232 @@
+database:
+  jdbcUrl: "jdbc:mysql://u2911_aXzADe3S6F:%40%5EcL0vXhdEvBqF5vDPF.!pta@sp-02.magnohost.com.br:3306/s2911_dungeons"
+  username: "u2911_aXzADe3S6F"
+  password: "@^cL0vXhdEvBqF5vDPF.!pta"
+
+collections:
+  mining:
+    stone:
+      settings:
+        display-name: "Pedra"
+        icon-material: "STONE"
+        block-type: "STONE"
+      stages:
+        - experience-required: 20
+          rewards:
+            - name: "+100 de Money"
+              execute: "eco give %player% 100"
+            - name: "1x Diamante"
+              execute: "give %player% diamond 1"
+        - experience-required: 200
+          rewards:
+            - name: "+500 de Money"
+              execute: "eco give %player% 500"
+            - name: "Permissão para /fly na tua ilha"
+              execute: "lp user %player% permission set island.fly"
+        - experience-required: 500
+          rewards:
+            - name: "Desbloqueio da receita de Pedra Polida"
+              execute: "recipe give %player% polished_stone"
+            - name: "Título: Pedreiro"
+              execute: "lp user %player% meta setprefix &8[Pedreiro]"
+        - experience-required: 1000
+          rewards:
+            - name: "+1000 de Money"
+              execute: "eco give %player% 1000"
+            - name: "Picareta de Ferro Eficiente"
+              execute: "give %player% iron_pickaxe{Enchantments:[{id:efficiency,lvl:2}]} 1"
+        - experience-required: 5000
+          rewards:
+            - name: "Perk: Venda de Pedra +10%"
+              execute: "dungeons perk add %player% stone_sell_bonus 1.1"
+            - name: "+2500 de Money"
+              execute: "eco give %player% 2500"
+        - experience-required: 15000
+          rewards:
+            - name: "Picareta de Diamante Inquebrável"
+              execute: "give %player% diamond_pickaxe{Enchantments:[{id:unbreaking,lvl:2},{id:efficiency,lvl:3}]} 1"
+            - name: "Título: Mestre Pedreiro"
+              execute: "lp user %player% meta setprefix &8[Mestre Pedreiro]"
+        - experience-required: 50000
+          rewards:
+            - name: "+10000 de Money"
+              execute: "eco give %player% 10000"
+            - name: "Comando /reparar para picaretas"
+              execute: "lp user %player% permission set essentials.repair.item"
+        - experience-required: 100000
+          rewards:
+            - name: "Picareta de Netherite Suprema"
+              execute: "give %player% netherite_pickaxe{Enchantments:[{id:efficiency,lvl:5},{id:unbreaking,lvl:3},{id:fortune,lvl:2}]} 1"
+            - name: "Título Lendário: Lenda das Rochas"
+              execute: "lp user %player% meta setprefix &7[&6Lenda das Rochas&7]"
+
+    coal:
+      settings:
+        display-name: "Carvão"
+        icon-material: "COAL"
+        block-type: "COAL_ORE"
+      stages:
+        - experience-required: 128
+          rewards:
+            - name: "+200 de Money"
+              execute: "eco give %player% 200"
+            - name: "Receita para Bloco de Carvão"
+              execute: "recipe give %player% coal_block"
+        - experience-required: 512
+          rewards:
+            - name: "Bónus de 2x XP de Fornalha"
+              execute: "dungeons perk add %player% furnace_xp_bonus 2"
+        - experience-required: 2048
+          rewards:
+            - name: "Título: Carvoeiro"
+              execute: "lp user %player% meta setprefix &8[Carvoeiro]"
+
+  combat:
+    zombie:
+      settings:
+        display-name: "Zombie"
+        icon-material: "ZOMBIE_HEAD"
+        entity-type: "ZOMBIE"
+      stages:
+        - experience-required: 50
+          rewards:
+            - name: "+5 de Força (passivo)"
+              execute: "dungeons attribute add %player% strength 5"
+        - experience-required: 250
+          rewards:
+            - name: "Espada de Ouro Afiada"
+              execute: "give %player% golden_sword{Enchantments:[{id:sharpness,lvl:2}]} 1"
+
+    skeleton:
+      settings:
+        display-name: "Esqueleto"
+        icon-material: "SKELETON_SKULL"
+        entity-type: "SKELETON"
+      stages:
+        - experience-required: 50
+          rewards:
+            - name: "64x Flechas"
+              execute: "give %player% arrow 64"
+        - experience-required: 250
+          rewards:
+            - name: "Arco com Força I"
+              execute: "give %player% bow{Enchantments:[{id:power,lvl:1}]} 1"
+        - experience-required: 1000
+          rewards:
+            - name: "Título: Arqueiro"
+              execute: "lp user %player% meta setprefix &7[Arqueiro]"
+
+  fishing:
+    salmon:
+      settings:
+        display-name: "Salmão"
+        icon-material: "SALMON"
+        item-type: "SALMON"
+      stages:
+        - experience-required: 25
+          rewards:
+            - name: "+150 de Money"
+              execute: "eco give %player% 150"
+        - experience-required: 100
+          rewards:
+            - name: "Cana de Pesca Melhorada"
+              execute: "give %player% fishing_rod{Enchantments:[{id:lure,lvl:1},{id:luck_of_the_sea,lvl:1}]} 1"
+        - experience-required: 400
+          rewards:
+            - name: "Título: Pescador"
+              execute: "lp user %player% meta setprefix &b[Pescador]"
+
+    cod:
+      settings:
+        display-name: "Bacalhau"
+        icon-material: "COD"
+        item-type: "COD"
+      stages:
+        - experience-required: 50
+          rewards:
+            - name: "32x Bacalhau Cozido"
+              execute: "give %player% cooked_cod 32"
+        - experience-required: 200
+          rewards:
+            - name: "+400 de Money"
+              execute: "eco give %player% 400"
+        - experience-required: 500
+          rewards:
+            - name: "Receita do Prisma Marinho"
+              execute: "recipe give %player% prismarine"
+
+  foraging:
+    oak_log:
+      settings:
+        display-name: "Carvalho"
+        icon-material: "OAK_LOG"
+        block-type: "OAK_LOG"
+      stages:
+        - experience-required: 64
+          rewards:
+            - name: "Machado de Ferro Eficiente"
+              execute: "give %player% iron_axe{Enchantments:[{id:efficiency,lvl:1}]} 1"
+        - experience-required: 256
+          rewards:
+            - name: "Acesso à /warp floresta"
+              execute: "lp user %player% permission set essentials.warps.floresta"
+        - experience-required: 1024
+          rewards:
+            - name: "Bónus de Venda de Madeira"
+              execute: "dungeons perk add %player% oak_sell_bonus 1.1"
+        - experience-required: 4096
+          rewards:
+            - name: "Título: Lenhador"
+              execute: "lp user %player% meta setprefix &6[Lenhador]"
+
+    birch_log:
+      settings:
+        display-name: "Bétula"
+        icon-material: "BIRCH_LOG"
+        block-type: "BIRCH_LOG"
+      stages:
+        - experience-required: 64
+          rewards:
+            - name: "16x Escadas de Bétula"
+              execute: "give %player% birch_stairs 16"
+        - experience-required: 256
+          rewards:
+            - name: "+500 de Money"
+              execute: "eco give %player% 500"
+        - experience-required: 1024
+          rewards:
+            - name: "Título: Artesão"
+              execute: "lp user %player% meta setprefix &f[Artesão]"
+
+  farming:
+    wheat:
+      settings:
+        display-name: "Trigo"
+        icon-material: "WHEAT"
+        block-type: "WHEAT"
+      stages:
+        - experience-required: 256
+          rewards:
+            - name: "+250 de Money"
+              execute: "eco give %player% 250"
+            - name: "Receita para Bloco de Feno"
+              execute: "recipe give %player% hay_block"
+        - experience-required: 1000
+          rewards:
+            - name: "Enxada de Diamante com Fortuna"
+              execute: "give %player% diamond_hoe{Enchantments:[{id:fortune,lvl:1}]} 1"
+
+    carrot:
+      settings:
+        display-name: "Cenoura"
+        icon-material: "CARROT"
+        block-type: "CARROTS"
+      stages:
+        - experience-required: 256
+          rewards:
+            - name: "32x Cenouras Douradas"
+              execute: "give %player% golden_carrot 32"
+        - experience-required: 1000
+          rewards:
+            - name: "Título: Fazendeiro"
+              execute: "lp user %player% meta setprefix &e[Fazendeiro]"

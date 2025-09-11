@@ -5,34 +5,71 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bc9cd788-ad87-48c1-a038-de0f370461e6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/IPlayerCollectionsApi.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollectionsApi.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerNewCollectionStageEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerUnlockingNewCollectionEvent.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/common/CollectionType.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/CollectionConfigurationManagerFactory.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionSettingsConfiguration.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/ICollectionProgressionDaoService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionProgression.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionProgressionService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/ICollectionProgressionService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/command/CollectionsCommand.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/inventories/CollectionsInventoriesService.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/BlockBreakListener.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/EntityDeathListener.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/PlayerFishListener.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/PlayerNewCollectionStageListener.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/PlayerUnlockingNewCollectionListener.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/BlockValidationUtil.kt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/ItemsAdderUtil.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/checksums/checksums.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/checksums/md5-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/checksums/sha1-checksums.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/8.8/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/resourceHashesCache.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules/dungeons-api/dungeons-core-plugin.dungeons-api.main.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules/dungeons-api/dungeons-core-plugin.dungeons-api.main.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/IPlayerCollectionApi.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollection.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollectionProgression.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollectionApi.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerCollectionNewStageEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-api/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build.gradle" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionRegistryService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionRegistryService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/ICollectionRegistryService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/ICollectionRegistryService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/IPlayerCollectionsService.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollectionProgression.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollectionsService.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerCollectionGainExperienceEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerCollectionGainExperienceEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerNewCollectionStageEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerNewCollectionStageEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerUnlockingNewCollectionEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerUnlockingNewCollectionEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/common/Adapter.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/common/CollectionType.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/common/CollectionType.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/CollectionConfigurationManager.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/CollectionConfigurationManager.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/CollectionConfigurationManagerFactory.kt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/ICollectionConfigurationManager.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/ICollectionConfigurationManager.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/adapter/CollectionConfigurationSectionAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/adapter/CollectionConfigurationSectionAdapter.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionConfiguration.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionConfiguration.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionStageConfiguration.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionStageConfiguration.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/enums/CollectionType.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/model/CollectionProgression.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/model/CollectionProgression.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionSqlAdapter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/adapter/ConfigurationSectionAdapter.kt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionSettingsConfiguration.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionSettingsConfiguration.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionStageRecompenseConfiguration.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionStageRecompenseConfiguration.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/package-info.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/CollectionProgressionCaffeineCache.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/CollectionProgressionCaffeineCache.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/ICollectionProgressionCache.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/ICollectionProgressionCache.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/model/CollectionProgression.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/model/CollectionProgressionModel.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionsAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionsSqlAdapter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionSqlAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionSqlAdapter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionsSqlAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionsSqlAdapter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/ICollectionProgressionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/ICollectionProgressionRepository.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/CollectionProgressionDaoService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/CollectionProgressionDaoService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/DatabaseExecutor.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/DatabaseExecutor.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/IDatabaseExecutor.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/IDatabaseExecutor.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/ICollectionProgressionDaoService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/ICollectionProgressionDaoService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/SqlAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/SqlAdapter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/RomanNumberUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/RomanNumberUtil.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/resources/config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/resources/config.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/resources/plugin.yml" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/resources/plugin.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,6 +93,9 @@
         <task path="$PROJECT_DIR$/dungeons-weapons">
           <activation />
         </task>
+        <task path="$PROJECT_DIR$/dungeons-collections">
+          <activation />
+        </task>
         <projects_view>
           <option name="groupModules" value="false" />
           <tree_state>
@@ -73,38 +113,12 @@
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="dungeons-core-plugin" type="f1a62948:ProjectNode" />
                 <item name="dungeons-collections" type="2d1252cf:ModuleNode" />
-                <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="dungeons-core-plugin" type="f1a62948:ProjectNode" />
-                <item name="dungeons-collections" type="2d1252cf:ModuleNode" />
-                <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
-                <item name="compileClasspath" type="62daadca:ExternalSystemViewDefaultContributor$DependencyScopeExternalSystemNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="dungeons-core-plugin" type="f1a62948:ProjectNode" />
-                <item name="dungeons-collections" type="2d1252cf:ModuleNode" />
-                <item name="Dependencies" type="6de06a37:ExternalSystemViewDefaultContributor$MyDependenciesNode" />
-                <item name="compileClasspath" type="62daadca:ExternalSystemViewDefaultContributor$DependencyScopeExternalSystemNode" />
-                <item name="io.papermc.paper:paper-api:1.21.4-R0.1-SNAPSHOT" type="b3323d55:ExternalSystemViewDefaultContributor$DependencyExternalSystemNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="dungeons-core-plugin" type="f1a62948:ProjectNode" />
-                <item name="dungeons-core" type="2d1252cf:ModuleNode" />
-              </path>
-              <path>
-                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
-                <item name="dungeons-core-plugin" type="f1a62948:ProjectNode" />
-                <item name="dungeons-core" type="2d1252cf:ModuleNode" />
                 <item name="Tasks" type="e4a08cd1:TasksNode" />
               </path>
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="dungeons-core-plugin" type="f1a62948:ProjectNode" />
-                <item name="dungeons-core" type="2d1252cf:ModuleNode" />
+                <item name="dungeons-collections" type="2d1252cf:ModuleNode" />
                 <item name="Tasks" type="e4a08cd1:TasksNode" />
                 <item name="shadow" type="c8890929:TasksNode$1" />
               </path>
@@ -121,14 +135,14 @@
         <option value="Record" />
         <option value="Kotlin File" />
         <option value="Kotlin Data Class" />
-        <option value="package-info" />
         <option value="Interface" />
         <option value="Kotlin Enum" />
-        <option value="Kotlin Object" />
-        <option value="Kotlin Class" />
         <option value="Enum" />
-        <option value="Class" />
+        <option value="Kotlin Object" />
+        <option value="package-info" />
         <option value="Kotlin Interface" />
+        <option value="Class" />
+        <option value="Kotlin Class" />
       </list>
     </option>
   </component>
@@ -162,39 +176,42 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.K:/dungeons-core/dungeons-core [wrapper].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dungeons-core [clean].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dungeons-core [jar].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dungeons-core [shadowJar].executor&quot;: &quot;Debug&quot;,
-    &quot;Gradle.dungeons-core:dungeons-core [jar].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dungeons-core:dungeons-core [knows].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dungeons-core:dungeons-core [shadowJar].executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;com.codeium.enabled&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;draft@collections-plugin&quot;,
-    &quot;ignore_missing_gitignore&quot;: &quot;true&quot;,
-    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
-    &quot;jdk.selected.JDK&quot;: &quot;21&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;K:/dungeons-core/dungeons-core/libs&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.5609195&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.K:/dungeons-core/dungeons-core [wrapper].executor": "Run",
+    "Gradle.dungeons-core [clean].executor": "Run",
+    "Gradle.dungeons-core [jar].executor": "Run",
+    "Gradle.dungeons-core [shadowJar].executor": "Debug",
+    "Gradle.dungeons-core-plugin:dungeons-collections [:brcomkassin.collections.util.NumberFormatter.main()].executor": "Run",
+    "Gradle.dungeons-core-plugin:dungeons-collections [knows].executor": "Run",
+    "Gradle.dungeons-core-plugin:dungeons-collections [shadowJar].executor": "Run",
+    "Gradle.dungeons-core:dungeons-core [jar].executor": "Run",
+    "Gradle.dungeons-core:dungeons-core [knows].executor": "Run",
+    "Gradle.dungeons-core:dungeons-core [shadowJar].executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "com.codeium.enabled": "true",
+    "git-widget-placeholder": "plugin@collections-plugin",
+    "ignore_missing_gitignore": "true",
+    "jdk.selected.JAVA_MODULE": "17",
+    "jdk.selected.JDK": "21",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "K:/dungeons-core/dungeons-core/libs",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.5609195",
+    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;jdk.preference.JDK&quot;: [
-      &quot;17=C:/Users/T-GAMER/.jdks/azul-17.0.12&quot;,
-      &quot;21=C:/Program Files/Java/jdk-21&quot;
+  "keyToStringList": {
+    "jdk.preference.JDK": [
+      "17=C:/Users/T-GAMER/.jdks/azul-17.0.12",
+      "21=C:/Program Files/Java/jdk-21"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="K:\dungeons-core\dungeons-core\libs" />
@@ -208,22 +225,36 @@
       <recent name="K:\dungeons-core\dungeons-core\dungeons-weapons\src\main\resources" />
     </key>
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
+      <recent name="brcomkassin.collections.api" />
+      <recent name="brcomkassin.collections.api.registry" />
+      <recent name="brcomkassin.collections.ui" />
       <recent name="brcomkassin.collections.common" />
       <recent name="brcomkassin.collections.configuration.model" />
-      <recent name="brcomkassin.collections.configuration" />
-      <recent name="brcomkassin.collections.dao.enums" />
-      <recent name="brcomkassin.collections.api" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="brcomkassin.collections.util" />
       <recent name="brcomkassin.collections.dao.dto" />
       <recent name="brcomkassin.commons" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.dungeons-core:dungeons-core [shadowJar]">
-    <configuration name="dungeons-core [clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+  <component name="RunManager" selected="Gradle.dungeons-core-plugin:dungeons-collections [shadowJar]">
+    <configuration name="NumberFormatter" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="brcomkassin.collections.util.NumberFormatter" />
+      <module name="dungeons-core-plugin.dungeons-collections.main" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="brcomkassin.collections.util.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="dungeons-core-plugin:dungeons-collections [knows]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/dungeons-collections" />
         <option name="externalSystemIdString" value="GRADLE" />
         <option name="scriptParameters" />
         <option name="taskDescriptions">
@@ -231,7 +262,7 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value="clean" />
+            <option value="knows" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -242,10 +273,10 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="dungeons-core [shadowJar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="dungeons-core-plugin:dungeons-collections [shadowJar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/dungeons-collections" />
         <option name="externalSystemIdString" value="GRADLE" />
         <option name="scriptParameters" />
         <option name="taskDescriptions">
@@ -254,28 +285,6 @@
         <option name="taskNames">
           <list>
             <option value="shadowJar" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <method v="2" />
-    </configuration>
-    <configuration name="dungeons-core:dungeons-core [jar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$/dungeons-core" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value="jar" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -345,11 +354,11 @@
     </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="Gradle.dungeons-core-plugin:dungeons-collections [shadowJar]" />
+        <item itemvalue="Gradle.dungeons-core-plugin:dungeons-collections [knows]" />
+        <item itemvalue="Application.NumberFormatter" />
         <item itemvalue="Gradle.dungeons-core:dungeons-core [shadowJar]" />
         <item itemvalue="Gradle.dungeons-core:dungeons-core [knows]" />
-        <item itemvalue="Gradle.dungeons-core:dungeons-core [jar]" />
-        <item itemvalue="Gradle.dungeons-core [clean]" />
-        <item itemvalue="Gradle.dungeons-core [shadowJar]" />
       </list>
     </recent_temporary>
   </component>

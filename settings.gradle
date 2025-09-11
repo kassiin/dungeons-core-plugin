@@ -18,21 +18,38 @@ dependencyResolutionManagement {
             name = "papermc-repo"
             url = "https://repo.papermc.io/repository/maven-public/"
         }
+
         maven {
             name = "sonatype"
             url = "https://oss.sonatype.org/content/groups/public/"
         }
+
         maven {
             name = 'lumine maven p'
             url 'https://mvn.lumine.io/repository/maven-public/'
         }
+
         maven {
             url = 'https://repo.extendedclip.com/releases/'
         }
+
         maven {
             url = "https://maven.pkg.github.com/toxicity188/BetterModel"
         }
-        flatDir(dirs: 'libs')
+
+        maven {
+            url = "https://jitpack.io"
+        }
+
+        maven {
+            name = 'aikar'
+            url = 'https://repo.aikar.co/content/groups/aikar/'
+        }
+
+        maven {
+            name = "matteodev"
+            url = "https://maven.devs.beer/"
+        }
     }
 }
 

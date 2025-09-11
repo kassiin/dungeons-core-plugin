@@ -1,41 +1,44 @@
 package brcomkassin.collections.dao.service
 
 import brcomkassin.collections.dao.cache.ICollectionProgressionCache
-import brcomkassin.collections.dao.model.CollectionProgression
-import brcomkassin.collections.dao.model.CollectionProgressions
+import brcomkassin.collections.dao.model.CollectionProgressionModel
 import brcomkassin.collections.dao.repositories.ICollectionProgressionRepository
-import java.util.UUID
 
 class CollectionProgressionDaoService(
     private val repository: ICollectionProgressionRepository,
-    private val cache: ICollectionProgressionCache) {
+    private val cache: ICollectionProgressionCache) : ICollectionProgressionDaoService {
 
     init {
         repository.setup()
     }
 
-    suspend fun merge(collectionProgression: CollectionProgression) {
-        repository.save(collectionProgression)
-        cache.put(collectionProgression)
+    override suspend fun merge(collectionProgressionModel: CollectionProgressionModel) {
+        repository.save(collectionProgressionModel)
+        cache.put(collectionProgressionModel)
     }
 
-    suspend fun mergeAll(collectionProgressions: CollectionProgressions) {
-        repository.saveAll(collectionProgressions)
-        cache.putAll(collectionProgressions)
+    override suspend fun mergeAll(collectionProgressionModels: List<CollectionProgressionModel>) {
+        repository.saveAll(collectionProgressionModels)
+        cache.putAll(collectionProgressionModels)
     }
 
-    suspend fun find(playerUuid: UUID): CollectionProgressions? {
-        return cache.find(playerUuid) ?: repository.find(playerUuid)?.let { progressionsFromRepo ->
+    override suspend fun find(playerId: String): List<CollectionProgressionModel> {
+        return cache.find(playerId) ?: repository.find(playerId).let { progressionsFromRepo ->
             cache.putAll(progressionsFromRepo)
             progressionsFromRepo
         }
     }
-    suspend fun invalidate(playerUuid: UUID) {
-        cache.remove(playerUuid)
+
+    override suspend fun invalidate(playerId: String) {
+        cache.remove(playerId)
     }
 
-    suspend fun delete(playerUuid: UUID) {
-        repository.delete(playerUuid)
-        cache.remove(playerUuid)
+    override suspend fun deleteByPlayerId(playerId: String) {
+        repository.deleteByPlayerId(playerId)
+        cache.remove(playerId)
+    }
+
+    override suspend fun deleteByCollectionReference(collectionReference: String) {
+        repository.deleteByCollectionReference(collectionReference)
     }
 }
