@@ -11,7 +11,7 @@ import brcomkassin.collections.dao.repositories.CollectionProgressionRepository
 import brcomkassin.collections.dao.service.CollectionProgressionDaoService
 import brcomkassin.collections.database.DatabaseExecutorFactory
 import brcomkassin.collections.database.IDatabaseExecutor
-import brcomkassin.collections.inventories.CollectionsInventoriesService
+import brcomkassin.collections.inventories.CollectionInventoriesService
 import brcomkassin.collections.listener.*
 import co.aikar.commands.PaperCommandManager
 import kotlinx.coroutines.*
@@ -55,7 +55,7 @@ class CollectionsPlugin : JavaPlugin() {
         val playerCollectionsService = CollectionProgressionService(collectionProgressionDaoService, collectionConfigurationManager, mainThreadDispatcher)
         val collectionRegistryService = CollectionRegistryService(collectionConfigurationManager)
 
-        val inventoriesService = CollectionsInventoriesService(this, collectionRegistryService, playerCollectionsService, coroutineScope)
+        val inventoriesService = CollectionInventoriesService(this, collectionRegistryService, playerCollectionsService, coroutineScope)
 
         val paperCommandManager = PaperCommandManager(this)
         val collectionsCommand = CollectionsCommand(inventoriesService)

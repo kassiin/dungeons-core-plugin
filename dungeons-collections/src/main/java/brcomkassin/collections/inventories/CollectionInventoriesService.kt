@@ -21,12 +21,12 @@ import org.bukkit.inventory.ItemFlag
 import org.bukkit.plugin.java.JavaPlugin
 import kotlin.math.ceil
 
-class CollectionsInventoriesService(
+class CollectionInventoriesService(
     private val plugin: JavaPlugin,
     private val registryService: ICollectionRegistryService,
     private val collectionProgressionService: ICollectionProgressionService,
     private val scope: CoroutineScope
-) {
+) : ICollectionInventoriesService {
 
     private val listContentSlots = listOf(
         10, 11, 12, 13, 14, 15, 16,
@@ -35,7 +35,7 @@ class CollectionsInventoriesService(
     )
     private val listPageSize = listContentSlots.size
 
-    fun openMainMenu(player: Player) {
+    override fun openMainMenu(player: Player) {
         scope.launch {
             val gui = Gui.gui()
                 .title(Component.text("Tipos de Coleções"))
@@ -74,7 +74,7 @@ class CollectionsInventoriesService(
         }
     }
 
-    fun openCollectionList(player: Player, type: CollectionType, page: Int = 0) {
+    override fun openCollectionList(player: Player, type: CollectionType, page: Int) {
         scope.launch {
             val collections = registryService.getCollectionsByType(type)
             val totalPages = ceil(collections.size.toDouble() / listPageSize).toInt().coerceAtLeast(1)
@@ -119,7 +119,7 @@ class CollectionsInventoriesService(
         }
     }
 
-    fun openCollectionStages(player: Player, collection: CollectionConfiguration, page: Int = 0) {
+    override fun openCollectionStages(player: Player, collection: CollectionConfiguration, page: Int) {
         scope.launch {
             val stages = collection.stages.sortedBy { it.stage }
             val totalPages = ceil(stages.size.toDouble() / listPageSize).toInt().coerceAtLeast(1)
@@ -261,7 +261,7 @@ class CollectionsInventoriesService(
             if (stage.rewards.isNotEmpty()) {
                 add(Component.empty())
                 stage.rewards.forEach { reward ->
-                    add(Component.text(" • ${reward.name}").color(NamedTextColor.WHITE).decoration(TextDecoration.ITALIC, false))
+                    add(Component.text(" ").color(NamedTextColor.GRAY).append(Component.text("• ").color(NamedTextColor.GRAY)).append(Component.text(reward.name).color(NamedTextColor.WHITE)).decoration(TextDecoration.ITALIC, false))
                 }
                 add(Component.empty())
             }

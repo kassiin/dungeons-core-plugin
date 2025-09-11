@@ -5,71 +5,93 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="bc9cd788-ad87-48c1-a038-de0f370461e6" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionProgression.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionProgressionService.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/ICollectionProgressionService.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/command/CollectionsCommand.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/inventories/CollectionsInventoriesService.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/BlockBreakListener.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/EntityDeathListener.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/PlayerFishListener.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/PlayerNewCollectionStageListener.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/listener/PlayerUnlockingNewCollectionListener.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/BlockValidationUtil.kt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/ItemsAdderUtil.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.8/checksums/checksums.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/checksums/checksums.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.8/checksums/md5-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/checksums/md5-checksums.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/8.8/checksums/sha1-checksums.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/checksums/sha1-checksums.bin" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/inventories/ICollectionsInventoriesService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/executionHistory/executionHistory.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/fileHashes.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.8/fileHashes/resourceHashesCache.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.8/fileHashes/resourceHashesCache.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/outputFiles.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gradle/file-system.probe" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/file-system.probe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules/dungeons-api/dungeons-core-plugin.dungeons-api.main.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules/dungeons-api/dungeons-core-plugin.dungeons-api.main.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-api/build/tmp/compileJava/previous-compilation-data.bin" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionRegistryService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/CollectionRegistryService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/ICollectionRegistryService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/ICollectionRegistryService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/IPlayerCollectionsService.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollectionProgression.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/PlayerCollectionsService.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerCollectionGainExperienceEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerCollectionGainExperienceEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerNewCollectionStageEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerNewCollectionStageEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerUnlockingNewCollectionEvent.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/event/PlayerUnlockingNewCollectionEvent.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/api/package-info.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/common/Adapter.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/common/CollectionType.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/common/CollectionType.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/CollectionConfigurationManager.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/CollectionConfigurationManager.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/CollectionConfigurationManagerFactory.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/ICollectionConfigurationManager.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/ICollectionConfigurationManager.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/adapter/CollectionConfigurationSectionAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/adapter/CollectionConfigurationSectionAdapter.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/adapter/ConfigurationSectionAdapter.kt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionSettingsConfiguration.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionSettingsConfiguration.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionStageRecompenseConfiguration.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/model/CollectionStageRecompenseConfiguration.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/configuration/package-info.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/CollectionProgressionCaffeineCache.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/CollectionProgressionCaffeineCache.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/ICollectionProgressionCache.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/cache/ICollectionProgressionCache.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/model/CollectionProgression.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/model/CollectionProgressionModel.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionSqlAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionSqlAdapter.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionsSqlAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/CollectionProgressionsSqlAdapter.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/ICollectionProgressionRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/repositories/ICollectionProgressionRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$createCollectionItem$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$createCollectionItem$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$createStageItem$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$createStageItem$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openCollectionList$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openCollectionList$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openCollectionStages$1$invokeSuspend$$inlined$sortedBy$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openCollectionStages$1$invokeSuspend$$inlined$sortedBy$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openCollectionStages$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openCollectionStages$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openMainMenu$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService$openMainMenu$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService.class" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/classes/kotlin/main/brcomkassin/collections/inventories/CollectionsInventoriesService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.s" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.s" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.s" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.s" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.s" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.s" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.s" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.s" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/counters.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/counters.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.len" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.len" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.s" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.s" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab_i" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/caches-jvm/lookups/lookups.tab_i" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/last-build.bin" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/kotlin/compileKotlin/cacheable/last-build.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/libs/DungeonsCollections.jar" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/build/libs/DungeonsCollections.jar" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/build/tmp/compileJava/compileTransaction/stash-dir/PlayerUnlockingNewCollectionEvent.class.uniqueId0" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/CollectionsPlugin.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/CollectionProgressionDaoService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/CollectionProgressionDaoService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/ICollectionProgressionDaoService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/dao/service/ICollectionProgressionDaoService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/SqlAdapter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/database/SqlAdapter.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/RomanNumberUtil.java" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/util/RomanNumberUtil.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/resources/config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/resources/config.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/inventories/CollectionsInventoriesService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/java/brcomkassin/collections/inventories/CollectionsInventoriesService.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/dungeons-collections/src/main/resources/plugin.yml" beforeDir="false" afterPath="$PROJECT_DIR$/dungeons-collections/src/main/resources/plugin.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/settings.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/settings.gradle" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -140,9 +162,9 @@
         <option value="Enum" />
         <option value="Kotlin Object" />
         <option value="package-info" />
-        <option value="Kotlin Interface" />
         <option value="Class" />
         <option value="Kotlin Class" />
+        <option value="Kotlin Interface" />
       </list>
     </option>
   </component>
@@ -176,42 +198,42 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Gradle.Download Sources.executor": "Run",
-    "Gradle.K:/dungeons-core/dungeons-core [wrapper].executor": "Run",
-    "Gradle.dungeons-core [clean].executor": "Run",
-    "Gradle.dungeons-core [jar].executor": "Run",
-    "Gradle.dungeons-core [shadowJar].executor": "Debug",
-    "Gradle.dungeons-core-plugin:dungeons-collections [:brcomkassin.collections.util.NumberFormatter.main()].executor": "Run",
-    "Gradle.dungeons-core-plugin:dungeons-collections [knows].executor": "Run",
-    "Gradle.dungeons-core-plugin:dungeons-collections [shadowJar].executor": "Run",
-    "Gradle.dungeons-core:dungeons-core [jar].executor": "Run",
-    "Gradle.dungeons-core:dungeons-core [knows].executor": "Run",
-    "Gradle.dungeons-core:dungeons-core [shadowJar].executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "com.codeium.enabled": "true",
-    "git-widget-placeholder": "plugin@collections-plugin",
-    "ignore_missing_gitignore": "true",
-    "jdk.selected.JAVA_MODULE": "17",
-    "jdk.selected.JDK": "21",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "K:/dungeons-core/dungeons-core/libs",
-    "project.structure.last.edited": "Modules",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.5609195",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.K:/dungeons-core/dungeons-core [wrapper].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core [jar].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core [shadowJar].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.dungeons-core-plugin:dungeons-collections [:brcomkassin.collections.util.NumberFormatter.main()].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core-plugin:dungeons-collections [knows].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core-plugin:dungeons-collections [shadowJar].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core:dungeons-core [jar].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core:dungeons-core [knows].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core:dungeons-core [shadowJar].executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;com.codeium.enabled&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;plugin@collections-plugin&quot;,
+    &quot;ignore_missing_gitignore&quot;: &quot;true&quot;,
+    &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
+    &quot;jdk.selected.JDK&quot;: &quot;21&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;K:/dungeons-core/dungeons-core/libs&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.5609195&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.github.ui.GithubSettingsConfigurable&quot;
   },
-  "keyToStringList": {
-    "jdk.preference.JDK": [
-      "17=C:/Users/T-GAMER/.jdks/azul-17.0.12",
-      "21=C:/Program Files/Java/jdk-21"
+  &quot;keyToStringList&quot;: {
+    &quot;jdk.preference.JDK&quot;: [
+      &quot;17=C:/Users/T-GAMER/.jdks/azul-17.0.12&quot;,
+      &quot;21=C:/Program Files/Java/jdk-21&quot;
     ]
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="K:\dungeons-core\dungeons-core\libs" />
