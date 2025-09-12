@@ -20,7 +20,7 @@ public class RuptureAbility extends WeaponAbility {
     @Override
     public void execute(AbilityContext abilityContext) {
         Player player = abilityContext.player();
-        Location origin = player.getLocation().add(0, 1, 0);
+        Location origin = player.getLocation().add(0, 0.3, 0);
 
         Optional<Entity> optionalEffectEntity = modelProvider.playAnimation(
                 DungeonWeaponsModule.getPlugin(),
@@ -31,6 +31,7 @@ public class RuptureAbility extends WeaponAbility {
                         .looping(false)
                         .removeAfterTicks(50L)
                         .scale(1.5)
+
                         .build()
         );
 
@@ -41,17 +42,16 @@ public class RuptureAbility extends WeaponAbility {
 
         Collection<Entity> nearbyEntities = player.getWorld().getNearbyEntities(origin, 12, 12, 12);
 
-        double damageAmount = 6.0;
-
         for (Entity entity : nearbyEntities) {
-            if (entity.equals(player) || optionalEffectEntity.isPresent() && entity.equals(optionalEffectEntity.get()) || !(entity instanceof LivingEntity livingEntity)) {
+            if (entity.equals(player) || optionalEffectEntity.isPresent() &&
+                    entity.equals(optionalEffectEntity.get()) || !(entity instanceof LivingEntity livingEntity)) {
                 continue;
             }
 
             Vector toEntity = entity.getLocation().toVector().subtract(origin.toVector());
 
             double forwardDist = toEntity.dot(direction);
-            if (forwardDist < 0 || forwardDist > 10.0) {
+            if (forwardDist < 0 || forwardDist > 15.0) {
                 continue;
             }
 
@@ -64,7 +64,6 @@ public class RuptureAbility extends WeaponAbility {
             if (upDist < -1.0 || upDist > 2.0) {
                 continue;
             }
-            livingEntity.damage(damageAmount, player);
 
             double horizontalPushStrength = 0.8;
             double verticalPushStrength = 0.5;

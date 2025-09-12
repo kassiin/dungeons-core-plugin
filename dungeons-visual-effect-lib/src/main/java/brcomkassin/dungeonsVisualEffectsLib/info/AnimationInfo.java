@@ -62,4 +62,17 @@ public final class AnimationInfo {
     @Builder.Default
     private float yawOffset = 0f;
 
+    @Override
+    public String toString() {
+        return "AnimationInfo{" + "modelId='" + modelId +
+                '\'' + ", animationId='" + animationId +
+                '\'' + ", lerpIn=" + lerpIn +
+                ", lerpOut=" + lerpOut +
+                ", speed=" + speed +
+                ", looping=" + looping +
+                ", removeAfterTicks=" + removeAfterTicks +
+                ", scale=" + scale +
+                ", yawOffset=" + yawOffset + '}';
+    }
+
 }

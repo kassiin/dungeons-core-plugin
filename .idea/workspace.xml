@@ -27,8 +27,10 @@
         <task path="$PROJECT_DIR$/dungeons-weapons">
           <activation />
         </task>
+        <task path="$PROJECT_DIR$/dungeons-events">
+          <activation />
+        </task>
         <projects_view>
-          <option name="groupModules" value="false" />
           <tree_state>
             <expand>
               <path>
@@ -63,17 +65,27 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Record" />
         <option value="Enum" />
         <option value="Interface" />
+        <option value="package-info" />
         <option value="Class" />
       </list>
     </option>
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.sk89q.worldguard/worldguard-bukkit/7.0.13/a352d1a698b8d02d71759ffbdb4a151efdcdaa0b/worldguard-bukkit-7.0.13.jar!/com/sk89q/worldguard/bukkit/listener/RegionProtectionListener.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.sk89q.worldguard/worldguard-core/7.0.13/5b27cc5b538393bdb08470f4fce7f6dc3692975a/worldguard-core-7.0.13.jar!/com/sk89q/worldguard/commands/task/RegionLister.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.sk89q.worldguard/worldguard-core/7.0.13/5b27cc5b538393bdb08470f4fce7f6dc3692975a/worldguard-core-7.0.13.jar!/com/sk89q/worldguard/commands/task/RegionManagerLoader.class" root0="SKIP_INSPECTION" />
     <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.github.toxicity188/bettermodel/1.11.2/1f8e2fd472054f16cd7ad7964a4e88efbb39c8df/bettermodel-1.11.2.jar!/kr/toxicity/model/api/BetterModel.class" root0="SKIP_INSPECTION" />
     <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.github.toxicity188/bettermodel/1.11.2/ce134f331c7bded4f9763daa3a1b31596ce766ec/bettermodel-1.11.2-sources.jar!/kr/toxicity/model/api/data/renderer/ModelRenderer.java" root0="SKIP_INSPECTION" />
     <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.github.toxicity188/bettermodel/1.11.2/ce134f331c7bded4f9763daa3a1b31596ce766ec/bettermodel-1.11.2-sources.jar!/kr/toxicity/model/api/data/renderer/RenderSource.java" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.github.toxicity188/bettermodel/1.11.2/ce134f331c7bded4f9763daa3a1b31596ce766ec/bettermodel-1.11.2-sources.jar!/kr/toxicity/model/api/tracker/EntityHideOption.java" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.papermc.paper/paper-api/1.21.4-R0.1-SNAPSHOT/664d0e9471c4a71af483734af88d6e57bbbd226c/paper-api-1.21.4-R0.1-SNAPSHOT.jar!/org/bukkit/event/HandlerList.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.papermc.paper/paper-api/1.21.7-R0.1-SNAPSHOT/46443b00829ecb9c76747057366b57da985b09ea/paper-api-1.21.7-R0.1-SNAPSHOT.jar!/io/papermc/paper/persistence/PersistentDataContainerView.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.papermc.paper/paper-api/1.21.7-R0.1-SNAPSHOT/46443b00829ecb9c76747057366b57da985b09ea/paper-api-1.21.7-R0.1-SNAPSHOT.jar!/org/bukkit/inventory/ItemStack.class" root0="SKIP_INSPECTION" />
     <setting file="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/net.dmulloy2/ProtocolLib/5.4.0/c179fdedd94524b53101792ee9b5033fec737c58/ProtocolLib-5.4.0.jar!/com/comphenix/protocol/PacketType.class" root0="SKIP_INSPECTION" />
+    <setting file="jar://$USER_HOME$/.gradle/jdks/eclipse_adoptium-21-amd64-windows/jdk-21.0.4+7/lib/src.zip!/java.desktop/java/awt/image/BufferedImage.java" root0="SKIP_INSPECTION" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 7
@@ -89,10 +101,13 @@
     &quot;Gradle.K:/dungeons-core/dungeons-core [wrapper].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.dungeons-core [clean].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.dungeons-core [jar].executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dungeons-core [shadowJar].executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.dungeons-core [shadowJar].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core:dungeons-core [check].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core:dungeons-core [clean].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.dungeons-core:dungeons-core [jar].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.dungeons-core:dungeons-core [knows].executor&quot;: &quot;Run&quot;,
     &quot;Gradle.dungeons-core:dungeons-core [shadowJar].executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dungeons-core:dungeons-core [test].executor&quot;: &quot;Run&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;com.codeium.enabled&quot;: &quot;true&quot;,
     &quot;ignore_missing_gitignore&quot;: &quot;true&quot;,
@@ -103,36 +118,39 @@
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.5609195&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.lookFeel&quot;
   },
   &quot;keyToStringList&quot;: {
     &quot;jdk.preference.JDK&quot;: [
-      &quot;17=C:/Users/T-GAMER/.jdks/azul-17.0.12&quot;,
-      &quot;21=C:/Program Files/Java/jdk-21&quot;
+      &quot;17=C:/Users/T-GAMER/.jdks/azul-17.0.15&quot;,
+      &quot;21=C:/Program Files/Java/jdk-21&quot;,
+      &quot;22=C:/Users/T-GAMER/.jdks/azul-22.0.2&quot;
     ]
   }
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="K:\dungeons-core\dungeons-core\libs" />
+      <recent name="K:\dungeons-core\dungeons-core\dungeons-translator\src\main\java\brcomkassin\dungeonstranslator" />
+      <recent name="K:\dungeons-core\dungeons-core\dungeons-core\src\main\java\brcomkassin\dungeonsCore" />
+      <recent name="K:\dungeons-core\dungeons-core\dungeons-crates\libs" />
       <recent name="K:\dungeons-core\dungeons-core\dungeons-core\src\main\resources" />
-      <recent name="K:\dungeons-core\dungeons-core\dungeons-commons\src\main\java" />
-      <recent name="K:\dungeons-core\dungeons-core\dungeons-class\src\main" />
-      <recent name="K:\dungeons-core\dungeons-core\dungeons-core\src\main" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="K:\dungeons-core\dungeons-core" />
       <recent name="K:\dungeons-core\dungeons-core\libs" />
       <recent name="K:\dungeons-core\dungeons-core\dungeons-weapons\src\main\resources" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="brcomkassin.commons.utils.registry" />
       <recent name="brcomkassin.commons" />
     </key>
   </component>
   <component name="RunManager" selected="Gradle.dungeons-core:dungeons-core [shadowJar]">
-    <configuration name="dungeons-core [clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="dungeons-core:dungeons-core [check]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/dungeons-core" />
         <option name="externalSystemIdString" value="GRADLE" />
         <option name="scriptParameters" />
         <option name="taskDescriptions">
@@ -140,7 +158,7 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value="clean" />
+            <option value="check" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -151,10 +169,10 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="dungeons-core [shadowJar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+    <configuration name="dungeons-core:dungeons-core [clean]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/dungeons-core" />
         <option name="externalSystemIdString" value="GRADLE" />
         <option name="scriptParameters" />
         <option name="taskDescriptions">
@@ -162,7 +180,7 @@
         </option>
         <option name="taskNames">
           <list>
-            <option value="shadowJar" />
+            <option value="clean" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -195,28 +213,6 @@
       <RunAsTest>false</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="dungeons-core:dungeons-core [knows]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$/dungeons-core" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value="knows" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>false</RunAsTest>
-      <method v="2" />
-    </configuration>
     <configuration name="dungeons-core:dungeons-core [shadowJar]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -229,6 +225,28 @@
         <option name="taskNames">
           <list>
             <option value="shadowJar" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>false</RunAsTest>
+      <method v="2" />
+    </configuration>
+    <configuration name="dungeons-core:dungeons-core [test]" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/dungeons-core" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value="test" />
           </list>
         </option>
         <option name="vmOptions" />
@@ -255,10 +273,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.dungeons-core:dungeons-core [shadowJar]" />
-        <item itemvalue="Gradle.dungeons-core:dungeons-core [knows]" />
         <item itemvalue="Gradle.dungeons-core:dungeons-core [jar]" />
-        <item itemvalue="Gradle.dungeons-core [clean]" />
-        <item itemvalue="Gradle.dungeons-core [shadowJar]" />
+        <item itemvalue="Gradle.dungeons-core:dungeons-core [clean]" />
+        <item itemvalue="Gradle.dungeons-core:dungeons-core [test]" />
+        <item itemvalue="Gradle.dungeons-core:dungeons-core [check]" />
       </list>
     </recent_temporary>
   </component>

@@ -19,6 +19,10 @@ public class WeaponParticleMetadata {
         this.size = size;
     }
 
+    public WeaponParticleMetadata copy() {
+        return new WeaponParticleMetadata(color, type, size);
+    }
+
     public static class Builder {
         private Color color;
         private Particle type;

@@ -100,7 +100,8 @@ public class MeteorFall {
         world.spawnParticle(Particle.EXPLOSION, impactLocation.add(0, 1, 0), 50, 2, 1, 2, 0.01);
         world.getNearbyEntities(impactLocation, IMPACT_RADIUS, IMPACT_RADIUS, IMPACT_RADIUS)
                 .stream()
-                .filter(entity -> entity instanceof LivingEntity && !entity.getUniqueId().equals(caster.getUniqueId()))
+                .filter(entity -> entity instanceof LivingEntity && !entity.getUniqueId().equals(caster.getUniqueId())
+                        || !(entity instanceof Display))
                 .forEach(entity -> ((LivingEntity) entity).damage(DAMAGE_AMOUNT, caster));
         Particle.DustOptions options = new Particle.DustOptions(dustOptions.getColor(), 15);
         KTrigUtils.spawnCircleParticles(impactLocation, 5, 50, options);

@@ -1,7 +1,10 @@
 package brcomkassin.dungeonWeapons.listeners;
 
+import brcomkassin.commons.utils.KDecimalFormatUtil;
+import brcomkassin.commons.utils.KMessage;
+import brcomkassin.commons.utils.KMessageText;
+import brcomkassin.commons.utils.KTrigUtils;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
-import brcomkassin.dungeonWeapons.ModelEngineAnimationCache;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.cache.PlayerAbilityInUseCache;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
@@ -12,12 +15,9 @@ import brcomkassin.dungeonWeapons.event.WeaponAbilityUseEvent;
 import brcomkassin.dungeonWeapons.event.WeaponUseEvent;
 import brcomkassin.dungeonWeapons.manager.WeaponManager;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
-import brcomkassin.commons.utils.*;
-import kr.toxicity.model.api.BetterModel;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.util.TriState;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Tag;

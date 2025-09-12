@@ -16,7 +16,7 @@ public class VisualEffectScheduler {
 
     private static JavaPlugin plugin;
 
-    private final Queue<ScheduledTask> tasks = new ConcurrentLinkedDeque<>();
+    private final Queue<ScheduledTask> tasks = new ArrayDeque<>();
     private final EffectContext context = new EffectContext();
 
     public static void init(JavaPlugin mainPlugin) {

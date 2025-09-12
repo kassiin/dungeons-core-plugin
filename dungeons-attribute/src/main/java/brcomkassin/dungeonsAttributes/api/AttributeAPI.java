@@ -3,7 +3,7 @@ package brcomkassin.dungeonsAttributes.api;
 import brcomkassin.commons.utils.KMessage;
 import brcomkassin.dungeonsAttributes.AttributeType;
 import brcomkassin.dungeonsAttributes.DungeonsAttributesModule;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;

@@ -82,8 +82,8 @@ public class MagicAbility extends WeaponAbility {
                 projectile.teleport(projectile.getLocation().add(velocity));
 
                 if (projectile.getLocation().getBlock().getType().isSolid()) {
-                    playImpactAnimation(player, projectile.getLocation());
                     projectile.remove();
+                    playImpactAnimation(player, projectile.getLocation());
                     cancel();
                     return;
                 }
@@ -113,6 +113,7 @@ public class MagicAbility extends WeaponAbility {
                             orientedImpactLocation,
                             AnimationInfo.builder()
                                     .modelId("mf_class_witch_normalattack_end")
+                                    .animationId("spawn")
                                     .removeAfterTicks(40)
                                     .scale(1.5)
                                     .build());

@@ -4,6 +4,9 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.UUID;
 
 public class KPDCUtil {
 
@@ -33,6 +36,25 @@ public class KPDCUtil {
         ItemMeta meta = itemStack.getItemMeta();
         if (meta == null) return false;
         return meta.getPersistentDataContainer().has(key, PersistentDataType.STRING);
+    }
+
+    public static String getUUID(ItemStack itemStack, JavaPlugin plugin) {
+        ItemMeta meta = itemStack.getItemMeta();
+        if (meta == null) return null;
+
+        NamespacedKey key = new NamespacedKey(plugin, "weapon_id");
+        return meta.getPersistentDataContainer().get(key, PersistentDataType.STRING);
+    }
+
+    public static ItemStack setUUID(ItemStack itemStack, JavaPlugin plugin, String uuid) {
+        ItemMeta meta = itemStack.getItemMeta();
+        if (meta == null) return null;
+
+        NamespacedKey key = new NamespacedKey(plugin, "weapon_id");
+        meta.getPersistentDataContainer().set(key, PersistentDataType.STRING, uuid);
+
+        itemStack.setItemMeta(meta);
+        return itemStack;
     }
 
 }

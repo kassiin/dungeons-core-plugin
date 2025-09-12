@@ -18,7 +18,7 @@ public class AbilityRegistry {
     private static final Map<String, WeaponAbility> abilities = new HashMap<>();
 
     public static void registerAbility(WeaponAbility ability) {
-        KColoredLogger.info("Registering ability: " + ability.getDisplayName());
+     //   KColoredLogger.info("Registering ability: " + ability.getDisplayName());
         abilities.put(ability.getDisplayName(), ability);
     }
 

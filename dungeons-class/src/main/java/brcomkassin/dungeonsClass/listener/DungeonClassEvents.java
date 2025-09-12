@@ -1,18 +1,14 @@
 package brcomkassin.dungeonsClass.listener;
 
 import brcomkassin.commons.utils.KDecimalFormatUtil;
-import brcomkassin.dungeonsClass.DungeonsClassModule;
 import brcomkassin.dungeonsClass.data.model.MemberClass;
-import brcomkassin.dungeonsClass.data.service.DungeonClassService;
-import brcomkassin.dungeonsClass.internal.DungeonClassProvider;
+import brcomkassin.dungeonsClass.service.DungeonClassService;
 import org.bukkit.*;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.*;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
-import org.bukkit.event.weather.WeatherChangeEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Transformation;
@@ -20,7 +16,6 @@ import org.bukkit.util.Vector;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class DungeonClassEvents implements Listener {
@@ -36,7 +31,7 @@ public class DungeonClassEvents implements Listener {
     public void onJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
-        Optional<MemberClass> optional = classService.createMemberClass(player.getUniqueId());
+        Optional<MemberClass> optional = classService.getMemberClass(player.getUniqueId());
         optional.ifPresent(member -> {
             player.sendMessage("§eSua classe atual: §f" + member.getDungeonClass().getName());
 

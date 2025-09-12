@@ -1,17 +1,17 @@
 package brcomkassin.dungeonsCore;
 
-import brcomkassin.api.DungeonsModule;
 import brcomkassin.api.DungeonsModuleRegistry;
 import brcomkassin.commons.utils.KColoredLogger;
-import brcomkassin.commons.utils.KGradient;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.api.WeaponAPI;
 import brcomkassin.dungeonsAttributes.DungeonsAttributesModule;
 import brcomkassin.dungeonsAttributes.api.AttributeAPI;
 import brcomkassin.dungeonsClass.DungeonsClassModule;
+import brcomkassin.dungeonsCrates.DungeonsCratesModule;
+import brcomkassin.dungeonsEventListening.DungeonsEventsModule;
 import brcomkassin.dungeonsVisualEffectsLib.DungeonsVisualEffectsModule;
 import brcomkassin.dungeonstranslator.DungeonsTranslatorModule;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import lombok.Getter;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -33,10 +33,12 @@ public final class DungeonsCorePlugin extends JavaPlugin {
     @Override
     public void onEnable() {
         DungeonsModuleRegistry.register(new DungeonWeaponsModule(this));
+        DungeonsModuleRegistry.register(new DungeonsCratesModule(this));
         DungeonsModuleRegistry.register(new DungeonsTranslatorModule(this));
         DungeonsModuleRegistry.register(new DungeonsClassModule(this));
-        DungeonsModuleRegistry.register(new DungeonsAttributesModule(this));
         DungeonsModuleRegistry.register(new DungeonsVisualEffectsModule(this));
+        DungeonsModuleRegistry.register(new DungeonsAttributesModule(this));
+        DungeonsModuleRegistry.register(new DungeonsEventsModule(this));
 
         KColoredLogger.info(PluginLogMessages.coreInitialized());
         KColoredLogger.info(PluginLogMessages.weaponsLoaded());

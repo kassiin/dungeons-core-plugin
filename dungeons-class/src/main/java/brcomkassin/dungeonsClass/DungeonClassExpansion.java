@@ -1,7 +1,7 @@
 package brcomkassin.dungeonsClass;
 
 import brcomkassin.dungeonsClass.data.model.MemberClass;
-import brcomkassin.dungeonsClass.data.service.DungeonClassService;
+import brcomkassin.dungeonsClass.service.DungeonClassService;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;

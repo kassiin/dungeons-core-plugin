@@ -3,7 +3,7 @@ package brcomkassin.dungeonsClass;
 import brcomkassin.api.DungeonsModule;
 import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.dungeonsClass.initializer.DungeonClassInitializer;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.PrefixProvider;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import lombok.Getter;

@@ -2,7 +2,6 @@ package brcomkassin.dungeonstranslator.lang;
 
 import org.bukkit.configuration.file.FileConfiguration;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 

@@ -8,12 +8,15 @@
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.38/57f8f5e02e92a30fd21b80cbd426a4172b5f8e29/lombok-1.18.38.jar" />
         </processorPath>
         <module name="dungeons-core-plugin.dungeons-api.main" />
+        <module name="dungeons-core-plugin.dungeons-forge.main" />
+        <module name="dungeons-core-plugin.dungeons-events.main" />
         <module name="dungeons-core-plugin.dungeons-weapons.main" />
         <module name="dungeons-core-plugin.dungeons-class.main" />
         <module name="dungeons-core-plugin.dungeons-translator.main" />
         <module name="dungeons-core-plugin.dungeons-core.main" />
         <module name="dungeons-core-plugin.dungeons-visual-effect-lib.main" />
         <module name="dungeons-core-plugin.dungeons-commons.main" />
+        <module name="dungeons-core-plugin.dungeons-crates.main" />
         <module name="dungeons-core-plugin.dungeons-attribute.main" />
       </profile>
     </annotationProcessing>

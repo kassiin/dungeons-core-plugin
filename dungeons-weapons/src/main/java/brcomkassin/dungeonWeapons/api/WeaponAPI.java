@@ -3,8 +3,7 @@ package brcomkassin.dungeonWeapons.api;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.registry.AbilityRegistry;
 import brcomkassin.dungeonWeapons.registry.WeaponRegistry;
-import brcomkassin.dungeonWeapons.weapon.item.factory.WeaponFactory;
-
+import brcomkassin.dungeonWeapons.weapon.Weapon;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -29,7 +28,7 @@ public final class WeaponAPI {
      * @param genericType Tipo genérico (ex: "dawn_light", "beta", etc.)
      * @param factory     Fábrica da arma (WeaponFactory)
      */
-    public void registerWeapon(String genericType, Supplier<WeaponFactory> factory) {
+    public void registerWeapon(String genericType, Supplier<Weapon> factory) {
         WeaponRegistry.register(genericType, factory.get());
     }
 
@@ -46,7 +45,7 @@ public final class WeaponAPI {
     /**
      * Registra múltiplas armas de uma vez.
      */
-    public void registerWeapons(Map<String, Supplier<WeaponFactory>> weapons) {
+    public void registerWeapons(Map<String, Supplier<Weapon>> weapons) {
         weapons.forEach(this::registerWeapon);
     }
 

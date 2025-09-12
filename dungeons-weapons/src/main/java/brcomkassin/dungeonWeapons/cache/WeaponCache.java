@@ -1,5 +1,8 @@
 package brcomkassin.dungeonWeapons.cache;
 
+import brcomkassin.commons.utils.KColoredLogger;
+import brcomkassin.commons.utils.KPDCUtil;
+import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
@@ -14,11 +17,12 @@ import java.util.concurrent.TimeUnit;
 public class WeaponCache {
 
     private final static Cache<UUID, Weapon> WEAPON_CACHE = Caffeine.newBuilder()
-            .expireAfterWrite(5, TimeUnit.MINUTES)
+            .expireAfterWrite(30, TimeUnit.MINUTES)
             .build();
 
     public static void addWeaponToCache(Weapon weapon) {
         WEAPON_CACHE.put(weapon.getId(), weapon);
+ //       KColoredLogger.info("weapon added to cache: " + weapon.getId());
     }
 
     public static void removeWeaponFromCache(UUID id) {
@@ -26,7 +30,6 @@ public class WeaponCache {
     }
 
     public static Weapon getWeaponFromCache(UUID id) {
-        if (!WEAPON_CACHE.asMap().containsKey(id)) return null;
         return WEAPON_CACHE.getIfPresent(id);
     }
 

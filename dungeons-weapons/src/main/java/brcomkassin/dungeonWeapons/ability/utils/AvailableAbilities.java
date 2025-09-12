@@ -18,6 +18,10 @@ public class AvailableAbilities {
         }
     }
 
+    public AvailableAbilities copy() {
+        return new AvailableAbilities(new HashSet<>(this.abilities));
+    }
+
     @SafeVarargs
     public static AvailableAbilities of(Optional<WeaponAbility>... weaponAbilities) {
         return new AvailableAbilities(Arrays.stream(weaponAbilities)

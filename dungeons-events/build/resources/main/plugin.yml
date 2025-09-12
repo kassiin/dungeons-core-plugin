@@ -1,0 +1,4 @@
+name: dungeons-events
+version: '1.0-SNAPSHOT'
+main: brcomkassin.dungeonsEventListening.DungeonsEventsModule
+api-version: '1.21'

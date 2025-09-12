@@ -1,5 +1,6 @@
 package brcomkassin.dungeonWeapons.weapon.data;
 
+import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonWeapons.weapon.WeaponRarity;
@@ -42,6 +43,8 @@ public class WeaponData {
         this.rarity = weapon.getRarity();
         this.damage = weapon.getDamageWithMultiplier();
         this.level = weapon.getLevel();
+
+        //KColoredLogger.info("WeaponData id : " + id);
     }
 
     @Override

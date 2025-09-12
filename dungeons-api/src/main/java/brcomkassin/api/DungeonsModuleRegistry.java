@@ -24,4 +24,5 @@ public class DungeonsModuleRegistry {
             it.previous().disable();
         }
     }
+
 }

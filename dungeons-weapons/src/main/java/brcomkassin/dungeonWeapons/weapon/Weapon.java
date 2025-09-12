@@ -1,5 +1,6 @@
 package brcomkassin.dungeonWeapons.weapon;
 
+import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.commons.utils.KItemBuilder;
 import brcomkassin.commons.utils.KPDCUtil;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
@@ -7,6 +8,7 @@ import brcomkassin.dungeonWeapons.ability.WeaponAbility;
 import brcomkassin.dungeonWeapons.ability.utils.AvailableAbilities;
 import brcomkassin.dungeonWeapons.context.AbilityContext;
 import brcomkassin.dungeonWeapons.render.WeaponEffectRenderer;
+import brcomkassin.dungeonWeapons.weapon.data.WeaponData;
 import brcomkassin.dungeonWeapons.weapon.data.WeaponParticleMetadata;
 import brcomkassin.dungeonWeapons.weapon.data.WeaponSerializer;
 import lombok.Getter;
@@ -40,7 +42,6 @@ public abstract class Weapon implements WeaponEffectRenderer {
     public Weapon(WeaponInfo info) {
         this.plugin = DungeonWeaponsModule.getPlugin();
         this.displayName = info.getDisplayName();
-        this.id = info.getId() != null ? info.getId() : UUID.randomUUID();
         this.genericType = info.getGeneric();
         this.particleMetadata = info.getParticleMetadata();
 
@@ -55,10 +56,20 @@ public abstract class Weapon implements WeaponEffectRenderer {
         this.abilities = info.getAbilities() != null ? new LinkedHashSet<>(info.getAbilities()) : new LinkedHashSet<>();
         this.currentAbility = info.getCurrentAbility();
 
-        this.weaponItem = KItemBuilder.of(plugin, info.getMaterial())
+        this.weaponItem = KItemBuilder.of(info.getMaterial())
                 .setName(displayName)
                 .setCustomModelData(customModelData)
                 .build();
+
+        String uuid = KPDCUtil.getUUID(weaponItem, plugin);
+
+        if (uuid == null) {
+            this.id = UUID.randomUUID();
+        } else {
+            this.id = UUID.fromString(uuid);
+        }
+
+        savePDC(null, false);
     }
 
     public Weapon(Component displayName, String genericType, Material material,
@@ -78,6 +89,32 @@ public abstract class Weapon implements WeaponEffectRenderer {
                 .build());
     }
 
+    public void savePDC(Player player, boolean setInMainHand) {
+        String serialize = WeaponSerializer.serialize(this);
+
+        // KColoredLogger.info("-------------------------");
+        // KColoredLogger.info("savePDC: serialize: " + serialize);
+        // KColoredLogger.info("-------------------------");
+
+        this.weaponItem = KPDCUtil.savePDC(weaponItem, DungeonWeaponsModule.getWEAPON_KEY(), serialize);
+        this.weaponItem = KPDCUtil.setUUID(weaponItem, plugin, id.toString());
+
+        ItemStack build = KItemBuilder.of(this.weaponItem)
+                .setName(displayName)
+                .setCustomModelData(customModelData)
+                .build();
+
+        if (player == null) return;
+
+        if (setInMainHand) {
+            player.getInventory().setItemInMainHand(build);
+        } else {
+            player.getInventory().addItem(build);
+        }
+       // player.sendMessage("ID DA WEAPON: " + id);
+       // player.sendMessage("ID DA WEAPON: " + KPDCUtil.getUUID(build, plugin));
+    }
+
     public double getBaseDamage() {
         return damage;
     }
@@ -90,22 +127,6 @@ public abstract class Weapon implements WeaponEffectRenderer {
         return getDamageWithLevel() * rarity.getMultiplier();
     }
 
-    public void savePDC(Player player) {
-        String serialize = WeaponSerializer.serialize(plugin, this);
-
-        // KColoredLogger.info("serialize: " + serialize);
-
-        this.weaponItem = KPDCUtil.savePDC(weaponItem, DungeonWeaponsModule.getWEAPON_KEY(), serialize);
-        assert weaponItem != null;
-        this.weaponItem = KPDCUtil.savePDC(weaponItem, DungeonWeaponsModule.getWEAPON_ID_KEY(), id.toString());
-
-        ItemStack build = KItemBuilder.of(plugin, this.weaponItem)
-                .setName(displayName)
-                .setCustomModelData(customModelData)
-                .build();
-
-        player.getInventory().setItemInMainHand(build);
-    }
 
     public void updateStats(Player player, double damage, int level, WeaponRarity rarity) {
         if (damage < 0) return;
@@ -115,12 +136,12 @@ public abstract class Weapon implements WeaponEffectRenderer {
         this.damage = damage;
         this.level = level;
         this.rarity = rarity;
-        savePDC(player);
+        savePDC(player, true);
     }
 
     public void registerAbility(Player player, WeaponAbility ability) {
         this.availableAbilities.addAbility(ability);
-        savePDC(player);
+        savePDC(player, true);
     }
 
     public void addAvailableAbility(WeaponAbility ability) {
@@ -139,7 +160,7 @@ public abstract class Weapon implements WeaponEffectRenderer {
         if (currentAbility == null) {
             this.currentAbility = weaponAbility;
         }
-        savePDC(player);
+        savePDC(player, true);
     }
 
     public boolean removeAbility(Player player, WeaponAbility ability) {
@@ -150,7 +171,7 @@ public abstract class Weapon implements WeaponEffectRenderer {
                     .findFirst()
                     .orElse(null);
         }
-        savePDC(player);
+        savePDC(player, true);
         return true;
     }
 
@@ -183,7 +204,7 @@ public abstract class Weapon implements WeaponEffectRenderer {
             int nextIndex = (index + 1) % ordered.size();
             currentAbility = ordered.get(nextIndex);
         }
-        savePDC(player);
+        savePDC(player, true);
         //  KColoredLogger.info("currentAbility: " + currentAbility);
     }
 

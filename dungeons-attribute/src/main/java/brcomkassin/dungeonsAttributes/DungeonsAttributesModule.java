@@ -1,10 +1,7 @@
 package brcomkassin.dungeonsAttributes;
 
 import brcomkassin.api.DungeonsModule;
-import brcomkassin.commons.utils.KColoredLogger;
-import brcomkassin.dungeonsAttributes.api.AttributeAPI;
-import brcomkassin.dungeonsAttributes.commands.AttributeCommand;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+
 import brcomkassin.dungeonstranslator.prefix.PrefixProvider;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import lombok.Getter;
@@ -21,14 +18,10 @@ public class DungeonsAttributesModule implements DungeonsModule {
 
     @Override
     public void enable() {
-        KColoredLogger.info("&6[Dungeons-Attributes] Inicializado.");
-        TranslatorAPI.init(plugin, getPrefix());
-        AttributeAPI attributeAPI = AttributeAPI.of();
-        plugin.getCommand("d-attribute").setExecutor(new AttributeCommand(attributeAPI));
-    }
-
-    @Override
-    public void disable() {
+       // KColoredLogger.info("&6[Dungeons-Attributes] Inicializado.");
+       // TranslatorAPI.init(plugin, getPrefix());
+       // AttributeAPI attributeAPI = AttributeAPI.of();
+       // plugin.getCommand("d-attribute").setExecutor(new AttributeCommand(attributeAPI));
     }
 
     public static TranslatorPrefix getPrefix() {

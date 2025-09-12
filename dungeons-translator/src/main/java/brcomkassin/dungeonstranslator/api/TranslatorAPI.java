@@ -1,4 +1,4 @@
-package brcomkassin.dungeonstranslator.api;
+package brcomkassin.dungeonstranslator.API;
 
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import brcomkassin.dungeonstranslator.initializer.LangInitializer;
@@ -10,7 +10,6 @@ import lombok.Getter;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;

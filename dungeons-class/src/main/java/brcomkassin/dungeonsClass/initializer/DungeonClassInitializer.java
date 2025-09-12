@@ -3,13 +3,12 @@ package brcomkassin.dungeonsClass.initializer;
 import brcomkassin.dungeonsClass.DungeonClassExpansion;
 import brcomkassin.dungeonsClass.api.DungeonClassAPI;
 import brcomkassin.dungeonsClass.commands.DungeonClassCommand;
-import brcomkassin.dungeonsClass.data.cache.DungeonClassInMemory;
-import brcomkassin.dungeonsClass.data.service.DungeonClassService;
 import brcomkassin.dungeonsClass.data.DatabaseSource;
-import brcomkassin.dungeonsClass.data.repository.MemberClassImpl;
-import brcomkassin.dungeonsClass.data.repository.MemberClassRepository;
-import brcomkassin.dungeonsClass.listener.DungeonClassEvents;
+import brcomkassin.dungeonsClass.data.repository.CachedClassRepository;
+import brcomkassin.dungeonsClass.data.repository.IClassRepository;
+import brcomkassin.dungeonsClass.data.repository.MySqlMemberClassRepository;
 import brcomkassin.dungeonsClass.internal.DungeonClassProvider;
+import brcomkassin.dungeonsClass.listener.DungeonClassEvents;
 import brcomkassin.dungeonsClass.registry.DungeonClassLoader;
 import brcomkassin.dungeonsClass.registry.DungeonClassLoaderImpl;
 import lombok.Getter;
@@ -18,23 +17,21 @@ import org.bukkit.plugin.java.JavaPlugin;
 @Getter
 public class DungeonClassInitializer {
 
-    private final DungeonClassLoader classLoader;
     private final JavaPlugin plugin;
     private final DungeonClassProvider provider;
-    private final DungeonClassService dungeonClassService;
+    private final DungeonClassLoader classLoader;
 
     private DungeonClassInitializer(JavaPlugin plugin) {
         this.plugin = plugin;
 
-        final DatabaseSource databaseSource = DatabaseSource.create(plugin);
-        final MemberClassRepository repository = new MemberClassImpl(databaseSource.getSource());
-        final DungeonClassInMemory dungeonClassInMemory = new DungeonClassInMemory();
+        DatabaseSource databaseSource = DatabaseSource.create(plugin);
+        IClassRepository mysqlRepo = new MySqlMemberClassRepository(databaseSource.getSource());
+        IClassRepository cachedRepo = new CachedClassRepository(mysqlRepo);
 
-        this.dungeonClassService = new DungeonClassService(repository, dungeonClassInMemory);
+        this.provider = new DungeonClassProvider(cachedRepo);
 
-        this.provider = new DungeonClassProvider(dungeonClassService, dungeonClassInMemory);
-        DungeonClassAPI.create(provider);
         this.classLoader = new DungeonClassLoaderImpl(plugin, provider);
+        DungeonClassAPI.create(provider);
     }
 
     public static DungeonClassInitializer of(JavaPlugin plugin) {
@@ -45,11 +42,10 @@ public class DungeonClassInitializer {
         classLoader.loadClasses();
         registerCommands();
         registerEvents();
-        new DungeonClassExpansion(dungeonClassService).register();
+        new DungeonClassExpansion(provider.getDungeonClassService()).register();
     }
 
     public void disable() {
-
     }
 
     private void registerCommands() {
@@ -57,8 +53,7 @@ public class DungeonClassInitializer {
     }
 
     private void registerEvents() {
-        plugin.getServer().getPluginManager().registerEvents(new DungeonClassEvents(plugin, dungeonClassService), plugin);
-        // plugin.getServer().getPluginManager().registerEvents(new AttributeGUIListener(provider), plugin);
+        plugin.getServer().getPluginManager()
+                .registerEvents(new DungeonClassEvents(plugin, provider.getDungeonClassService()), plugin);
     }
-
 }

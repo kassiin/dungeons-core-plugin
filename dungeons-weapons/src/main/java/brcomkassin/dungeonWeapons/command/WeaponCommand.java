@@ -1,7 +1,7 @@
 package brcomkassin.dungeonWeapons.command;
 
+import brcomkassin.commons.utils.KGradient;
 import brcomkassin.commons.utils.KMessage;
-import brcomkassin.commons.utils.KTrigUtils;
 import brcomkassin.dungeonWeapons.DungeonMessages;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.ability.WeaponAbility;
@@ -10,15 +10,16 @@ import brcomkassin.dungeonWeapons.registry.AbilityRegistry;
 import brcomkassin.dungeonWeapons.registry.WeaponRegistry;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonWeapons.weapon.WeaponRarity;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
-import com.comphenix.protocol.wrappers.WrappedGameProfile;
 import com.mojang.authlib.GameProfile;
 import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.animation.AnimationIterator;
 import kr.toxicity.model.api.animation.AnimationModifier;
+import kr.toxicity.model.api.tracker.EntityHideOption;
 import kr.toxicity.model.api.tracker.EntityTracker;
 import lombok.AllArgsConstructor;
+import net.kyori.adventure.text.Component;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -39,7 +40,13 @@ import java.util.stream.Stream;
 @AllArgsConstructor
 public class WeaponCommand implements CommandExecutor, TabExecutor {
 
+    private final Component prefixComponent = KGradient.apply(
+            "[" + DungeonWeaponsModule.getPrefix().getPrefix() + "]: ",
+            KGradient.Pinks.AETHER.end(),
+            KGradient.Pinks.AETHER.start(), true);
+
     private final TranslatorPrefix prefix = DungeonWeaponsModule.getPrefix();
+
     private JavaPlugin plugin;
 
     @Override
@@ -60,14 +67,21 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
             case "give" -> handleGive(player, args);
             case "ability" -> handleAbility(player, args);
             case "update" -> handleUpdate(player, args);
+            case "reload" -> reload(player);
             case "test" -> {
                 EntityTracker tracker = BetterModel.limb("steve")
                         .map(r -> r.getOrCreate(player, new GameProfile(player.getUniqueId(), player.getName()), false))
                         .get();
 
+                tracker.hideOption(new EntityHideOption(
+                        false,
+                        tracker.hideOption().fire(),
+                        tracker.hideOption().visibility(),
+                        tracker.hideOption().glowing()
+                ));
+
                 AnimationModifier modifier = AnimationModifier.builder()
-                        .player(player)
-                        .type(AnimationIterator.Type.LOOP)
+                        .type(AnimationIterator.Type.PLAY_ONCE)
                         .build();
 
                 if (tracker == null) return true;
@@ -84,10 +98,23 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
             default -> {
                 player.sendMessage(DungeonMessages.error(TranslatorAPI.of(prefix).getMessage(
                         player, "weapon-command.usage")));
-                player.sendMessage("b");
             }
         }
         return true;
+    }
+
+    private void reload(CommandSender sender) {
+        if (sender instanceof Player player) {
+
+            Component finalMessage = prefixComponent.append(KGradient.apply("Armas recarregadas com sucesso!",
+                    KGradient.BluesAndCyans.CRYSTAL.start(), KGradient.BluesAndCyans.CRYSTAL.end(), false));
+
+            player.sendMessage(finalMessage);
+            DungeonWeaponsModule.getWeaponLoader().loadWeapons();
+            return;
+        }
+        plugin.getLogger().info("Armas recarregadas com sucesso!");
+        DungeonWeaponsModule.getWeaponLoader().loadWeapons();
     }
 
     private void handleUpdate(Player player, String[] args) {
@@ -198,7 +225,7 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
             return;
         }
 
-        weapon.savePDC(player);
+        weapon.savePDC(player, false);
         player.sendMessage(DungeonMessages.giveWeaponSuccess(weapon));
     }
 
@@ -276,7 +303,7 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                                 @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
-            return filter(List.of("give", "ability", "update"), args[0]);
+            return filter(List.of("give", "ability", "update", "reload"), args[0]);
         }
 
         if (args.length == 2) {

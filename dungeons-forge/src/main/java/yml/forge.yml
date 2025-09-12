@@ -1,0 +1,23 @@
+forges:
+  lobby-forge:
+    location:
+      x: 100
+      y: 64
+      z: 100
+    reference-point:
+      point-1:
+        x: 100
+        y: 64
+        z: 100
+      point-2:
+        x: 100
+        y: 64
+        z: 100
+      point-3:
+        x: 100
+        y: 64
+        z: 100
+      point-4:
+        x: 100
+        y: 64
+        z: 100

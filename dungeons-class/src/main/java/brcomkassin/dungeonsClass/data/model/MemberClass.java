@@ -1,7 +1,6 @@
 package brcomkassin.dungeonsClass.data.model;
 
 import brcomkassin.dungeonsClass.api.DungeonClassAPI;
-import brcomkassin.dungeonsClass.data.Entity;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import lombok.Getter;
@@ -11,7 +10,7 @@ import java.util.*;
 
 @Getter
 @Setter
-public class MemberClass extends Entity<UUID> {
+public class MemberClass {
 
     private String classe;
     private int attributePoints = 0;
@@ -22,8 +21,12 @@ public class MemberClass extends Entity<UUID> {
         this.classe = classe;
     }
 
+    public void setDungeonClass(DungeonClass dungeonClass) {
+        this.classe = dungeonClass.getName();
+    }
+
     public DungeonClass getDungeonClass() {
-        return DungeonClassAPI.get().getProvider().getDungeonClassManager().getClass(classe);
+        return DungeonClassAPI.get().getProvider().getDungeonClassService().getClass(classe);
     }
 
     public void addAttributePoints(int amount) {

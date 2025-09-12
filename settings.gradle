@@ -22,6 +22,7 @@ dependencyResolutionManagement {
         maven {
             url = "https://maven.pkg.github.com/toxicity188/BetterModel"
         }
+        maven { url 'https://jitpack.io' }
         flatDir(dirs: 'libs')
     }
 }
@@ -36,4 +37,7 @@ include 'dungeons-visual-effect-lib'
 include 'dungeons-class'
 include 'dungeons-commons'
 include 'dungeons-api'
+include 'dungeons-crates'
+include 'dungeons-events'
+include 'dungeons-forge'
 

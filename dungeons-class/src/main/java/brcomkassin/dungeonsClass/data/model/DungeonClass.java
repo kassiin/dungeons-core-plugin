@@ -1,13 +1,12 @@
 package brcomkassin.dungeonsClass.data.model;
 
-import brcomkassin.dungeonsClass.data.service.DungeonClassService;
+import brcomkassin.dungeonsClass.service.DungeonClassService;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 @Getter
 @AllArgsConstructor

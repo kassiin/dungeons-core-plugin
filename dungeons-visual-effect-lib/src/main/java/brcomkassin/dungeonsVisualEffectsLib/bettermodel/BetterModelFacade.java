@@ -1,20 +1,21 @@
 package brcomkassin.dungeonsVisualEffectsLib.bettermodel;
 
-import brcomkassin.dungeonsVisualEffectsLib.api.*;
+import brcomkassin.commons.utils.KColoredLogger;
+import brcomkassin.dungeonsVisualEffectsLib.api.IActiveModel;
+import brcomkassin.dungeonsVisualEffectsLib.api.IAnimatedEntity;
+import brcomkassin.dungeonsVisualEffectsLib.api.IModelProvider;
 import brcomkassin.dungeonsVisualEffectsLib.info.AnimationInfo;
-import com.google.gson.JsonElement;
 import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.data.renderer.ModelRenderer;
 import kr.toxicity.model.api.tracker.EntityTracker;
-import kr.toxicity.model.api.tracker.ModelScaler;
-import kr.toxicity.model.api.tracker.Tracker;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.ItemDisplay;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.bukkit.util.Vector;
 
 import java.util.Optional;
 
@@ -25,10 +26,11 @@ public class BetterModelFacade implements IModelProvider {
         Optional<ModelRenderer> optionalModelRenderer = BetterModel.model(modelId);
 
         if (optionalModelRenderer.isPresent()) {
-            EntityTracker tracker = optionalModelRenderer.get().create(entity);
+            EntityTracker tracker = BetterModel.model(modelId)
+                    .map(r -> r.getOrCreate(entity))
+                    .get();
             return Optional.of(new BetterModelsEntityAdapter(tracker));
         }
-
         return Optional.empty();
     }
 
@@ -49,7 +51,7 @@ public class BetterModelFacade implements IModelProvider {
         if (optionalActiveModel.isPresent()) {
             IActiveModel activeModel = optionalActiveModel.get();
             activeModel.playAnimation(
-                    animationInfo.getAnimationId() == null ? "idle" : animationInfo.getAnimationId(),
+                    animationInfo.getAnimationId(),
                     animationInfo.getSpeed(),
                     animationInfo.isLooping()
             );
@@ -69,17 +71,35 @@ public class BetterModelFacade implements IModelProvider {
     }
 
     @Override
-    public ItemDisplay defaultBaseEntity(Location location) {
-        ItemDisplay baseEntity = (ItemDisplay) location.getWorld().spawnEntity(location, EntityType.ITEM_DISPLAY);
+    public ItemDisplay defaultBaseEntity(Location spawnLocation, Location targetLocation) {
+        ItemDisplay baseEntity = (ItemDisplay) spawnLocation.getWorld().spawnEntity(spawnLocation, EntityType.ITEM_DISPLAY);
         baseEntity.setInvulnerable(true);
         baseEntity.setGravity(false);
         baseEntity.setCustomNameVisible(false);
-        baseEntity.setInvisible(true);
-        // baseEntity.setItemStack(new ItemStack(Material.AIR));
+        // baseEntity.setInvisible(true);
+        baseEntity.setItemStack(new ItemStack(Material.AIR));
         baseEntity.setPersistent(true);
         baseEntity.setSilent(true);
         baseEntity.setGlowing(false);
+        baseEntity.setPersistent(true);
+
+        if (targetLocation != null) {
+            Vector direction = targetLocation.toVector().subtract(spawnLocation.toVector()).normalize();
+            double yaw = Math.toDegrees(Math.atan2(-direction.getX(), direction.getZ()));
+            double pitch = Math.toDegrees(Math.asin(-direction.getY()));
+            baseEntity.setRotation((float) yaw, (float) pitch);
+        }
         return baseEntity;
+    }
+
+    @Override
+    public Optional<ModelRenderer> getModel(Entity entity, String modelId) {
+        return Optional.of(BetterModel.model(modelId).get());
+    }
+
+    @Override
+    public ItemDisplay defaultBaseEntity(Location spawnLocation) {
+        return defaultBaseEntity(spawnLocation, null);
     }
 
     private static class BetterModelsEntityAdapter implements IAnimatedEntity {

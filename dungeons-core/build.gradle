@@ -1,11 +1,13 @@
 dependencies {
+    implementation project(':dungeons-commons')
+    implementation project(':dungeons-api')
     implementation project(':dungeons-translator')
+    implementation project(':dungeons-visual-effect-lib')
     implementation project(':dungeons-weapons')
     implementation project(':dungeons-attribute')
-    implementation project(':dungeons-commons')
-    implementation project(':dungeons-visual-effect-lib')
     implementation project(':dungeons-class')
-    implementation project(':dungeons-api')
+    implementation project(':dungeons-crates')
+    implementation project(':dungeons-events')
 }
 
 tasks.shadowJar {

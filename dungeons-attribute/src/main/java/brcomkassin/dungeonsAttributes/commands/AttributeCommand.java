@@ -4,7 +4,7 @@ import brcomkassin.commons.utils.KMessage;
 import brcomkassin.dungeonsAttributes.AttributeType;
 import brcomkassin.dungeonsAttributes.DungeonsAttributesModule;
 import brcomkassin.dungeonsAttributes.api.AttributeAPI;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -78,6 +78,7 @@ public class AttributeCommand implements TabExecutor {
                     if (Double.isNaN(value)) return true;
 
                     attributeAPI.add(target, type, value);
+                    target.setHealth(value);
                     sendMessage(executor, "attribute-add-success", Map.of(
                             "%value%", format(value),
                             "%attribute%", type.name().toLowerCase(),
@@ -94,6 +95,7 @@ public class AttributeCommand implements TabExecutor {
                     if (Double.isNaN(value)) return true;
 
                     attributeAPI.set(target, type, value);
+                    target.setHealth(value);
                     sendMessage(executor, "attribute-set-success", Map.of(
                             "%value%", format(value),
                             "%attribute%", type.name().toLowerCase(),

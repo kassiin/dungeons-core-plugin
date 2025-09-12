@@ -2,7 +2,7 @@ package brcomkassin.dungeonstranslator;
 
 import brcomkassin.api.DungeonsModule;
 import brcomkassin.commons.utils.KColoredLogger;
-import brcomkassin.dungeonstranslator.commands.LangCommand;
+import brcomkassin.dungeonstranslator.command.LangCommand;
 import brcomkassin.dungeonstranslator.initializer.LangInitializer;
 import brcomkassin.dungeonstranslator.lang.LangFileGenerator;
 import brcomkassin.dungeonstranslator.prefix.PrefixProvider;
@@ -30,10 +30,6 @@ public class DungeonsTranslatorModule implements DungeonsModule {
         KColoredLogger.info("&aSistema de tradução iniciado com sucesso!");
     }
 
-    @Override
-    public void disable() {
-
-    }
 
     public static TranslatorPrefix getPrefix() {
         return PrefixProvider.getTranslatorPrefix("DungeonsTranslator");

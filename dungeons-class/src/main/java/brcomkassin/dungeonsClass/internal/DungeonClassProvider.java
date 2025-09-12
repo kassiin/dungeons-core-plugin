@@ -1,21 +1,21 @@
 package brcomkassin.dungeonsClass.internal;
 
-import brcomkassin.dungeonsClass.data.service.DungeonClassService;
-import brcomkassin.dungeonsClass.internal.manager.DungeonClassManager;
-import brcomkassin.dungeonsClass.data.cache.DungeonClassInMemory;
+import brcomkassin.dungeonsClass.data.model.DungeonClass;
+import brcomkassin.dungeonsClass.data.repository.IClassRepository;
+import brcomkassin.dungeonsClass.service.DungeonClassService;
 import lombok.Getter;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 public class DungeonClassProvider {
 
-    private final DungeonClassInMemory dungeonClassInMemory;
-    private final DungeonClassManager dungeonClassManager;
+    private final Set<DungeonClass> registeredClasses = new HashSet<>();
     private final DungeonClassService dungeonClassService;
 
-    public DungeonClassProvider(DungeonClassService dungeonClassService, DungeonClassInMemory dungeonClassInMemory) {
-        this.dungeonClassService = dungeonClassService;
-        this.dungeonClassInMemory = new DungeonClassInMemory();
-        this.dungeonClassManager = new DungeonClassManager(dungeonClassInMemory);
+    public DungeonClassProvider(IClassRepository memberRepository) {
+        this.dungeonClassService = new DungeonClassService(memberRepository, registeredClasses);
     }
 
 }

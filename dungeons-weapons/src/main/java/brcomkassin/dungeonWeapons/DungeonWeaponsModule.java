@@ -1,15 +1,14 @@
 package brcomkassin.dungeonWeapons;
 
 import brcomkassin.api.DungeonsModule;
+import brcomkassin.commons.utils.Config;
+import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.dungeonWeapons.ability.*;
-import brcomkassin.dungeonWeapons.initializer.WeaponInitializer;
-import brcomkassin.dungeonWeapons.weapon.item.MagicWeapon;
-import brcomkassin.dungeonWeapons.weapon.item.factory.BetaWeaponFactory;
-import brcomkassin.dungeonWeapons.weapon.item.factory.BigBerthaFactory;
-import brcomkassin.dungeonWeapons.weapon.item.factory.DawnLightFactory;
-import brcomkassin.dungeonWeapons.weapon.item.factory.MagicWeaponFactory;
-import brcomkassin.dungeonsVisualEffectsLib.vfx.VisualEffectScheduler;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonWeapons.command.WeaponCommand;
+import brcomkassin.dungeonWeapons.listeners.WeaponListener;
+import brcomkassin.dungeonWeapons.manager.WeaponManager;
+import brcomkassin.dungeonWeapons.weapon.item.WeaponLoader;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.PrefixProvider;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import com.comphenix.protocol.ProtocolLibrary;
@@ -17,6 +16,8 @@ import com.comphenix.protocol.ProtocolManager;
 import lombok.Getter;
 import org.bukkit.NamespacedKey;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 public final class DungeonWeaponsModule implements DungeonsModule {
 
@@ -28,6 +29,8 @@ public final class DungeonWeaponsModule implements DungeonsModule {
     private static NamespacedKey WEAPON_ID_KEY;
     @Getter
     private static ProtocolManager protocolManager;
+    @Getter
+    private static WeaponLoader weaponLoader;
 
     public DungeonWeaponsModule(JavaPlugin plugin) {
         DungeonWeaponsModule.plugin = plugin;
@@ -35,32 +38,37 @@ public final class DungeonWeaponsModule implements DungeonsModule {
 
     @Override
     public void enable() {
-        protocolManager = ProtocolLibrary.getProtocolManager();
-        WEAPON_ID_KEY = new NamespacedKey(plugin, "weapon_id");
-        WEAPON_KEY = new NamespacedKey(plugin, "weapon_data");
-        VisualEffectScheduler.init(plugin);
-        TranslatorAPI.init(plugin, getPrefix());
+        init();
+        AbilityLoader abilityLoader = new AbilityLoader();
+        abilityLoader.loadAbilities(List.of(JumpAbility::new,
+                ConnectPlayersAbility::new,
+                RepulsionWaveAbility::new,
+                MeteorFallAbility::new,
+                DemonicCircle::new,
+                MagicAbility::new,
+                RuptureAbility::new,
+                BlazingUniverseAbility::new,
+                FlameTigerAbility::new
+        ));
 
-        WeaponInitializer weaponInitializer = WeaponInitializer.of(plugin);
-        weaponInitializer.init();
-        weaponInitializer.registryAbilities(JumpAbility::new);
-        weaponInitializer.registryAbilities(ConnectPlayersAbility::new);
-        weaponInitializer.registryAbilities(RepulsionWaveAbility::new);
-        weaponInitializer.registryAbilities(MeteorFallAbility::new);
-        weaponInitializer.registryAbilities(DemonicCircle::new);
-        weaponInitializer.registryAbilities(MagicAbility::new);
-        weaponInitializer.registryAbilities(RuptureAbility::new);
-        weaponInitializer.registryAbilities(BlazingUniverseAbility::new);
-        weaponInitializer.registryAbilities(FlameTigerAbility::new);
-        weaponInitializer.registryWeapon("big_bertha", BigBerthaFactory::new);
-        weaponInitializer.registryWeapon("beta", BetaWeaponFactory::new);
-        weaponInitializer.registryWeapon("dawn_light", DawnLightFactory::new);
-        weaponInitializer.registryWeapon("magic", MagicWeaponFactory::new);
+        weaponLoader = new WeaponLoader(new Config(plugin, "weapons.yml"));
+        weaponLoader.loadWeapons();
     }
 
     @Override
     public void disable() {
+    }
 
+    private void init() {
+        KColoredLogger.info("&6[Dungeons-Weapons] Inicializado.");
+        protocolManager = ProtocolLibrary.getProtocolManager();
+        WEAPON_ID_KEY = new NamespacedKey(plugin, "weapon_id");
+        WEAPON_KEY = new NamespacedKey(plugin, "weapon_data");
+        WeaponManager weaponManager = WeaponManager.of(plugin);
+        TranslatorAPI.init(plugin, getPrefix());
+
+        plugin.getServer().getPluginManager().registerEvents(new WeaponListener(weaponManager), plugin);
+        plugin.getCommand("d-weapon").setExecutor(new WeaponCommand(plugin));
     }
 
     public static TranslatorPrefix getPrefix() {

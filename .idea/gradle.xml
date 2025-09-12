@@ -15,6 +15,9 @@
             <option value="$PROJECT_DIR$/dungeons-class" />
             <option value="$PROJECT_DIR$/dungeons-commons" />
             <option value="$PROJECT_DIR$/dungeons-core" />
+            <option value="$PROJECT_DIR$/dungeons-crates" />
+            <option value="$PROJECT_DIR$/dungeons-events" />
+            <option value="$PROJECT_DIR$/dungeons-forge" />
             <option value="$PROJECT_DIR$/dungeons-translator" />
             <option value="$PROJECT_DIR$/dungeons-visual-effect-lib" />
             <option value="$PROJECT_DIR$/dungeons-weapons" />

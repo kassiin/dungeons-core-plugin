@@ -11,7 +11,6 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -19,44 +18,38 @@ import java.util.stream.Collectors;
 
 public final class KItemBuilder {
 
-    private final JavaPlugin plugin;
-
     private final ItemStack itemStack;
 
-    public KItemBuilder(JavaPlugin plugin) {
-        this.plugin = plugin;
+    public KItemBuilder() {
         this.itemStack = new ItemStack(Material.AIR);
     }
 
-    public KItemBuilder(JavaPlugin plugin, Material material) {
-        this.plugin = plugin;
+    public KItemBuilder(Material material) {
         this.itemStack = new ItemStack(material);
     }
 
-    public KItemBuilder(JavaPlugin plugin, Material material, short data) {
-        this.plugin = plugin;
+    public KItemBuilder(Material material, short data) {
         this.itemStack = new ItemStack(material, 1, data);
     }
 
-    public KItemBuilder(JavaPlugin plugin, ItemStack itemStack) {
-        this.plugin = plugin;
+    public KItemBuilder(ItemStack itemStack) {
         this.itemStack = itemStack;
     }
 
-    public static KItemBuilder of(JavaPlugin plugin) {
-        return new KItemBuilder(plugin);
+    public static KItemBuilder of() {
+        return new KItemBuilder();
     }
 
-    public static KItemBuilder of(JavaPlugin plugin, ItemStack itemStack) {
-        return new KItemBuilder(plugin, itemStack);
+    public static KItemBuilder of(ItemStack itemStack) {
+        return new KItemBuilder(itemStack);
     }
 
-    public static KItemBuilder of(JavaPlugin plugin, Material material) {
-        return new KItemBuilder(plugin, material);
+    public static KItemBuilder of(Material material) {
+        return new KItemBuilder(material);
     }
 
-    public static KItemBuilder of(JavaPlugin plugin, Material material, short data) {
-        return new KItemBuilder(plugin, material, data);
+    public static KItemBuilder of(Material material, short data) {
+        return new KItemBuilder(material, data);
     }
 
     private KItemBuilder consumeMeta(Consumer<ItemMeta> consumer) {
@@ -108,7 +101,7 @@ public final class KItemBuilder {
         return consume(item -> item.addUnsafeEnchantment(enchantment, level));
     }
 
-    public KItemBuilder setNameSpacedKey(String id, String key) {
+    public KItemBuilder setNameSpacedKey(JavaPlugin plugin, String id, String key) {
         return consumeMeta(meta -> {
             PersistentDataContainer container = meta.getPersistentDataContainer();
             NamespacedKey namespacedKey = new NamespacedKey(plugin, key);

@@ -4,7 +4,7 @@ import brcomkassin.commons.utils.ComponentTemplateParser;
 import brcomkassin.commons.utils.KGradient;
 import brcomkassin.commons.utils.KMessageText;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;

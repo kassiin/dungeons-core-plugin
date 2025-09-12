@@ -9,7 +9,7 @@ import java.util.concurrent.TimeUnit;
 
 public class CaffeineCooldownService implements CooldownService {
 
-    private static final CaffeineCooldownService INSTANCE = new CaffeineCooldownService();
+    private static final CooldownService INSTANCE = new CaffeineCooldownService();
 
     private final Cache<CooldownKey, Long> cooldownCache;
 
@@ -19,7 +19,7 @@ public class CaffeineCooldownService implements CooldownService {
                 .build();
     }
 
-    public static CaffeineCooldownService getInstance() {
+    public static CooldownService getInstance() {
         return INSTANCE;
     }
 

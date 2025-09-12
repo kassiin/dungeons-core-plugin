@@ -40,16 +40,18 @@ public class FlameTigerAbility extends WeaponAbility {
                         double speed = 2.0;
                         entity.setVelocity(direction.multiply(speed));
 
-                        Bukkit.getRegionScheduler().runAtFixedRate(DungeonWeaponsModule.getPlugin(), entity.getLocation(), (scheduledTask) -> {
-
+                        Bukkit.getScheduler().runTaskTimer(DungeonWeaponsModule.getPlugin(), (scheduledTask) -> {
                             if (entity.isDead()) {
                                 scheduledTask.cancel();
                                 return;
                             }
                             entity.getNearbyEntities(5, 4, 5).forEach(e -> {
                                 if (e instanceof LivingEntity living && !living.equals(player)) {
-                                    Vector knockback = direction.clone().setY(0.7);
-                                    living.setVelocity(knockback);
+                                    Vector knockback = living.getLocation().toVector()
+                                            .subtract(entity.getLocation().toVector())
+                                            .normalize()
+                                            .setY(0.5);
+                                    living.setVelocity(knockback.multiply(1.2));
                                     living.setFireTicks(20 * 3);
                                     living.damage(abilityContext.damage(), player);
                                 }

@@ -2,7 +2,7 @@ package brcomkassin.dungeonsCore;
 
 import brcomkassin.dungeonsAttributes.AttributeType;
 import brcomkassin.dungeonsAttributes.api.AttributeAPI;
-import brcomkassin.dungeonstranslator.api.TranslatorAPI;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import org.bukkit.entity.Player;
 import java.util.Map;
 

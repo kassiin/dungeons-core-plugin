@@ -1,8 +1,7 @@
 package brcomkassin.dungeonsClass.api;
 
-import brcomkassin.dungeonsClass.data.service.DungeonClassService;
 import brcomkassin.dungeonsClass.internal.DungeonClassProvider;
-import brcomkassin.dungeonsClass.internal.manager.DungeonClassManager;
+import brcomkassin.dungeonsClass.service.DungeonClassService;
 import lombok.Getter;
 
 @Getter
@@ -23,10 +22,6 @@ public class DungeonClassAPI {
 
     public static DungeonClassAPI get() {
         return INSTANCE;
-    }
-
-    public DungeonClassManager getDungeonClassManager() {
-        return provider.getDungeonClassManager();
     }
 
     public DungeonClassService getMemberClassService() {
