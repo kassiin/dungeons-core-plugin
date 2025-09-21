@@ -11,6 +11,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -76,8 +77,19 @@ public final class KItemBuilder {
         return consumeMeta(meta -> meta.setDisplayName(translateColorCodes(displayName)));
     }
 
+    public KItemBuilder setNameWithMCUtils(String displayName) {
+        String displayNameMCUtils = FontConverter.toMCUtilsFont(displayName);
+        return consumeMeta(meta -> meta.setDisplayName(translateColorCodes(displayNameMCUtils)));
+    }
+
     public KItemBuilder setLore(List<String> lines) {
         return consumeMeta(meta -> meta.setLore(lines.stream().map(this::translateColorCodes).collect(Collectors.toList())));
+    }
+
+    public KItemBuilder setLoreWithMCUtils(List<String> lines) {
+        return consumeMeta(meta -> meta.setLore(lines.stream().map(this::translateColorCodes)
+                .map(FontConverter::toMCUtilsFont)
+                .collect(Collectors.toList())));
     }
 
     public KItemBuilder setLore(Component... lines) {

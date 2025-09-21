@@ -7,6 +7,7 @@ import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Color;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,11 +42,11 @@ public class KMessageText {
     }
 
     public KMessageText color(int r, int g, int b) {
-        if (current != null) current.color(TextColor.color(r, g, b));
+        if (current != null) current.color(Color.fromRGB(r, g, b));
         return this;
     }
 
-    public KMessageText color(TextColor textColor) {
+    public KMessageText color(Color textColor) {
         if (current != null) current.color(textColor);
         return this;
     }
@@ -97,8 +98,8 @@ public class KMessageText {
             this.parent = parent;
         }
 
-        public void color(TextColor color) {
-            builder.color(color);
+        public void color(Color color) {
+            builder.color(TextColor.color(color.getRed(), color.getGreen(), color.getBlue()));
         }
 
         public void bold() {

@@ -9,6 +9,7 @@ import brcomkassin.dungeonsAttributes.api.AttributeAPI;
 import brcomkassin.dungeonsClass.DungeonsClassModule;
 import brcomkassin.dungeonsCrates.DungeonsCratesModule;
 import brcomkassin.dungeonsEventListening.DungeonsEventsModule;
+import brcomkassin.dungeonsForge.DungeonsForgeModule;
 import brcomkassin.dungeonsVisualEffectsLib.DungeonsVisualEffectsModule;
 import brcomkassin.dungeonstranslator.DungeonsTranslatorModule;
 import brcomkassin.dungeonstranslator.API.TranslatorAPI;
@@ -39,13 +40,14 @@ public final class DungeonsCorePlugin extends JavaPlugin {
         DungeonsModuleRegistry.register(new DungeonsVisualEffectsModule(this));
         DungeonsModuleRegistry.register(new DungeonsAttributesModule(this));
         DungeonsModuleRegistry.register(new DungeonsEventsModule(this));
+        DungeonsModuleRegistry.register(new DungeonsForgeModule(this));
 
-        KColoredLogger.info(PluginLogMessages.coreInitialized());
-        KColoredLogger.info(PluginLogMessages.weaponsLoaded());
-        KColoredLogger.info(PluginLogMessages.attributesReady());
-        KColoredLogger.info(PluginLogMessages.classesReady());
-        KColoredLogger.info(PluginLogMessages.visualEffectsOnline());
-        KColoredLogger.info(PluginLogMessages.translatorActive());
+        //   KColoredLogger.info(PluginLogMessages.coreInitialized());
+        //   KColoredLogger.info(PluginLogMessages.weaponsLoaded());
+        //   KColoredLogger.info(PluginLogMessages.attributesReady());
+        //   KColoredLogger.info(PluginLogMessages.classesReady());
+        //   KColoredLogger.info(PluginLogMessages.visualEffectsOnline());
+        //   KColoredLogger.info(PluginLogMessages.translatorActive());
 
         TRANSLATOR_PREFIX = DungeonsTranslatorModule.getPrefix();
         WEAPON_PREFIX = DungeonWeaponsModule.getPrefix();

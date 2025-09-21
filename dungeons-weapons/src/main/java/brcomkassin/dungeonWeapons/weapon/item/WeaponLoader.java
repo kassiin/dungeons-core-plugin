@@ -11,8 +11,10 @@ import brcomkassin.dungeonWeapons.weapon.data.WeaponParticleMetadata;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
+
 import java.util.Set;
 
 public class WeaponLoader {
@@ -72,8 +74,8 @@ public class WeaponLoader {
             ConfigurationSection endSection = gradientSection.getConfigurationSection("end");
 
             if (startSection != null && endSection != null) {
-                TextColor startColor = TextColor.color(startSection.getInt("r"), startSection.getInt("g"), startSection.getInt("b"));
-                TextColor endColor = TextColor.color(endSection.getInt("r"), endSection.getInt("g"), endSection.getInt("b"));
+                Color startColor = Color.fromRGB(startSection.getInt("r"), startSection.getInt("g"), startSection.getInt("b"));
+                Color endColor = Color.fromRGB(endSection.getInt("r"), endSection.getInt("g"), endSection.getInt("b"));
                 displayNameComponent = KGradient.apply(displayNameStr, startColor, endColor, bold);
             }
         } else if (bold) {

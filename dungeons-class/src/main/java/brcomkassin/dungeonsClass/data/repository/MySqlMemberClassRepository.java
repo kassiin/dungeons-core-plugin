@@ -14,7 +14,7 @@ import java.util.UUID;
 
 public class MySqlMemberClassRepository implements IClassRepository {
 
-    private final Gson gson = new Gson();
+    private static final Gson gson = new Gson();
     private final HikariDataSource source;
 
     public MySqlMemberClassRepository(HikariDataSource source) {

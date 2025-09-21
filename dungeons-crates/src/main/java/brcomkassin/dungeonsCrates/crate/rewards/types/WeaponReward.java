@@ -35,9 +35,9 @@ public class WeaponReward implements Reward {
         player.sendMessage(
                 KMessageText.create()
                         .text("✔ ").color(SUCCESS_PALETTE.start()).bold()
-                        .text("Você recebeu a arma: ").color(NamedTextColor.GREEN)
+                        .text("Você recebeu a arma: ").color(KGradient.Greens.DIGITAL.start())
                         .text(weapon.getDisplayName())
-                        .text(" com sucesso!").color(NamedTextColor.GREEN)
+                        .text(" com sucesso!").color(KGradient.Greens.DIGITAL.end())
                         .build()
         );
     }

@@ -28,10 +28,8 @@ public class WeaponManager {
     }
 
     public Weapon getWeapon(ItemStack itemStack) {
-        if (!isWeapon(itemStack)) {
-            //   KColoredLogger.info("Item is not a weapon");
-            return null;
-        }
+        if (!isWeapon(itemStack)) return null;
+
         WeaponData weaponData = WeaponSerializer.readFromItem(itemStack);
 
         if (weaponData != null) {

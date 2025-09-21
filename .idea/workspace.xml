@@ -67,8 +67,8 @@
       <list>
         <option value="Record" />
         <option value="Enum" />
-        <option value="Interface" />
         <option value="package-info" />
+        <option value="Interface" />
         <option value="Class" />
       </list>
     </option>
@@ -114,7 +114,7 @@
     &quot;jdk.selected.JAVA_MODULE&quot;: &quot;17&quot;,
     &quot;jdk.selected.JDK&quot;: &quot;21&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;K:/dungeons-core/dungeons-core/libs&quot;,
+    &quot;last_opened_file_path&quot;: &quot;K:/dungeons-core/dungeons-core/dungeons-forge/src/main/resources&quot;,
     &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
     &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
     &quot;project.structure.side.proportion&quot;: &quot;0.5609195&quot;,
@@ -130,11 +130,11 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="K:\dungeons-core\dungeons-core\dungeons-forge\src\main\resources" />
+      <recent name="K:\dungeons-core\dungeons-core\dungeons-core\src\main\resources" />
       <recent name="K:\dungeons-core\dungeons-core\libs" />
       <recent name="K:\dungeons-core\dungeons-core\dungeons-translator\src\main\java\brcomkassin\dungeonstranslator" />
       <recent name="K:\dungeons-core\dungeons-core\dungeons-core\src\main\java\brcomkassin\dungeonsCore" />
-      <recent name="K:\dungeons-core\dungeons-core\dungeons-crates\libs" />
-      <recent name="K:\dungeons-core\dungeons-core\dungeons-core\src\main\resources" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="K:\dungeons-core\dungeons-core" />

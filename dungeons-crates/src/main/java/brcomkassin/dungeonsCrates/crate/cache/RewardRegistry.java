@@ -7,6 +7,7 @@ import com.github.benmanes.caffeine.cache.Caffeine;
 import java.util.Collection;
 
 public class RewardRegistry implements GenericRegistry<String, Reward> {
+
     private final Cache<String, Reward> rewards = Caffeine.newBuilder().build();
 
     @Override

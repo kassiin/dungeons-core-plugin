@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 public interface IClassRepository {
-
     void init();
     void save(MemberClass memberClass);
     Optional<MemberClass> find(UUID id);

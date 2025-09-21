@@ -25,6 +25,7 @@ public class DungeonClassInitializer {
         this.plugin = plugin;
 
         DatabaseSource databaseSource = DatabaseSource.create(plugin);
+
         IClassRepository mysqlRepo = new MySqlMemberClassRepository(databaseSource.getSource());
         IClassRepository cachedRepo = new CachedClassRepository(mysqlRepo);
 

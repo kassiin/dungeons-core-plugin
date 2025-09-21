@@ -17,9 +17,11 @@ public class CachedClassRepository implements IClassRepository {
 
     public CachedClassRepository(IClassRepository delegate) {
         this.delegate = delegate;
+
         this.memberCache = Caffeine.newBuilder()
                 .expireAfterWrite(10, TimeUnit.MINUTES)
                 .build();
+
         this.membersByClassCache = Caffeine.newBuilder()
                 .expireAfterWrite(10, TimeUnit.MINUTES)
                 .build();
