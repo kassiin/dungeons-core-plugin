@@ -1,5 +1,6 @@
 package brcomkassin.dungeonsForge.forge.service;
 
+import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.commons.utils.registry.GenericOptionalRegistry;
 import brcomkassin.commons.utils.registry.GenericRegistry;
 import brcomkassin.dungeonsForge.forge.Forge;
@@ -19,12 +20,14 @@ public class ForgeService {
     private final GenericRegistry<Location, UUID> forgetPointLockerRegistry;
     private final GenericOptionalRegistry<String, String> forgeInteractionRegistry;
 
-
     public void createForge(Forge forge) {
         if (forge == null) return;
         forgeRegistry.register(forge.getName(), forge);
         forgeLocationRegistry.register(forge.getLocation(), forge);
-        forge.getPoints().forEach((idx, loc) -> forgeReferencePointRegistry.register(loc, forge));
+        forge.getPoints().forEach((idx, loc) -> {
+            if (loc == null) return;
+            forgeReferencePointRegistry.register(loc, forge);
+        });
     }
 
     public void removeForge(Forge forge) {
@@ -52,22 +55,19 @@ public class ForgeService {
     }
 
     public boolean addReferencePoint(Forge forge, Location point) {
-        if (forge.getPoints().size() == 4) return false;
-        forge.setPoint(forge.getPoints().size() + 1, point);
+        if (!forge.addPoint(point)) {
+            KColoredLogger.info("SERVICE[addReferencePoint]: Forja completa!");
+            return false;
+        }
         forgeReferencePointRegistry.register(point, forge);
         return true;
     }
 
-    public void removeReferencePoint(Forge forge, int index) {
-        forgeReferencePointRegistry.unregister(forge.getPoint(index).get());
-        forgetPointLockerRegistry.unregister(forge.getPoint(index).get());
-        forge.removePoint(index);
-    }
-
-    public void removeReferencePoint(Forge forge, Location location) {
-        forgeReferencePointRegistry.unregister(forge.getPoint(location).get());
-        forgetPointLockerRegistry.unregister(location);
-        forge.removePoint(location);
+    public void removeReferencePoint(Forge forge, Location point) {
+        if (forge.removePoint(point)) {
+            forgeReferencePointRegistry.unregister(point);
+            forgetPointLockerRegistry.unregister(point);
+        }
     }
 
     public boolean hasAForgeInThisLocation(Location location) {

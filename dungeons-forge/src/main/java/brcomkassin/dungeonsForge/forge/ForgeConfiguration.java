@@ -100,7 +100,6 @@ public final class ForgeConfiguration {
                 return;
             }
             writeForgeToConfig(forge);
-            config.saveConfig();
         } catch (Exception ex) {
             KColoredLogger.error("Não foi possível salvar forge " + forge.getName() + ": " + ex.getMessage());
         }
@@ -129,7 +128,6 @@ public final class ForgeConfiguration {
                     }
                 });
             }
-
             config.saveConfig();
         } catch (Exception ex) {
             KColoredLogger.error("Não foi possível salvar o arquivo forges.yml: " + ex.getMessage());
@@ -145,9 +143,13 @@ public final class ForgeConfiguration {
         config.set(path + ".location.x", loc.getX());
         config.set(path + ".location.y", loc.getY());
         config.set(path + ".location.z", loc.getZ());
+
         KColoredLogger.info("==================================");
+
         var points = forge.getPoints();
+
         if (points != null && !points.isEmpty()) {
+
             for (Map.Entry<Integer, Location> entry : points.entrySet()) {
                 int idx = entry.getKey();
                 if (idx < 1 || idx > 4) continue;
@@ -159,8 +161,9 @@ public final class ForgeConfiguration {
                 config.set(refPath + ".y", p.getY());
                 config.set(refPath + ".z", p.getZ());
 
-                KColoredLogger.info("[YML]Salvando ponto: " + idx + " [location]: " + loc);
+                KColoredLogger.info("[YML]Salvando ponto: " + idx);
             }
+            KColoredLogger.info("Quantidade de pontos salvos: " + forge.getOccupiedPoints().size());
         }
         config.saveConfig();
         KColoredLogger.info("==================================");

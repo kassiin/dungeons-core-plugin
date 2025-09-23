@@ -1,9 +1,11 @@
 package brcomkassin.dungeonsForge.forge.listeners;
 
+import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.commons.utils.KMessage;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.manager.WeaponManager;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
+import brcomkassin.dungeonsForge.DungeonsForgeModule;
 import brcomkassin.dungeonsForge.forge.Forge;
 import brcomkassin.dungeonsForge.forge.events.*;
 import brcomkassin.dungeonsForge.forge.facade.ForgeFacade;
@@ -19,13 +21,12 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.Map;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class ForgeInteractionListener implements Listener {
 
     private final ForgeFacade forgeFacade;
+    private final List<UUID> delayClick = new ArrayList<>();
 
     public ForgeInteractionListener(ForgeFacade forgeFacade) {
         this.forgeFacade = forgeFacade;
@@ -60,6 +61,15 @@ public class ForgeInteractionListener implements Listener {
                 KMessage.Chat.send(player, "&cEsse bloco é uma forja e não pode ser usado como ponto de referência!");
                 return;
             }
+
+            if (delayClick.contains(playerId)) {
+                player.sendMessage("&cAguarde 2 segundos para interagir com a forja!");
+                return;
+            }
+
+            delayClick.add(playerId);
+            Bukkit.getScheduler().runTaskLater(DungeonsForgeModule.getPlugin(), () -> delayClick.remove(playerId), 40);
+
             Optional<Forge> forgeByReferencePointCheck = service.getForgeByReferencePoint(blockLocation);
             if (forgeByReferencePointCheck.isPresent()) {
                 Forge forge = forgeByReferencePointCheck.get();
@@ -67,7 +77,10 @@ public class ForgeInteractionListener implements Listener {
                 point.ifPresent(location -> Bukkit.getPluginManager().callEvent(new ForgePointRemovalEvent(player, forge, location)));
             } else {
                 service.getForgeByName(key).ifPresent(forge -> {
-                    if (forge.getPoints().size() == 4) {
+
+                    KColoredLogger.info("Pontos: " + forge.getOccupiedPoints().size());
+
+                    if (!forge.containsSpaceForPoint()) {
                         KMessage.Chat.send(player, "&cA forja já está completa!");
                         return;
                     }

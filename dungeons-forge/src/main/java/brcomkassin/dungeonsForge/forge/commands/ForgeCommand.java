@@ -42,6 +42,7 @@ public class ForgeCommand implements CommandExecutor, TabExecutor {
                             .setNameWithMCUtils("&6Gerador de Forja: " + args[1])
                             .setLoreWithMCUtils(List.of("§7Clique em um bloco para gerar uma forja"))
                             .build();
+
                     ItemStack forgeCreatorItem = ForgeItemUtils.setActivateForgeItem(itemBase, args[1]);
                     player.getInventory().addItem(forgeCreatorItem);
                 });
@@ -82,4 +83,5 @@ public class ForgeCommand implements CommandExecutor, TabExecutor {
         }
         return List.of();
     }
+
 }

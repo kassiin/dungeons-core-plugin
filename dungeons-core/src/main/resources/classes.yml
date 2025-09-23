@@ -1,7 +1,7 @@
 classes:
   warrior:
     attributes:
-      physical_damage: 45.0
+      physical_damage: 1
       max_health: 120.0
       resistance: 15.0
 

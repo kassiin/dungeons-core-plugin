@@ -28,7 +28,9 @@ public class ForgeItemUtils {
 
     public static ItemStack setAForgeConfiguratorItem(ItemStack item, String forgeKey) {
         ItemMeta meta = item.getItemMeta();
+
         PersistentDataContainer pdc = meta.getPersistentDataContainer();
+
         pdc.set(new NamespacedKey(DungeonsForgeModule.getPlugin(), ACTIVATE_FORGE_CONFIGURATOR_ITEM_KEY),
                 PersistentDataType.STRING, forgeKey);
         item.setItemMeta(meta);

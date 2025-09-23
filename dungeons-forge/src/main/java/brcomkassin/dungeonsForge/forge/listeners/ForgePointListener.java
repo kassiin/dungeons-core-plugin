@@ -18,11 +18,11 @@ public class ForgePointListener implements Listener {
     @EventHandler
     public void onForgePointAddition(ForgePointAdditionEvent event) {
         forgeFacade.addReferencePoint(event.getForge(), event.getPointLocation());
-        if (event.getForge().getPoints().size() == 4) {
+        if (!event.getForge().containsSpaceForPoint()) {
             KMessage.Chat.send(event.getPlayer(), "&aForja completa!");
         } else {
             KMessage.Chat.send(event.getPlayer(), "&aPonto de referência adicionado com sucesso!");
-            KMessage.Chat.send(event.getPlayer(), "&aQuantidade de pontos: " + event.getForge().getPoints().size());
+            KMessage.Chat.send(event.getPlayer(), "&aQuantidade de pontos: " + event.getForge().getOccupiedPoints().size());
         }
     }
 
@@ -30,6 +30,7 @@ public class ForgePointListener implements Listener {
     public void onForgePointRemoval(ForgePointRemovalEvent event) {
         forgeFacade.removeReferencePoint(event.getForge(), event.getPointLocation());
         KMessage.Chat.send(event.getPlayer(), "&aPonto de referência removido com sucesso!");
-        KMessage.Chat.send(event.getPlayer(), "&aQuantidade de pontos: " + event.getForge().getPoints().size());
+        KMessage.Chat.send(event.getPlayer(), "&aQuantidade de pontos: " + event.getForge().getOccupiedPoints().size());
     }
+
 }
