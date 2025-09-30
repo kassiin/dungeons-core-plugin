@@ -1,6 +1,8 @@
 package brcomkassin.dungeonsCrates.crate.listeners;
 
+import brcomkassin.commons.utils.KMessage;
 import brcomkassin.commons.utils.registry.GenericRegistry;
+import brcomkassin.dungeonsCrates.DungeonsCratesModule;
 import brcomkassin.dungeonsCrates.crate.Crate;
 import brcomkassin.dungeonsCrates.crate.cache.CrateRegistry;
 import brcomkassin.dungeonsCrates.crate.cache.KeyRegistry;
@@ -49,7 +51,7 @@ public class CrateInteractListener implements Listener {
         KeyItem keyItem = keyRegistry.get(customStack.getNamespacedID());
 
         if (keyItem == null) {
-            player.sendMessage("§cVocê precisa de uma chave para abrir essa caixa!");
+            KMessage.Chat.send(player, DungeonsCratesModule.getTranslator().getMessage(player, "crate-interact.no-key"));
             return;
         }
 
@@ -60,7 +62,8 @@ public class CrateInteractListener implements Listener {
         if (!CrateEntityUtils.isCrateEntity(entity, crate)) return;
 
         if (player.getInventory().firstEmpty() == -1) {
-            player.sendMessage("§cSeu inventário está cheio.");
+            KMessage.Chat.send(player, DungeonsCratesModule.getTranslator()
+                    .getMessage(player, "crate-interact.inventory-full"));
             return;
         }
 

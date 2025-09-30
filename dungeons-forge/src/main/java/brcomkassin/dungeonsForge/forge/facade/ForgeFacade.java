@@ -40,16 +40,8 @@ public class ForgeFacade {
     }
 
     public void removeReferencePoint(Forge forge, Location location) {
-        //   KColoredLogger.info("Removendo ponto de referência da forja " + forge.getName() + " na yml.");
-        //   forge.getPoints().forEach((idx, l) -> {
-        //       KColoredLogger.info("Pontos: " + idx + " [location]: " + l);
-        //   });
         service.removeReferencePoint(forge, location);
         forgeConfiguration.saveForge(forge);
-
-        //  forge.getPoints().forEach((idx, l) -> {
-        //      KColoredLogger.info("Pontos após remoção: " + idx + " [location]: " + l);
-        //  });
     }
 
     public Optional<Forge> getForgeByName(String name) {

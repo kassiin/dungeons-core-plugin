@@ -68,7 +68,6 @@ public class Forge {
         for (int i = 1; i <= points.size(); i++) {
             Location loc = points.get(i);
             if (loc != null) {
-                KColoredLogger.info("POSIÇAO: " + i + " PREENCHIDA");
                 occupiedPoints.add(loc);
             }
         }
@@ -78,10 +77,8 @@ public class Forge {
 
     public boolean containsSpaceForPoint() {
         for (int i = 1; i <= points.size(); i++) {
-            KColoredLogger.info("Percorrendo posiçao: " + i);
             Location loc = points.get(i);
             if (loc == null) {
-                KColoredLogger.info("POSIÇAO: " + i + " ESTA VAZIA");
                 return true;
             }
         }

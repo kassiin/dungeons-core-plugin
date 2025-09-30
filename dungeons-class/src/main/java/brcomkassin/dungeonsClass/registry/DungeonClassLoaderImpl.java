@@ -15,7 +15,7 @@ public class DungeonClassLoaderImpl implements DungeonClassLoader {
     private final Set<DungeonClass> registeredClasses;
 
     public DungeonClassLoaderImpl(JavaPlugin plugin, DungeonClassProvider provider) {
-        this.config = new Config(plugin, "classes.yml");
+        this.config = new Config(plugin, "classes/classes.yml");
         this.registeredClasses = provider.getRegisteredClasses();
     }
 

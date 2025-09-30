@@ -26,8 +26,8 @@ public class CrateConfigurationLoader {
         this.rewardRegistry = rewardRegistry;
         this.rewardFactory = rewardFactory;
         this.crateFactory = crateFactory;
-        this.crateConfig = new Config(plugin, "crates.yml");
-        this.rewardConfig = new Config(plugin, "rewards.yml");
+        this.crateConfig = new Config(plugin, "crates/crates.yml");
+        this.rewardConfig = new Config(plugin, "crates/rewards.yml");
     }
 
     public void load() {

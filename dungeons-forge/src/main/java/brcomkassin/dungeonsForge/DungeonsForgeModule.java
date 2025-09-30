@@ -57,8 +57,12 @@ public final class DungeonsForgeModule implements DungeonsModule {
         Arrays.stream(listeners).forEach(listener -> plugin.getServer().getPluginManager().registerEvents(listener, plugin));
     }
 
-    public static TranslatorPrefix getPrefix() {
+    private static TranslatorPrefix getPrefix() {
         return PrefixProvider.getTranslatorPrefix("DungeonsForge");
+    }
+
+    public static TranslatorAPI getTranslator() {
+        return TranslatorAPI.of(getPrefix());
     }
 
 }

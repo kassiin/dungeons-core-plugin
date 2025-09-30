@@ -1,0 +1,67 @@
+crates:
+  mystic:
+    item:
+      display-name: "&dMystic Crate"
+      lore:
+        - "&7Uma caixa cheia de surpresas!"
+      material: PAPER
+      model-id: "toffycrates:toffy_crate_creature"
+    key:
+      display-name: "&dMystic Key"
+      lore:
+        - "&7Use para abrir sua caixa mística!"
+      model-id: "toffycrates:toffy_crate_creature_key"
+      material: PAPER
+    visual:
+      model-id: toffy_crate_creature
+      animation-id: "open"
+      animations:
+        - type: INTERPOLATION
+          next-delay: 20
+
+        - type: CIRCLE
+          particle:
+            r: 0
+            g: 0
+            b: 0
+            size: 2
+          radius: 2
+          ticks-to-complete: 10
+          next-delay: 30
+
+        - type: BURST
+          item-count: 50
+          ticks-to-live: 40         # Dura um pouco mais, assim dá tempo de subir e cair
+          horizontal-speed: 0.15    # Espalha moderadamente pros lados
+          vertical-speed: 0.9       # Sobe mais alto no início
+          gravity: 0.1             # Faz cair mais forte, com impacto visual
+          display-size: 1
+          remove-entity: true
+          remove-delay: 60
+          give-reward: true
+          reward-delay: 20
+
+        # - type: SPIN
+        #  ascend-speed: 0.02
+        #   rotation-speed: 5
+        #   ticks-to-complete: 100
+        #  remove-entity: true
+        #   remove-delay: 80
+        #   reward-delay: 60
+        #   give-reward: true
+        #   display-size: 1
+
+
+        - type: CLEANUP
+          remove-entity: true
+          give-reward: false
+          remove-delay: 70
+
+    rarity: LEGENDARY
+    rewards:
+      - reward_id: common_sword
+        chance: 30
+      - reward_id: money_reward
+        chance: 20
+      - reward_id: legendary_beta
+        chance: 50

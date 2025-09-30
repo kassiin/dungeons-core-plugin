@@ -4,6 +4,8 @@ import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.commons.utils.KGradient;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
+import brcomkassin.dungeonsForge.forge.Forge;
+import net.md_5.bungee.api.chat.hover.content.Item;
 import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Particle;
@@ -14,14 +16,18 @@ import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Transformation;
 import org.joml.Quaternionf;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class WeaponDisplayAnimation {
 
     private final Map<Location, ItemDisplay> activeDisplays = new HashMap<>();
 
-    public void animateAndPointToCenter(Location displayLocation, Location centerLocation, Weapon weapon) {
+    private final Map<Forge, List<ItemDisplay>> activeDisplaysByForge = new HashMap<>();
+
+    public void animateAndPointToCenter(Location displayLocation, Forge forge, Weapon weapon) {
         Location spawnLocation = displayLocation.clone().add(0.5, 1.3, 0.5);
         ItemDisplay display = spawnLocation.getWorld().spawn(spawnLocation, ItemDisplay.class);
         display.setItemStack(weapon.getWeaponItem());
@@ -39,6 +45,7 @@ public class WeaponDisplayAnimation {
         display.setViewRange(0.5f);
 
         activeDisplays.put(displayLocation, display);
+        activeDisplaysByForge.computeIfAbsent(forge, k -> new ArrayList<>()).add(display);
 
         new BukkitRunnable() {
             float angle = 0;
@@ -80,11 +87,41 @@ public class WeaponDisplayAnimation {
         }.runTaskTimer(DungeonWeaponsModule.getPlugin(), 1L, 1L);
     }
 
+
     public void removeDisplay(Location displayLocation) {
-        ItemDisplay display = activeDisplays.remove(displayLocation);
-        if (display != null && !display.isDead()) {
-            display.remove();
+        ItemDisplay display = activeDisplays.get(displayLocation);
+        if (display != null) {
+            activeDisplays.remove(displayLocation);
+
+            for (Map.Entry<Forge, List<ItemDisplay>> entry : activeDisplaysByForge.entrySet()) {
+                if (entry.getValue().remove(display)) {
+                    if (entry.getValue().isEmpty()) {
+                        activeDisplaysByForge.remove(entry.getKey());
+                    }
+                    break;
+                }
+            }
+
+            if (!display.isDead()) {
+                display.remove();
+            }
         }
+    }
+
+    public void removeAllDisplays(Forge forge) {
+        List<ItemDisplay> displays = activeDisplaysByForge.remove(forge);
+        if (displays != null) {
+            displays.forEach(display -> {
+                activeDisplays.values().removeIf(d -> d.equals(display));
+                if (!display.isDead()) {
+                    display.remove();
+                }
+            });
+        }
+    }
+
+    public List<ItemDisplay> getDisplayByForge(Forge forge) {
+        return activeDisplaysByForge.getOrDefault(forge, new ArrayList<>());
     }
 
     public Color lerpColor(Color start, Color end, float t) {

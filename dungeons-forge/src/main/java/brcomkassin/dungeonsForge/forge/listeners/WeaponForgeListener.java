@@ -1,10 +1,12 @@
 package brcomkassin.dungeonsForge.forge.listeners;
 
+import brcomkassin.commons.utils.ComponentUtility;
 import brcomkassin.commons.utils.KMessage;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.manager.WeaponManager;
 import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonsForge.DungeonsForgeModule;
+import brcomkassin.dungeonsForge.forge.animation.ForgeCraftEffect;
 import brcomkassin.dungeonsForge.forge.animation.WeaponDisplayAnimation;
 import brcomkassin.dungeonsForge.forge.events.WeaponPlacementEvent;
 import brcomkassin.dungeonsForge.forge.events.WeaponRemovalEvent;
@@ -14,21 +16,22 @@ import brcomkassin.dungeonsForge.forge.repository.PlayerForgeSessionRegistry;
 import brcomkassin.dungeonsForge.forge.usesession.ForgeCraftSession;
 import brcomkassin.dungeonsForge.forge.usesession.ForgeCraftTimeoutTask;
 import brcomkassin.dungeonsForge.forge.usesession.ForgeUseCooldownRegistry;
-import org.bukkit.Bukkit;
-import org.bukkit.Material;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
+import org.bukkit.*;
+import org.bukkit.entity.ItemDisplay;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
+import java.util.function.Consumer;
 
 public class WeaponForgeListener implements Listener {
 
     private final WeaponDisplayAnimation weaponDisplayAnimation;
     private final ForgeFacade forgeFacade;
     private final ForgeRecipeRegistry forgeRecipeRegistry;
+    private final TranslatorAPI translator = DungeonsForgeModule.getTranslator();
 
     public WeaponForgeListener(WeaponDisplayAnimation weaponDisplayAnimation,
                                ForgeFacade forgeFacade,
@@ -46,7 +49,9 @@ public class WeaponForgeListener implements Listener {
         var weapon = event.getWeapon();
 
         if (ForgeUseCooldownRegistry.isOnCooldown(playerId)) {
-            KMessage.Chat.send(player, "&cVocê precisa esperar antes de usar a forja novamente!");
+            KMessage.Chat.send(player, ComponentUtility.formatName(
+                    translator.getMessage(player, "forge-messages.cooldown")
+            ));
             return;
         }
 
@@ -57,8 +62,6 @@ public class WeaponForgeListener implements Listener {
 
                     Bukkit.getScheduler().runTaskLater(DungeonsForgeModule.getPlugin(),
                             new ForgeCraftTimeoutTask(newSession, forgeFacade, weaponDisplayAnimation), 20 * 10L);
-
-                    KMessage.Chat.send(player, "&aVocê entrou em uma sessão de forja!");
                     return newSession;
                 });
 
@@ -68,11 +71,13 @@ public class WeaponForgeListener implements Listener {
 
         player.getInventory().removeItem(weapon.getWeaponItem());
         player.getInventory().setItemInMainHand(ItemStack.of(Material.AIR));
-        KMessage.Chat.send(player, "&aVocê colocou a weapon na forja!");
+        KMessage.Chat.send(player, ComponentUtility.formatName(
+                translator.getMessage(player, "forge-messages.item-placed")
+        ));
 
         weaponDisplayAnimation.animateAndPointToCenter(
                 pointLocation.clone().add(0, 0.5, 0),
-                event.getForge().getLocation(),
+                event.getForge(),
                 weapon
         );
 
@@ -85,28 +90,38 @@ public class WeaponForgeListener implements Listener {
                 if (id != null) placedIds.put(idx++, id);
             }
 
-            placedIds.forEach((key, value) ->
-                    KMessage.Chat.send(player, "&aPonto " + key + ": " + value));
+            forgeRecipeRegistry.findMatch(placedIds).ifPresent(recipe -> {
 
-            forgeRecipeRegistry.findMatch(placedIds)
-                    .ifPresent(recipe -> {
+                List<Location> snapshotKeys = new ArrayList<>(session.getPlacedItems().keySet());
 
-                        session.getPlacedItems().forEach((location, itemStack) -> {
+                session.getPlacedItems().clear();
+                session.cancelTimeoutIfEmpty();
+                PlayerForgeSessionRegistry.removeSession(playerId);
+
+                List<ItemDisplay> weaponDisplays = weaponDisplayAnimation.getDisplayByForge(event.getForge());
+
+                Weapon result = forgeRecipeRegistry.resolveResult(recipe, this::resolveWeaponItem);
+
+                List<Consumer<Location>> onDisplayRemove = snapshotKeys.stream()
+                        .map(location -> (Consumer<Location>) loc -> {
                             weaponDisplayAnimation.removeDisplay(location.clone().add(0, 0.5, 0));
                             forgeFacade.getService().getForgetPointLockerRegistry().unregister(location);
-                            session.removeItem(location);
-                            session.cancelTimeoutIfEmpty();
-                        });
+                        }).toList();
 
-                        PlayerForgeSessionRegistry.removeSession(playerId);
+                new ForgeCraftEffect(DungeonsForgeModule.getPlugin())
+                        .playCraftEffect(player,
+                                weaponDisplays,
+                                event.getForge().getLocation().clone().add(0.5, 0.5, 0.5),
+                                result,
+                                weapon.getParticleMetadata(),
+                                onDisplayRemove
+                        );
 
-                        ItemStack result = forgeRecipeRegistry.resolveResult(recipe, this::resolveWeaponItem);
-                        player.getInventory().addItem(result);
-                        KMessage.Chat.send(player, "&6Receita concluída! Você criou: " + recipe.getResultKey());
+                for (Location loc : snapshotKeys) {
+                    loc.getWorld().strikeLightning(loc);
+                }
 
-                        session.getPlacedItems().keySet()
-                                .forEach(location -> location.getWorld().strikeLightning(location));
-                    });
+            });
         }
     }
 
@@ -122,7 +137,9 @@ public class WeaponForgeListener implements Listener {
 
             forgeFacade.getService().getForgetPointLockerRegistry().unregister(pointLocation);
             player.getInventory().addItem(event.getWeapon().getWeaponItem());
-            KMessage.Chat.send(player, "&aVocê retirou a weapon do ponto de referência!");
+            KMessage.Chat.send(player, ComponentUtility.formatName(
+                    translator.getMessage(player, "forge-messages.item-removed")
+            ));
             weaponDisplayAnimation.removeDisplay(pointLocation.clone().add(0, 0.5, 0));
         });
 
@@ -133,8 +150,8 @@ public class WeaponForgeListener implements Listener {
         return (weapon != null) ? weapon.getGenericType() : null;
     }
 
-    private ItemStack resolveWeaponItem(String id) {
-        Weapon weapon = WeaponManager.of(DungeonWeaponsModule.getPlugin()).getWeapon(id);
-        return (weapon != null) ? weapon.getWeaponItem().clone() : ItemStack.of(Material.AIR);
+    private Weapon resolveWeaponItem(String id) {
+        return WeaponManager.of(DungeonWeaponsModule.getPlugin()).getWeapon(id);
     }
+
 }

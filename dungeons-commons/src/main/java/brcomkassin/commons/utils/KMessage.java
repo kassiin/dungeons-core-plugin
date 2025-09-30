@@ -56,4 +56,5 @@ public interface KMessage {
             player.spigot().sendMessage(component);
         }
     }
+
 }

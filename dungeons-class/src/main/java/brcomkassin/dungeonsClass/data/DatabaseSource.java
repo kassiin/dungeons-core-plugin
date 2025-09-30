@@ -26,7 +26,7 @@ public record DatabaseSource(
     }
 
     public static DatabaseSource create(JavaPlugin plugin) {
-        Config config = new Config(plugin, "database.yml");
+        Config config = new Config(plugin, "classes/database.yml");
 
         ConfigurationSection section =
                 Objects.requireNonNull(config.getConfigurationSection("MySQL"), "MySQL section not found");

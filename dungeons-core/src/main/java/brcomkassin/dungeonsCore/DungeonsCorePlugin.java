@@ -50,7 +50,6 @@ public final class DungeonsCorePlugin extends JavaPlugin {
         //   KColoredLogger.info(PluginLogMessages.translatorActive());
 
         TRANSLATOR_PREFIX = DungeonsTranslatorModule.getPrefix();
-        WEAPON_PREFIX = DungeonWeaponsModule.getPrefix();
         ATTRIBUTES_PREFIX = DungeonsAttributesModule.getPrefix();
     }
 

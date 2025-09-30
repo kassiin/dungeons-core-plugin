@@ -54,9 +54,12 @@ public final class DungeonsCratesModule implements DungeonsModule {
         }
     }
 
-
-    public static TranslatorPrefix getTranslatorPrefix() {
+    private static TranslatorPrefix getTranslatorPrefix() {
         return PrefixProvider.getTranslatorPrefix("DungeonCrates");
+    }
+
+    public static TranslatorAPI getTranslator() {
+        return TranslatorAPI.of(getTranslatorPrefix());
     }
 
 }

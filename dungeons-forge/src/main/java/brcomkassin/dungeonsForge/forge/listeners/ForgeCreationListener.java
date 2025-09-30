@@ -16,6 +16,7 @@ public class ForgeCreationListener implements Listener {
 
     @EventHandler
     public void onForgeCreation(ForgeCreationEvent event) {
+        if (!event.getPlayer().hasPermission("flare.forge")) return;
         if (forgeFacade.getService().hasAForgeInThisLocation(event.getForge().getLocation())) {
             KMessage.Chat.send(event.getPlayer(), "&cJá existe uma forja nessa região!");
         } else {

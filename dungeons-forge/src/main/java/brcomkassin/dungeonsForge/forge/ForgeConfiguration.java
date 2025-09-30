@@ -17,7 +17,7 @@ public final class ForgeConfiguration {
     private final Config config;
 
     public ForgeConfiguration() {
-        this.config = new Config(DungeonsForgeModule.getPlugin(), "forges.yml");
+        this.config = new Config(DungeonsForgeModule.getPlugin(), "forge/forges.yml");
     }
 
     public Map<String, Forge> load() {
@@ -144,7 +144,6 @@ public final class ForgeConfiguration {
         config.set(path + ".location.y", loc.getY());
         config.set(path + ".location.z", loc.getZ());
 
-        KColoredLogger.info("==================================");
 
         var points = forge.getPoints();
 
@@ -161,11 +160,8 @@ public final class ForgeConfiguration {
                 config.set(refPath + ".y", p.getY());
                 config.set(refPath + ".z", p.getZ());
 
-                KColoredLogger.info("[YML]Salvando ponto: " + idx);
             }
-            KColoredLogger.info("Quantidade de pontos salvos: " + forge.getOccupiedPoints().size());
         }
         config.saveConfig();
-        KColoredLogger.info("==================================");
     }
 }

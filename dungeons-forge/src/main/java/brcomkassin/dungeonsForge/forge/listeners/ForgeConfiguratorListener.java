@@ -11,6 +11,8 @@ public class ForgeConfiguratorListener implements Listener {
 
     @EventHandler
     public void onConfiguratorActivate(ForgeConfiguratorActivateEvent event) {
+        if (!event.getPlayer().hasPermission("flare.forge")) return;
+
         ItemStack configuratorItem = ForgeItemUtils.setAForgeConfiguratorItem(event.getConfiguratorItem(),
                 event.getForge().getName());
         event.getPlayer().getInventory().removeItem(event.getConfiguratorItem());

@@ -1,0 +1,26 @@
+rewards:
+  common_sword:
+    type: ITEM
+    rarity: COMMON
+    item:
+      material: IRON_SWORD
+      display-name: "&fEspada Simples"
+      lore:
+        - "&7Nada demais, mas útil no começo"
+      enchantments:
+        sharpness: 1
+
+  money_reward:
+    type: MONEY
+    rarity: RARE
+    amount: 500.0
+    item:
+      material: GOLD_INGOT
+      display-name: "&eRecompensa de Ouro"
+      lore:
+        - "&7Uma recompensa generosa!"
+
+  legendary_beta:
+    type: WEAPON
+    rarity: LEGENDARY
+    weaponId: beta

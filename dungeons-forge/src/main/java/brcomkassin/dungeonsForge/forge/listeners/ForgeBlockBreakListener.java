@@ -31,6 +31,11 @@ public class ForgeBlockBreakListener implements Listener {
 
         Optional<Forge> forgeByLocation = service.getForgeByLocation(location);
 
+        if (!player.hasPermission("flare.forge")) {
+            event.setCancelled(true);
+            return;
+        }
+
         if (forgeByLocation.isPresent()) {
             Forge forge = forgeByLocation.get();
             forgeFacade.removeForge(forge);

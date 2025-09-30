@@ -3,9 +3,11 @@ package brcomkassin.dungeonsCrates.crate.command;
 import brcomkassin.commons.utils.KColoredLogger;
 import brcomkassin.commons.utils.KMessage;
 import brcomkassin.commons.utils.registry.GenericRegistry;
+import brcomkassin.dungeonsCrates.DungeonsCratesModule;
 import brcomkassin.dungeonsCrates.crate.Crate;
 import brcomkassin.dungeonsCrates.crate.cache.CrateRegistry;
 import brcomkassin.dungeonsCrates.crate.service.CrateService;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -15,12 +17,14 @@ import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 public class CrateCommand implements TabExecutor {
 
     private final CrateService service;
     private final GenericRegistry<String, Crate> registry;
+    private final TranslatorAPI translator = DungeonsCratesModule.getTranslator();
 
     public CrateCommand(CrateService service,
                         GenericRegistry<String, Crate> registry) {
@@ -31,33 +35,40 @@ public class CrateCommand implements TabExecutor {
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (args.length == 0) {
-            sender.sendMessage("§eUso: /crate <list|open|give|reload>");
+            if (sender instanceof Player player) {
+                KMessage.Chat.send(player, translator.getMessage(player, "crate-command.usage"));
+            } else {
+                sender.sendMessage("Uso: /crate <list|open|give|reload>");
+            }
             return true;
         }
 
         switch (args[0].toLowerCase()) {
             case "list" -> {
-                sender.sendMessage("§aCrates disponíveis:");
-                for (Crate crate : registry.getAllValues()) {
-                    sender.sendMessage(" §7- §f" + crate.getId() + " §8(" + crate.getName() + ")");
-                }
-            }
-            case "killall" -> {
                 if (sender instanceof Player player) {
-                    player.getWorld().getEntities().stream()
-                            .filter(entity -> !(entity instanceof Player) || !entity.isPersistent())
-                            .forEach(Entity::remove);
+                    KMessage.Chat.send(player, translator.getMessage(player, "crate-command.list-header"));
+                    for (Crate crate : registry.getAllValues()) {
+                        KMessage.Chat.send(player,translator.getMessage(player, "crate-command.list-entry", Map.of(
+                                "{crate_id}", crate.getId(),
+                                "{crate_name}", crate.getName()
+                        )));
+                    }
                 }
             }
             case "give" -> {
                 if (args.length < 3) {
-                    sender.sendMessage("§cUso: /crate give <jogador> <crateId>");
+                    if (sender instanceof Player player) {
+                        KMessage.Chat.send(player,translator.getMessage(player, "crate-command.give-usage"));
+                    }
                     return true;
                 }
+
                 Player target = Bukkit.getPlayerExact(args[1]);
                 String crateId = args[2];
                 if (target == null) {
-                    sender.sendMessage("§cJogador não encontrado.");
+                    if (sender instanceof Player player) {
+                        KMessage.Chat.send(player,translator.getMessage(player, "crate-command.player-not-found"));
+                    }
                     return true;
                 }
 
@@ -65,22 +76,43 @@ public class CrateCommand implements TabExecutor {
 
                 crateOpt.ifPresentOrElse(
                         crate -> {
-                            sender.sendMessage("§aVocê deu a crate §e" + crate.getName() + " §apara §e" + target.getName());
-                            KMessage.Chat.send(target, "&aVocê recebeu uma crate: &e" + crate.getName());
+                            if (sender instanceof Player player) {
+                                KMessage.Chat.send(player,translator.getMessage(player,
+                                        "crate-command.crate-given-sender", Map.of(
+                                                "{crate_name}", crate.getName(),
+                                                "{player}", target.getName()
+                                        )));
+                            }
+                            KMessage.Chat.send(target, translator.getMessage(target,
+                                    "crate-command.crate-given-target", Map.of(
+                                            "{crate_name}", crate.getName()
+                                    )));
                         },
-                        () -> sender.sendMessage("§cCrate não encontrada: " + crateId)
+                        () -> {
+                            if (sender instanceof Player player) {
+                                KMessage.Chat.send(player,translator.getMessage(player, "crate-command.crate-not-found", Map.of(
+                                        "{crate_id}", crateId
+                                )));
+                            }
+                        }
                 );
             }
-
             case "reload" -> {
                 service.reload();
-                sender.sendMessage("§aCrates reloaded");
+                if (sender instanceof Player player) {
+                    KMessage.Chat.send(player,translator.getMessage(player, "crate-command.reload"));
+                }
                 KColoredLogger.info("Crates reloaded");
             }
-            default -> sender.sendMessage("§cSubcomando desconhecido. Use: list, killall, give, reload");
+            default -> {
+                if (sender instanceof Player player) {
+                    KMessage.Chat.send(player,translator.getMessage(player, "crate-command.unknown-subcommand"));
+                }
+            }
         }
         return true;
     }
+
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {

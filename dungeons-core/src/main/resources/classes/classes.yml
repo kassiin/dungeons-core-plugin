@@ -1,0 +1,12 @@
+classes:
+  warrior:
+    attributes:
+      physical_damage: 45.0
+      max_health: 120.0
+      resistance: 15.0
+
+  mage:
+    attributes:
+      physical_damage: 45.0
+      max_health: 120.0
+      resistance: 15.0

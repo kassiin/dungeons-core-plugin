@@ -1,5 +1,6 @@
 package brcomkassin.dungeonsForge.forge.recipe;
 
+import brcomkassin.dungeonWeapons.weapon.Weapon;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.*;
@@ -30,7 +31,8 @@ public class ForgeRecipeRegistry {
         recipes.clear();
     }
 
-    public ItemStack resolveResult(ForgeWeaponRecipe recipe, Function<String, ItemStack> resultResolver) {
+    public Weapon resolveResult(ForgeWeaponRecipe recipe, Function<String, Weapon> resultResolver) {
         return resultResolver.apply(recipe.getResultKey());
     }
+
 }

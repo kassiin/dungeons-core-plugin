@@ -56,7 +56,6 @@ public class ForgeService {
 
     public boolean addReferencePoint(Forge forge, Location point) {
         if (!forge.addPoint(point)) {
-            KColoredLogger.info("SERVICE[addReferencePoint]: Forja completa!");
             return false;
         }
         forgeReferencePointRegistry.register(point, forge);

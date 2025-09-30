@@ -1,6 +1,6 @@
 package brcomkassin.dungeonsForge.forge.listeners;
 
-import brcomkassin.commons.utils.KColoredLogger;
+import brcomkassin.commons.utils.ComponentUtility;
 import brcomkassin.commons.utils.KMessage;
 import brcomkassin.dungeonWeapons.DungeonWeaponsModule;
 import brcomkassin.dungeonWeapons.manager.WeaponManager;
@@ -11,6 +11,7 @@ import brcomkassin.dungeonsForge.forge.events.*;
 import brcomkassin.dungeonsForge.forge.facade.ForgeFacade;
 import brcomkassin.dungeonsForge.forge.repository.PlayerForgeSessionRegistry;
 import brcomkassin.dungeonsForge.forge.utils.ForgeItemUtils;
+import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -21,12 +22,14 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
-import java.util.*;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 
 public class ForgeInteractionListener implements Listener {
 
     private final ForgeFacade forgeFacade;
-    private final List<UUID> delayClick = new ArrayList<>();
+    private final TranslatorAPI translator = DungeonsForgeModule.getTranslator();
 
     public ForgeInteractionListener(ForgeFacade forgeFacade) {
         this.forgeFacade = forgeFacade;
@@ -45,11 +48,13 @@ public class ForgeInteractionListener implements Listener {
         var service = forgeFacade.getService();
 
         if (ForgeItemUtils.isActivateForgeItem(itemInMainHand)) {
+            if (!player.hasPermission("flare.forge")) return;
             String forgeName = ForgeItemUtils.getKeyItem(itemInMainHand, ForgeItemUtils.ACTIVATE_FORGE_ITEM_KEY);
             Bukkit.getPluginManager().callEvent(new ForgeCreationEvent(player, new Forge(forgeName, blockLocation), itemInMainHand));
             return;
         }
         if (ForgeItemUtils.isAForgeConfiguratorItem(itemInMainHand)) {
+            if (!player.hasPermission("flare.forge")) return;
             String key = ForgeItemUtils.getKeyItem(itemInMainHand, ForgeItemUtils.ACTIVATE_FORGE_CONFIGURATOR_ITEM_KEY);
             if (key.equalsIgnoreCase("default")) {
                 service.getForgeByLocation(blockLocation).ifPresent(forge -> {
@@ -62,14 +67,6 @@ public class ForgeInteractionListener implements Listener {
                 return;
             }
 
-            if (delayClick.contains(playerId)) {
-                player.sendMessage("&cAguarde 2 segundos para interagir com a forja!");
-                return;
-            }
-
-            delayClick.add(playerId);
-            Bukkit.getScheduler().runTaskLater(DungeonsForgeModule.getPlugin(), () -> delayClick.remove(playerId), 40);
-
             Optional<Forge> forgeByReferencePointCheck = service.getForgeByReferencePoint(blockLocation);
             if (forgeByReferencePointCheck.isPresent()) {
                 Forge forge = forgeByReferencePointCheck.get();
@@ -77,8 +74,6 @@ public class ForgeInteractionListener implements Listener {
                 point.ifPresent(location -> Bukkit.getPluginManager().callEvent(new ForgePointRemovalEvent(player, forge, location)));
             } else {
                 service.getForgeByName(key).ifPresent(forge -> {
-
-                    KColoredLogger.info("Pontos: " + forge.getOccupiedPoints().size());
 
                     if (!forge.containsSpaceForPoint()) {
                         KMessage.Chat.send(player, "&cA forja já está completa!");
@@ -93,11 +88,12 @@ public class ForgeInteractionListener implements Listener {
         Optional<Forge> forgeByReferencePoint = service.getForgeByReferencePoint(blockLocation);
 
         if (forgeByReferencePoint.isPresent()) {
-
             UUID currentForgeUser = service.getForgetPointLockerRegistry().get(blockLocation);
 
             if (currentForgeUser != null && !currentForgeUser.equals(playerId)) {
-                KMessage.Chat.send(player, "&cEsse ponto já está sendo usado por outro jogador!");
+                KMessage.Chat.send(player, ComponentUtility.formatName(
+                        translator.getMessage(player, "forge-messages.point-in-use")
+                ));
                 return;
             }
             if (itemInMainHand.isEmpty() || WeaponManager.of(DungeonWeaponsModule.getPlugin()).getWeapon(itemInMainHand) == null) {
@@ -120,7 +116,9 @@ public class ForgeInteractionListener implements Listener {
             forgeFacade.getService().getForgeByReferencePoint(blockLocation).ifPresent(forge -> {
                 UUID currentForgeUser = service.getForgetPointLockerRegistry().get(blockLocation);
                 if (currentForgeUser != null) {
-                    KMessage.Chat.send(player, "&cEsse ponto já está sendo usado por outro jogador!");
+                    KMessage.Chat.send(player, ComponentUtility.formatName(
+                            translator.getMessage(player, "forge-messages.point-in-use")
+                    ));
                     return;
                 }
                 Bukkit.getPluginManager().callEvent(new WeaponPlacementEvent(player, forge, blockLocation, weapon));

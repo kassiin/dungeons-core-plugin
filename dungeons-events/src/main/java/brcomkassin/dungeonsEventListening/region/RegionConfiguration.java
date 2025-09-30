@@ -19,7 +19,7 @@ public class RegionConfiguration {
     private final Map<String, Region> regions;
 
     public RegionConfiguration(JavaPlugin plugin) {
-        this.regionsFile = new File(plugin.getDataFolder(), "regions.yml");
+        this.regionsFile = new File(plugin.getDataFolder(), "region/regions.yml");
         this.regions = new HashMap<>();
         loadRegions();
     }

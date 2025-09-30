@@ -18,6 +18,7 @@ import brcomkassin.dungeonWeapons.weapon.Weapon;
 import brcomkassin.dungeonstranslator.API.TranslatorAPI;
 import brcomkassin.dungeonstranslator.prefix.TranslatorPrefix;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Tag;
@@ -37,13 +38,16 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 import java.time.Duration;
+import java.util.Map;
 import java.util.Optional;
 
 public class WeaponListener implements Listener {
 
     private final WeaponManager weaponManager;
     private final CooldownService cooldownService = CaffeineCooldownService.getInstance();
-    private final TranslatorPrefix prefix = DungeonWeaponsModule.getPrefix();
+
+    private final TranslatorAPI translator = DungeonWeaponsModule.getTranslator();
+    private final MiniMessage miniMessage = MiniMessage.miniMessage();
 
     public WeaponListener(WeaponManager weaponManager) {
         this.weaponManager = weaponManager;
@@ -54,31 +58,24 @@ public class WeaponListener implements Listener {
         Entity damager = event.getDamager();
 
         if (!(damager instanceof Player player)) return;
-
         if (event.getCause() != EntityDamageEvent.DamageCause.ENTITY_ATTACK) return;
 
         ItemStack item = player.getInventory().getItemInMainHand();
-
         if (item.isEmpty()) return;
 
         if (!(event.getEntity() instanceof LivingEntity target)) return;
 
         Weapon weapon = weaponManager.getWeapon(item);
-
         if (weapon == null) return;
 
         double damage = weapon.getDamageWithMultiplier();
-
         weapon.onHit(player, target);
-
-      //  if (ModelEngineAnimationCache.get(player.getUniqueId()) != null) return;
         event.setDamage(damage);
     }
 
     @EventHandler
     public void onItemDamage(PlayerItemDamageEvent event) {
         ItemStack item = event.getItem();
-
         if (!Tag.ITEMS_SWORDS.isTagged(item.getType())) return;
 
         Weapon weapon = weaponManager.getWeapon(item);
@@ -91,9 +88,6 @@ public class WeaponListener implements Listener {
     public void weaponUse(WeaponUseEvent event) {
         Weapon weapon = event.getWeapon();
         Player player = event.getPlayer();
-
-        Entity target = event.getTarget();
-        Location location = event.getLocation();
         WeaponAbility ability = weapon.getCurrentAbility();
 
         CooldownKey key = new CooldownKey(weapon.getId().toString(), ability.getDisplayName());
@@ -102,12 +96,14 @@ public class WeaponListener implements Listener {
         double damage = weapon.getDamageWithMultiplier() + ability.damage();
 
         remainingCooldown.ifPresentOrElse(duration -> {
-                    String rawCooldown = TranslatorAPI.of(prefix).getMessage(player, "weapon-command.cooldown-active");
-                    String formatted = rawCooldown.replace("%time%", KDecimalFormatUtil.format(duration.getSeconds()));
-                    KMessage.ActionBar.send(player, Component.text(formatted));
+                    String rawCooldown = translator.getMessage(player, "ability-system.cooldown-active", Map.of(
+                            "{time}", KDecimalFormatUtil.format(duration.getSeconds())
+                    ));
+
+                    KMessage.ActionBar.send(player, miniMessage.deserialize(rawCooldown));
                 },
                 () -> {
-                    WeaponAbilityUseEvent useEvent = new WeaponAbilityUseEvent(player, target, weapon, location, ability, damage);
+                    WeaponAbilityUseEvent useEvent = new WeaponAbilityUseEvent(player, event.getTarget(), weapon, event.getLocation(), ability, damage);
                     Bukkit.getPluginManager().callEvent(useEvent);
                     cooldownService.setCooldown(key, Duration.ofSeconds(ability.cooldown()));
                 });
@@ -121,10 +117,6 @@ public class WeaponListener implements Listener {
         WeaponAbility ability = event.getAbility();
 
         double damage = weapon.getDamageWithMultiplier() + ability.damage();
-
-        // player.sendMessage("damage ability weapon" + weapon.getDamageWithMultiplier());
-        // player.sendMessage("damage ability " + ability.damage());
-        // player.sendMessage("damage ability total " + damage);
 
         AbilityContext context = new AbilityContext(player, target, weapon, event.getLocation(), damage);
         weapon.performSkill(ability, context);
@@ -147,6 +139,7 @@ public class WeaponListener implements Listener {
 
         if (event.getHand() == EquipmentSlot.OFF_HAND) return;
 
+        // Assumo que KTrigUtils.getTargetLocation existe
         Location location = KTrigUtils.getTargetLocation(player, 200);
         WeaponUseEvent useEvent = new WeaponUseEvent(player, location, weapon);
         Bukkit.getPluginManager().callEvent(useEvent);
@@ -159,7 +152,6 @@ public class WeaponListener implements Listener {
         ItemStack item = player.getInventory().getItemInMainHand();
 
         if (event.getHand() != EquipmentSlot.HAND) return;
-
         if (item.isEmpty()) return;
 
         Weapon weapon = weaponManager.getWeapon(item);
@@ -179,17 +171,13 @@ public class WeaponListener implements Listener {
         if (item.isEmpty()) return;
 
         Weapon weapon = weaponManager.getWeapon(item);
-
         if (weapon == null) return;
+
         WeaponAbility currentAbility = weapon.getCurrentAbility();
         if (currentAbility == null || currentAbility.requiresRightClick()) return;
 
         if (PlayerAbilityInUseCache.contains(currentAbility.getDisplayName(), player.getName())) {
             impulse(player, event.getEntity());
-
-//            Bukkit.getScheduler().runTaskLater(DungeonWeaponsPlugin.getInstance(), () -> {
-//                PlayerAbilityInUseCache.remove(currentAbility.getDisplayName(), player.getName());
-//            }, 20 * 2);
             return;
         }
 
@@ -203,40 +191,32 @@ public class WeaponListener implements Listener {
     public void onChange(PlayerSwapHandItemsEvent event) {
         Player player = event.getPlayer();
         ItemStack item = player.getInventory().getItemInMainHand();
+
         if (item.isEmpty() || !weaponManager.isWeapon(item)) return;
+
         event.setCancelled(true);
+
         Weapon weapon = weaponManager.getWeapon(item);
         if (weapon == null) return;
 
         weapon.cycleAbility(player);
-
         WeaponAbility ability = weapon.getCurrentAbility();
 
         if (ability == null) {
-
-            String heyMessage = TranslatorAPI.of(prefix).getMessage(player, "ability-system.hey");
-            String noAbilityMessage = TranslatorAPI.of(prefix).getMessage(player, "ability-system.no-ability-active");
-
-            Component message = KMessageText.create()
-                    .text(heyMessage).color(220, 38, 38).bold()
-                    .text(noAbilityMessage).color(255, 96, 96)
-                    .build();
-
-            KMessage.Chat.send(player, message);
+            String messageKey = "ability-system.swapped-no-ability";
+            String rawMessage = translator.getMessage(player, messageKey);
+            KMessage.Chat.send(player, miniMessage.deserialize(rawMessage));
             return;
         }
 
-        String translated = TranslatorAPI.of(prefix).getMessage(player, "ability." + ability.getId().toLowerCase());
-        String abilityName = translated == null ? ability.getDisplayName() : translated;
+        String abilityKey = "ability." + ability.getId().toLowerCase();
+        String abilityName = translator.getMessage(player, abilityKey);
 
-        String abilityActive = TranslatorAPI.of(prefix).getMessage(player, "ability-system.swapped-ability-prefix")
-                .replace("%ability%", abilityName);
+        String abilityActiveRaw = translator.getMessage(player, "ability-system.swapped-ability-prefix", Map.of(
+                "{ability}", abilityName
+        ));
 
-        Component message = KMessageText.create()
-                .text(abilityActive).color(255, 165, 0)
-                .build();
-
-        KMessage.ActionBar.send(player, message);
+        KMessage.ActionBar.send(player, miniMessage.deserialize(abilityActiveRaw));
     }
 
     private void impulse(Player player, Entity entity) {
@@ -247,5 +227,6 @@ public class WeaponListener implements Listener {
         direction.setY(0.2);
         entity.setVelocity(direction);
     }
+
 
 }

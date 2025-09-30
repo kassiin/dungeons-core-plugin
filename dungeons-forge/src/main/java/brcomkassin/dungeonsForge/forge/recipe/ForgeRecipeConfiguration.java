@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 public class ForgeRecipeConfiguration {
 
     private static final Pattern DIGITS = Pattern.compile("(\\d+)");
-    private final Config config = new Config(DungeonsForgeModule.getPlugin(), "recipes.yml");
+    private final Config config = new Config(DungeonsForgeModule.getPlugin(), "forge/recipes.yml");
     private final ForgeRecipeRegistry registry = new ForgeRecipeRegistry();
 
     public ForgeRecipeRegistry loadFromConfig() {

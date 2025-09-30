@@ -51,7 +51,7 @@ public final class DungeonWeaponsModule implements DungeonsModule {
                 FlameTigerAbility::new
         ));
 
-        weaponLoader = new WeaponLoader(new Config(plugin, "weapons.yml"));
+        weaponLoader = new WeaponLoader(new Config(plugin, "weapons/weapons.yml"));
         weaponLoader.loadWeapons();
     }
 
@@ -73,6 +73,10 @@ public final class DungeonWeaponsModule implements DungeonsModule {
 
     public static TranslatorPrefix getPrefix() {
         return PrefixProvider.getTranslatorPrefix("DungeonWeapons");
+    }
+
+    public static TranslatorAPI getTranslator() {
+        return TranslatorAPI.of(getPrefix());
     }
 
 }
