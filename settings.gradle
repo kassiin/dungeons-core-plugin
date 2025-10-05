@@ -24,6 +24,7 @@ dependencyResolutionManagement {
         }
         maven { url 'https://jitpack.io' }
         flatDir(dirs: 'libs')
+
     }
 }
 
@@ -40,4 +41,5 @@ include 'dungeons-api'
 include 'dungeons-crates'
 include 'dungeons-events'
 include 'dungeons-forge'
+include 'dungeons-dungeon'
 

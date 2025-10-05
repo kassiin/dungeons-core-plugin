@@ -32,6 +32,7 @@ subprojects {
         compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
         compileOnly("io.github.toxicity188:bettermodel:1.11.2")
         compileOnly name: "ItemsAdder_4.0.13"
+        compileOnly 'io.lumine:Mythic-Dist:5.6.1'
 
         compileOnly("com.github.MilkBowl:VaultAPI:1.7") {
             exclude group: "org.bukkit", module: "bukkit"

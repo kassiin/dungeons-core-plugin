@@ -68,18 +68,39 @@ public class WeaponLoader {
         WeaponRarity rarity = WeaponRarity.valueOf(section.getString("rarity"));
 
         Component displayNameComponent = Component.text(displayNameStr);
-        ConfigurationSection gradientSection = section.getConfigurationSection("displayNameGradient");
-        if (gradientSection != null && gradientSection.getBoolean("enabled", false)) {
-            ConfigurationSection startSection = gradientSection.getConfigurationSection("start");
-            ConfigurationSection endSection = gradientSection.getConfigurationSection("end");
 
-            if (startSection != null && endSection != null) {
-                Color startColor = Color.fromRGB(startSection.getInt("r"), startSection.getInt("g"), startSection.getInt("b"));
-                Color endColor = Color.fromRGB(endSection.getInt("r"), endSection.getInt("g"), endSection.getInt("b"));
+        ConfigurationSection gradientSection = section.getConfigurationSection("displayNameGradient");
+
+        if (gradientSection != null && gradientSection.getBoolean("enabled", false)) {
+
+            Color startColor = null;
+            Color endColor = null;
+
+            String startHex = gradientSection.getString("startHex");
+            String endHex = gradientSection.getString("endHex");
+
+            if (startHex != null && endHex != null) {
+                startColor = hexToColor(startHex);
+                endColor = hexToColor(endHex);
+            }
+
+            if (startColor == null || endColor == null) {
+                ConfigurationSection startSection = gradientSection.getConfigurationSection("start");
+                ConfigurationSection endSection = gradientSection.getConfigurationSection("end");
+
+                if (startSection != null && endSection != null
+                        && startSection.contains("r") && endSection.contains("r")) { // Verifica a existência da chave 'r'
+                    startColor = Color.fromRGB(startSection.getInt("r"), startSection.getInt("g"), startSection.getInt("b"));
+                    endColor = Color.fromRGB(endSection.getInt("r"), endSection.getInt("g"), endSection.getInt("b"));
+                }
+            }
+
+            if (startColor != null && endColor != null) {
                 displayNameComponent = KGradient.apply(displayNameStr, startColor, endColor, bold);
             }
+
         } else if (bold) {
-            displayNameComponent = displayNameComponent.decoration(TextDecoration.BOLD, true);
+            displayNameComponent = displayNameComponent.decorate(TextDecoration.BOLD);
         }
 
         brcomkassin.dungeonWeapons.weapon.item.HitEffectInfo hitEffect = null;
@@ -119,5 +140,18 @@ public class WeaponLoader {
                 .particleMetadata(particleMetadata)
                 .build();
     }
+
+    private Color hexToColor(String hex) {
+        if (hex != null && hex.startsWith("#") && hex.length() == 7) {
+            try {
+                TextColor textColor = TextColor.fromHexString(hex);
+                return Color.fromRGB(textColor.value());
+            } catch (IllegalArgumentException e) {
+                System.err.println("Cor Hexadecimal inválida: " + hex);
+            }
+        }
+        return null;
+    }
+
 
 }

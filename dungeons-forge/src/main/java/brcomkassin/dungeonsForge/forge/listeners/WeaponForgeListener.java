@@ -17,6 +17,7 @@ import brcomkassin.dungeonsForge.forge.usesession.ForgeCraftSession;
 import brcomkassin.dungeonsForge.forge.usesession.ForgeCraftTimeoutTask;
 import brcomkassin.dungeonsForge.forge.usesession.ForgeUseCooldownRegistry;
 import brcomkassin.dungeonstranslator.API.TranslatorAPI;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.*;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.event.EventHandler;
@@ -71,9 +72,11 @@ public class WeaponForgeListener implements Listener {
 
         player.getInventory().removeItem(weapon.getWeaponItem());
         player.getInventory().setItemInMainHand(ItemStack.of(Material.AIR));
-        KMessage.Chat.send(player, ComponentUtility.formatName(
-                translator.getMessage(player, "forge-messages.item-placed")
-        ));
+
+        KMessage.Chat.send(player, ComponentUtility.parsePlaceholders(
+                translator.getMessage(player, "forge-messages.item-placed"),
+                Map.of("weapon", weapon.getDisplayName()))
+        );
 
         weaponDisplayAnimation.animateAndPointToCenter(
                 pointLocation.clone().add(0, 0.5, 0),

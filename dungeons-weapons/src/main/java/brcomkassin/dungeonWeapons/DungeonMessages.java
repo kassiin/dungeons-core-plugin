@@ -47,13 +47,6 @@ public final class DungeonMessages {
                 .build();
     }
 
-    public static Component success(Component message) {
-        return KMessageText.create()
-                .text("✔ ").color(SUCCESS_PALETTE.start()).bold()
-                .text(message).color(SUCCESS_PALETTE.end())
-                .build();
-    }
-
     public static Component abilitySuccess(Player player, String actionTranslated, String abilityName, Weapon weapon) {
         String raw = DungeonWeaponsModule.getTranslator().getMessage(player, "weapon-command.ability-added");
 

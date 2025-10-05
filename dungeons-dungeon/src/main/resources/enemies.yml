@@ -1,0 +1,49 @@
+enemies:
+  ZEUS:
+    type: VANILLA
+    display-name: "&cZeus"
+    health: 100
+    speed: 0.25
+    damage: 10
+    armor-contents:
+      - LEATHER_HELMET
+      - SHIELD
+    messages:
+      death: "&cYou have been defeated by Zeus!"
+      combat: "&cYou are fighting against Zeus!"
+  MINOTAUR:
+    type: VANILLA
+    display-name: "&4Minotaur"
+    health: 200
+    speed: 0.30
+    damage: 15
+    armor-contents:
+      - IRON_AXE
+      - IRON_HELMET
+    messages:
+      death: "&cThe Minotaur crushed you!"
+      combat: "&cThe Minotaur charges at you!"
+  DINO:
+    type: MYTHICMOB
+    display-name: "&4DINO"
+    health: 200
+    speed: 0.30
+    damage: 15
+    armor-contents:
+      - IRON_AXE
+      - IRON_HELMET
+    messages:
+      death: "&cThe Minotaur crushed you!"
+      combat: "&cThe Minotaur charges at you!"
+  bl_illusionist:
+    type: MYTHICMOB
+    display-name: "&4DINO"
+    health: 200
+    speed: 0.30
+    damage: 15
+    armor-contents:
+      - IRON_AXE
+      - IRON_HELMET
+    messages:
+      death: "&cThe Minotaur crushed you!"
+      combat: "&cThe Minotaur charges at you!"

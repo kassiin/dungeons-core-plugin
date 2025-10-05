@@ -1,0 +1,4 @@
+name: dungeons-dungeon
+version: '1.0-SNAPSHOT'
+main: brcomkassin.dungeonsDungeon.DungeonsDungeonModule
+api-version: '1.21'

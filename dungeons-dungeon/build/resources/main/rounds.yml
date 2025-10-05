@@ -1,0 +1,23 @@
+rounds:
+  dungeon-test:
+    1:
+      enemies:
+        - VANILLA:ZEUS
+    2:
+      enemies:
+        - MYTHICMOB:DINO
+    3:
+      enemies:
+        - VANILLA:ZEUS
+        - VANILLA:ZEUS
+    4:
+      enemies:
+        - MYTHICMOB:DINO
+
+  dungeon-icecave:
+    1:
+      enemies:
+        - MYTHICMOB:DINO
+    2:
+      enemies:
+        - VANILLA:MINOTAUR

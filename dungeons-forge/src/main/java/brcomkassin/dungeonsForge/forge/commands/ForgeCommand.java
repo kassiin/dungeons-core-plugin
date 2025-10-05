@@ -26,7 +26,7 @@ public class ForgeCommand implements CommandExecutor, TabExecutor {
     }
 
     @Override
-    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] args) {
+    public boolean onCommand(@NotNull CommandSender commandSender, @NotNull Command command, @NotNull String s, @NotNull String [] args) {
         if (!(commandSender instanceof Player player)) return true;
 
         switch (args[0]) {
@@ -77,7 +77,7 @@ public class ForgeCommand implements CommandExecutor, TabExecutor {
 
     @Override
     public @Nullable List<String> onTabComplete(@NotNull CommandSender commandSender, @NotNull Command
-            command, @NotNull String s, @NotNull String @NotNull [] args) {
+            command, @NotNull String s, @NotNull String [] args) {
         if (args.length == 1) {
             return List.of("create", "configurator", "reload");
         }

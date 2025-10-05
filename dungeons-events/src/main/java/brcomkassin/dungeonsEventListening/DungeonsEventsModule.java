@@ -1,6 +1,7 @@
 package brcomkassin.dungeonsEventListening;
 
 import brcomkassin.api.DungeonsModule;
+import brcomkassin.dungeonsEventListening.effect.PlayerMoveListener;
 import brcomkassin.dungeonsEventListening.region.PlayerRegionSelection;
 import brcomkassin.dungeonsEventListening.region.command.RegionCommand;
 import brcomkassin.dungeonsEventListening.region.listeners.RegionEnterListener;

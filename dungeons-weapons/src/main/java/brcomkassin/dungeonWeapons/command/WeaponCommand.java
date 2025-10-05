@@ -257,7 +257,7 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
                 .append(weapon.getDisplayName())
                 .append(translateAndDeserializeE);
 
-        KMessage.Chat.send(player, DungeonMessages.success(finalMessage));
+        KMessage.Chat.send(player, finalMessage);
     }
 
     private void handleAbility(Player player, String[] args) {
@@ -308,7 +308,7 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
                     "{weapon}", weapon.getDisplayName()
             ));
             Component finalMessage = translateAndDeserialize(translatedMsg);
-            KMessage.Chat.send(player, DungeonMessages.success(finalMessage));
+            KMessage.Chat.send(player, finalMessage);
         } else {
             KMessage.Chat.send(player, translateAndDeserialize(
                     translator.getMessage(player, "weapon-command.ability-not-available"))
@@ -323,7 +323,7 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
                     "{weapon}", weapon.getDisplayName()
             ));
             Component finalMessage = translateAndDeserialize(translatedMsg);
-            KMessage.Chat.send(player, DungeonMessages.success(finalMessage));
+            KMessage.Chat.send(player, finalMessage);
         } else {
             KMessage.Chat.send(player, translateAndDeserialize(
                     translator.getMessage(player, "weapon-command.ability-not-present"))
@@ -336,7 +336,7 @@ public class WeaponCommand implements CommandExecutor, TabExecutor {
 
         Component finalMessage = translateAndDeserialize(message);
         weapon.registerAbility(player, ability);
-        KMessage.Chat.send(player, DungeonMessages.success(finalMessage));
+        KMessage.Chat.send(player, finalMessage);
     }
 
     @Override

@@ -1,18 +1,42 @@
 package brcomkassin.commons.utils.registry;
 
+import com.github.benmanes.caffeine.cache.Cache;
+import com.github.benmanes.caffeine.cache.Caffeine;
+import org.jetbrains.annotations.NotNull;
+
 import java.util.Collection;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Collectors;
 
-public interface GenericOptionalRegistry<K, V> {
-    void register(K k, V value);
+public abstract class GenericOptionalRegistry<K, V> {
 
-    void unregister(K key);
+    private final Cache<K, V> cache = Caffeine.newBuilder().build();
 
-    Optional<V> get(K key);
+    public void register(K k, V value) {
+        cache.put(k, value);
+    }
 
-    Optional<Collection<K>> getAllKeys();
+    public void unregister(K key) {
+        cache.invalidate(key);
+    }
 
-    Optional<Collection<V>> getAllValues();
+    public Optional<V> get(K key) {
+        return Optional.ofNullable(cache.getIfPresent(key));
+    }
 
-    void clear();
+    public Set<K> getAllKeys() {
+        return cache.asMap().keySet().stream()
+                .collect(Collectors.toUnmodifiableSet());
+    }
+
+    public Collection<V> getAllValues() {
+        return cache.asMap().values().stream()
+                .toList();
+    }
+
+    public void clear() {
+        cache.invalidateAll();
+    }
+
 }

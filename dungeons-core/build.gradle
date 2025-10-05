@@ -9,6 +9,7 @@ dependencies {
     implementation project(':dungeons-crates')
     implementation project(':dungeons-events')
     implementation project(':dungeons-forge')
+    implementation project(':dungeons-dungeon')
 }
 
 tasks.shadowJar {

@@ -48,6 +48,10 @@ public class KColoredLogger {
         String coloredMessage = "\u001B[31m" + translateColorCodes(message) + "\u001B[0m";
         Bukkit.getLogger().info(coloredMessage);
     }
+    public static void warn(String message) {
+        String coloredMessage = "\u001B[93m" + translateColorCodes(message) + "\u001B[0m";
+        Bukkit.getLogger().info(coloredMessage);
+    }
 
     private static String translateColorCodes(String message) {
         StringBuilder result = new StringBuilder();

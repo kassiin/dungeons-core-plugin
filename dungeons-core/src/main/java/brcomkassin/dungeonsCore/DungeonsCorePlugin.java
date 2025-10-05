@@ -8,6 +8,7 @@ import brcomkassin.dungeonsAttributes.DungeonsAttributesModule;
 import brcomkassin.dungeonsAttributes.api.AttributeAPI;
 import brcomkassin.dungeonsClass.DungeonsClassModule;
 import brcomkassin.dungeonsCrates.DungeonsCratesModule;
+import brcomkassin.dungeonsDungeon.DungeonsDungeonModule;
 import brcomkassin.dungeonsEventListening.DungeonsEventsModule;
 import brcomkassin.dungeonsForge.DungeonsForgeModule;
 import brcomkassin.dungeonsVisualEffectsLib.DungeonsVisualEffectsModule;
@@ -24,7 +25,6 @@ public final class DungeonsCorePlugin extends JavaPlugin {
     public static TranslatorPrefix ATTRIBUTES_PREFIX;
     public static TranslatorPrefix TRANSLATOR_PREFIX;
     public static TranslatorPrefix WEAPON_PREFIX;
-    public static TranslatorPrefix CLASS_PREFIX;
 
     @Override
     public void onLoad() {
@@ -41,6 +41,7 @@ public final class DungeonsCorePlugin extends JavaPlugin {
         DungeonsModuleRegistry.register(new DungeonsAttributesModule(this));
         DungeonsModuleRegistry.register(new DungeonsEventsModule(this));
         DungeonsModuleRegistry.register(new DungeonsForgeModule(this));
+        DungeonsModuleRegistry.register(new DungeonsDungeonModule(this));
 
         //   KColoredLogger.info(PluginLogMessages.coreInitialized());
         //   KColoredLogger.info(PluginLogMessages.weaponsLoaded());
@@ -53,20 +54,12 @@ public final class DungeonsCorePlugin extends JavaPlugin {
         ATTRIBUTES_PREFIX = DungeonsAttributesModule.getPrefix();
     }
 
-    @Override
-    public void onDisable() {
-    }
-
     public static TranslatorAPI translatorAPI(TranslatorPrefix prefix) {
         return TranslatorAPI.of(prefix);
     }
 
     public static AttributeAPI attributeAPI() {
         return AttributeAPI.of();
-    }
-
-    public static WeaponAPI weaponAPI() {
-        return WeaponAPI.of();
     }
 
 }

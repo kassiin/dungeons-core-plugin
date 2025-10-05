@@ -16,7 +16,7 @@ public class LangCommand implements CommandExecutor {
     }
 
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String s, @NotNull String @NotNull [] strings) {
+    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String s, @NotNull String [] strings) {
         if (!sender.hasPermission("dungeonstranslator.reload")) {
             sender.sendMessage(ChatColor.RED + "Você não tem permissão para executar este comando.");
             return true;
